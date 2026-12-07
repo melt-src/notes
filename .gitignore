@@ -5,7 +5,7 @@
 *~syncthing~*
 
 # --- Org-mode & Org-Roam local caches ---
-# Evita di sincronizzare la cache locale degli ID Org per evitare conflitti tra dispositivi
 .org-id-locations
-# Evita di sincronizzare l'eventuale database SQLite se lo sposti in questa cartella
 *.db
+
+export/
