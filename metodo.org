@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 3f343243-2234-4330-8a96-d3bba09d14de
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: metodo
+#+author: melt
+#+filetags: :uni:

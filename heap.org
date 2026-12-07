@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 2673e0f5-85c5-4af0-94fc-98a910d12c07
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: heap
+#+author: melt
+#+filetags: :uni:

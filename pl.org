@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 295e1c2b-d238-4412-adae-ae50bf0028f0
+:CREATED: [2026-11-20 Fri 19:14]
+:END:
+#+title: pl
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è la programmazione lineare?

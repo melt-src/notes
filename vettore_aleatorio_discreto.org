@@ -1,0 +1,301 @@
+:PROPERTIES:
+:ID: b64122ba-f5c5-4224-89ee-fd0301d012cf
+:CREATED: [2026-07-29 Wed 13:11]
+:END:
+#+title: vea-discreto
+#+author: melt
+#+filetags: :uni:
+
+* Vettori aleatori
+
+  Spesso, studiando un esperimento aleatorio, diventa interessante studiare
+  congiuntamente *due o più* [[id:f9225f80-9974-44fa-98d5-149017f93193][variabili aleatorie]]. Il modello matematico che
+  risponde a tale esigenza è detto *vettore aleatorio*. Siano:
+
+  #+begin_latex
+
+  $$
+  X_1,\ldots X_n
+  $$
+
+  #+end_latex
+
+  variabili aleatorie, il [[id:cbfcc584-718f-4bf4-bde8-cd68881ba4d1][vettore]] aleatorio di cui queste sono componenti si
+  indica:
+
+  #+begin_latex
+
+  $$
+  \langle   X_1,\ldots X_n  \rangle=
+  \left[ \begin{array}{c} X_1 \\ \vdots \\X_n  \end{array} \right]
+  $$
+
+  #+end_latex
+
+* Vettori aleatori discreti
+
+  Un vettore aleatorio
+
+  #+begin_latex
+
+  $$
+  \mathbf{X}=\langle X_1,\ldots X_n\rangle
+  $$
+
+  #+end_latex
+
+  si dice *discreto* se l'insieme dei valori che può assumere è finito o
+  numerabile, ovvero se le variabili aleatorie che lo compongono sono *tutte
+  discrete*. Per ogni $I\subseteq\mathbb{N}$:
+
+  #+begin_latex
+
+  $$
+  \mathbf{X}(\Omega) = \{ \mathbf{x}^{k} \in \mathbb{R}^n : k \in I \}
+  $$
+
+  #+end_latex
+
+** Densità discreta congiunta
+
+  La densità congiunta di un vettore aleatorio discreto è definita:
+
+  #+begin_latex
+
+  $$
+  \rho_{\mathbf{X}}(\mathbf{x})=P(\mathbf{X}=\mathbf{x})
+  $$
+
+  #+end_latex
+
+  Ciò implica che la probabilità che il vettore assuma valori in un
+  [[id:339f3b5b-9556-4ead-a73c-facadfa76c46][iper-rettangolo]] definito dagli intervalli $[a_k, b_k]$ per ogni componente
+  (/i.e. la distribuzione di probabilità dell'evento/):
+
+  #+begin_latex
+
+  $$
+  P(X_1 \in [a_1, b_1], \dots, X_n \in [a_n, b_n])
+  $$
+
+  #+end_latex
+
+  si ricavi sommando la densità congiunta su tutti i punti del supporto che
+  ricadono in tale regione:
+
+  #+begin_latex
+
+  $$
+   \sum_{x_{1, i_1} \in [a_1, b_1]} \cdots \sum_{x_{n, i_n} \in [a_n, b_n]}
+   \rho_{\langle X_1, \dots, X_n\rangle}{(x_{1, i_1}, \dots, x_{n, i_n})}
+  $$
+
+  #+end_latex
+
+  si noti l'applicazione della [[id:07cef27f-3aae-481f-9fbe-2397acee8ea6][formula di disintegrazione]].
+
+** Densità discreta marginale
+
+  La densità marginale di ciascuna componente $X_k$ del vettore aleatorio
+  $\mathbf{X}$ è definita:
+
+  #+begin_latex
+
+  $$
+  \rho_{X_k}{(x_{k, i_k})} = P(X_k = x_{k, i_k})
+  $$
+
+  #+end_latex
+
+  in generale, per la k-esima componente, si ricava sommando la densità
+  congiunta su tutti i possibili valori di *tutte le altre* $n-1$ variabili:
+
+  #+begin_latex
+
+  $$
+  \sum_{x_{1, i_1}} \dots \sum_{x_{k-1, i_{k-1}}} \sum_{x_{k+1, i_{k+1}}} \dots
+  \sum_{x_{n, i_n}} \rho_{\langle X_1, \dots, X_n\rangle}{(x_{1, i_1}, \dots, x_{k, i_k}, \dots, x_{n, i_n})}
+  $$
+
+  #+end_latex
+
+** Esempio applicativo
+
+  Ad esempio, si immagini di lanciare tre dadi regolari A, B, C. Siano:
+
+  * Il dado *A* regolare.
+  * Il dado *B* truccato in maniera tale che riporti due volte il valore 3 e non
+    riporti il valore 5.
+  * Il dado *C* truccato in maniera tale che riporti tre volte il valore 6 e non
+    riporti il valore 2 e il valore 4.
+
+  , siano inoltre $X,Y,Z$ variabili aleatorie discrete, che restituiscono il
+  rispettivamente il valore assunto dai dadi *A*, *B* e *C*:
+
+  #+begin_latex
+
+  \begin{align*}
+  X(\Omega)&=\{1,2,3,4,5,6\}\\
+  Y(\Omega)&=\{1,2,3,4,6\}\\
+  Z(\Omega)&=\{1,3,5,6\}\\
+  \end{align*}
+
+  #+end_latex
+
+  Sia infine $\mathbf{X}$ il vettore aleatorio composto come segue:
+
+  #+begin_latex
+
+  $$
+  \mathbf{X}=\langle X, Y, Z \rangle
+  $$
+
+  #+end_latex
+
+  assumendo che i tre lanci siano indipendenti, i valori assunti dal vettore si
+  possono descrivere come il prodotto cartesiano dei valori assunti dalle tre
+  variabili aleatorie:
+
+  #+begin_latex
+
+  $$
+  \mathbf{X}(\Omega) = X(\Omega) \times Y(\Omega) \times Z(\Omega)
+  $$
+
+  #+end_latex
+
+  ovvero:
+
+  #+begin_latex
+
+  $$
+  \{ \langle x, y, z \rangle : x \in \{1,2,3,4,5,6\}, y \in \{1,2,3,4,6\}, z \in \{1,3,5,6\} \}
+  $$
+
+  #+end_latex
+
+  da cui si ricavano le densità marignali; il dado *A*:
+
+  #+begin_latex
+
+\[\rho_X(x)=\begin{cases}\frac{1}{6}&\text{se }1\leq x\leq6\\0&\text{altrimenti}\end{cases}\]
+
+  #+end_latex
+
+  , per il dado *B*:
+
+  #+begin_latex
+
+\[\rho_Y(y)=\begin{cases}\frac{2}{6}&\text{se }y=3\\\frac{1}{6}&\text{se }y\in\{1,2,3,4,6\}\\0&\text{altrimenti}\end{cases}\]
+
+  #+end_latex
+
+  , per il dado *C*:
+
+  #+begin_latex
+
+\[\rho_Z(z)=\begin{cases}\frac{3}{6}&\text{se }z=3\\\frac{1}{6}&\text{se }z\in\{1,3,5\}\\0&\text{altrimenti}\end{cases}\]
+
+  #+end_latex
+
+  si vuole calcolare la probabilità dei seguenti eventi:
+
+  * $E_1$: tutti i dadi assumono valore pari.
+  * $E_2$: la somma dei dadi è 17.
+
+  Per quanto riguarda il primo evento, si osserva che la condizione per cui i
+  tre dadi assumono valore pari richiede di individuare i valori favorevoli
+  nel supporto di ciascuna variabile. Per il dado *A* l'insieme è $\{2,4,6\}$,
+  per il dado *B* è $\{2,4,6\}$ e per il dado *C*, dato il trucco applicato,
+  l'unico valore pari possibile è $\{6\}$. Sfruttando l'indipendenza dei lanci,
+  la densità congiunta dell'evento $E_1$ si ricava dal prodotto delle probabilità
+  locali:
+
+  #+begin_latex
+
+  \begin{align*}
+  P(E_1) &= P(X \in \{2,4,6\}) \cdot P(Y \in \{2,4,6\}) \cdot P(Z \in \{6\}) \\
+  &= \left( \frac{1}{6} + \frac{1}{6} + \frac{1}{6} \right) \cdot \left( \frac{1}{6} + \frac{1}{6} + \frac{1}{6} \right) \cdot \left( \frac{3}{6} \right) \\
+  &= \frac{3}{6} \cdot \frac{3}{6} \cdot \frac{3}{6} = \frac{27}{216} = \frac{1}{8} = 12,5\%
+  \end{align*}
+
+  #+end_latex
+
+  Il secondo evento $E_2$ richiede che la somma delle facce sia pari a 17. Le
+  combinazioni di valori $\langle x,y,z \rangle$ che soddisfano tale vincolo
+  all'interno dell'immagine del vettore $\mathbf{X}(\Omega)$ sono limitate alle
+  sole terne $\langle 5,6,6 \rangle$ e $\langle 6,6,5 \rangle$. Si noti che la
+  combinazione $\langle 6,5,6 \rangle$, pur avendo somma 17, non è un valore
+  assumibile poiché il valore 5 non appartiene al supporto di $Y$ (/i.e. il dado
+  B/). La probabilità si ottiene sommando le densità dei punti favorevoli:
+
+  #+begin_latex
+
+  \begin{align*}
+  P(E_2) &= \rho_{\mathbf{X}}(5,6,6) + \rho_{\mathbf{X}}(6,6,5) \\
+  &= \left( \frac{1}{6} \cdot \frac{1}{6} \cdot \frac{3}{6} \right) + \left( \frac{1}{6} \cdot \frac{1}{6} \cdot \frac{1}{6} \right) \\
+  &= \frac{3}{216} + \frac{1}{216} = \frac{4}{216} = \frac{1}{54} \simeq 1,85\%
+  \end{align*}
+
+  #+end_latex
+
+  Infine, è possibile illustrare il concetto di distribuzione calcolando la
+  probabilità che il vettore cada in un iper-rettangolo dello spazio $\mathbb{R}^3$,
+  ovvero in un volume definito da intervalli specifici per ogni coordinata. Si
+  consideri l'evento $D$ in cui il primo dado assume valori bassi, il secondo
+  valori medi e il terzo valori elevati:
+
+  #+begin_latex
+
+  $$
+  D = \{ X \in [1,2], Y \in [1,3], Z \in [5,6] \}
+  $$
+
+  #+end_latex
+
+  La probabilità dell'evento si ricava sommando la densità congiunta su tutti i
+  punti discreti contenuti in tale "box" tridimensionale:
+
+  #+begin_latex
+
+  \begin{align*}
+  P(D) &= \left( \sum_{x \in \{1,2\}} \rho_X(x) \right) \cdot \left( \sum_{y \in \{1,2,3\}} \rho_Y(y) \right) \cdot \left( \sum_{z \in \{5,6\}} \rho_Z(z) \right) \\
+  &= \left( \frac{1}{6} + \frac{1}{6} \right) \cdot \left( \frac{1}{6} + \frac{1}{6} + \frac{2}{6} \right) \cdot \left( \frac{1}{6} + \frac{3}{6} \right) \\
+  &= \frac{2}{6} \cdot \frac{4}{6} \cdot \frac{4}{6} = \frac{32}{216} \simeq 14,8\%
+  \end{align*}
+
+  #+end_latex
+
+  Graficamente, l'evento $D$ può essere rappresentato come un parallelepipedo
+  che racchiude i punti del supporto che soddisfano le condizioni. In un vettore
+  discreto, la probabilità dell'iper-rettangolo è data dalla somma delle masse
+  di probabilità situate nei "nodi" della griglia interna al volume:
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8, x={(0.8cm,0.4cm)}, y={(1cm,-0.2cm)}, z={(0cm,1cm)}]
+      % Assi
+      \draw[->] (0,0,0) -- (7,0,0) node[right] {$X$};
+      \draw[->] (0,0,0) -- (0,7,0) node[below] {$Y$};
+      \draw[->] (0,0,0) -- (0,0,7) node[above] {$Z$};
+
+      % Iper-rettangolo (box)
+      \draw[blue, thick, dashed] (1,1,5) -- (2,1,5) -- (2,3,5) -- (1,3,5) -- cycle;
+      \draw[blue, thick, dashed] (1,1,6) -- (2,1,6) -- (2,3,6) -- (1,3,6) -- cycle;
+      \draw[blue, thick, dashed] (1,1,5) -- (1,1,6);
+      \draw[blue, thick, dashed] (2,1,5) -- (2,1,6);
+      \draw[blue, thick, dashed] (2,3,5) -- (2,3,6);
+      \draw[blue, thick, dashed] (1,3,5) -- (1,3,6);
+
+      % Punti del supporto interni all'evento
+      \foreach \x in {1,2}
+          \foreach \y in {1,2,3}
+              \foreach \z in {5,6}
+                  \filldraw[red] (\x,\y,\z) circle (2pt);
+
+      \node[anchor=west, text=blue] at (2,3,6.5) {Evento $D$};
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex

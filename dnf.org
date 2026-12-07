@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 170632ae-8bd5-4fa5-bd43-a1d4db014ef5
+:CREATED: [2026-07-25 Sat 13:59]
+:END:
+#+title: dnf
+#+author: melt
+#+filetags: :uni:

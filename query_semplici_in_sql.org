@@ -1,0 +1,357 @@
+:PROPERTIES:
+:ID: 64fc029d-af96-4220-8236-7b6ecc66084d
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: query-semplici-in-sql
+#+author: melt
+#+filetags: :uni:
+
+* Dichiaratività di SQL
+
+  La parte di SQL dedicata alla formulazione di interrogazioni fa parte del
+  [[id:57485b19-4626-4cd3-8649-5f59c74a086a][DML]] (/si ricorda che in SQL separazione tra DML e [[id:9eadf45f-42fe-4082-9259-21ec4d2eaf13][DDL]] non è rigida/). SQL
+  esprime le interrogazioni in modo *dichiarativo*, ovvero si specifica
+  l'*obiettivo* dell'interrogazione e *non il modo* in cui ottenerlo. In ciò SQL
+  segue i principi del *calcolo* relazionale e si *contrappone* a linguaggi di
+  interrogazione di tipo *sequenziale* (o procedurale) come l'algebra relazionale.
+
+  La *query* (/i.e. interrogazione/) SQL per essere eseguita viene passata al
+  *query optimizer*, un componente del DBMS il quale *analizza* la query e *formula* a
+  partire da essa una query *equivalente* in un linguaggio *procedurale*.
+
+  Esistono in generale *molti modi diversi* di esprimere la *stessa query*: il
+  programmatore o l'amministratore di basi di dati sceglierà l'uno piuttosto
+  dell'altro basandosi maggiormente sulla *leggibilità* e *modificabilità*, rispetto
+  all'efficienza.
+
+* Query semplici
+
+  Le operazioni di interrogazione in SQL vengono *dichiarate* per mezzo
+  dell'istruzione =select=:
+
+  \begin{verbatim}
+  select ListaAttributi
+  from ListaTabelle
+  [ where Condizione ]
+  \end{verbatim}
+
+  Le tre parti di cui si compone un'istruzione =select= vengono spesso chiamate
+  *clausole*:
+
+  + *target list* (/i.e. clausola select/)
+  + *clasola from*
+  + *clausola where*
+
+  Una descrizione più precisa della sintassi è la seguente:
+
+\begin{verbatim}
+select AttrEspr [ [as] Alias ] { , AttrEspr [ [as] Alias ] }
+from Tabella [ [as] Alias ] { , Tabella [ [as] Alias ] }
+[ where Condizione ]
+\end{verbatim}
+
+  Le *query* SQL seleziona, tra le righe che appartengono al [[id:8a7e6b26-9789-44c3-b1c5-2044c076224a][prodotto cartesiano]]
+  delle tabelle elencate nella clausola =from=, quelle che soddisfano le
+  condizioni espresse nell'argomento della clasuola =where=. Il *risultato*
+  dell'esecuzione di una query SQL è così una *tabella* con una *riga* per ciascuna
+  riga *prodotta* dalla clausola =from= e che *soddisfa* la clausola =where=
+  (/quest'ultima agisce dunque da "filtro"/), le cui *colonne* si ottengono dalla
+  valutazione delle espressioni $\text{AttrEspr}$ che appaiono nella clasuola
+  =select=. Ogni colonna del risultato viene all'accorrenza *rinominata*
+  dall'$\text{Alias}$. Anche le *tabelle* nella clausola =from= possono essere
+  rinominate con un $\text{Alias}$.
+
+  Considerando la base di dati:
+
+\begin{align*}
+&\text{Impiegato(\underline{Nome}, \underline{Cognome}, Dipart, Ufficio, Stipendio, Città)} \\
+&\text{Dipartimento(\underline{Nome}, Indirizzo, Città)}
+\end{align*}
+
+  popolata come segue:
+
+\begin{table}[h]
+\centering
+\textsc{Impiegato}\\[4pt]
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\text{Nome} & \text{Cognome} & \text{Dipart} & \text{Ufficio} & \text{Stipendio} & \text{Città} \\
+\hline
+\text{Mario}   & \text{Rossi}   & \text{Amministrazione} & 10 & 45 & \text{Milano} \\
+\text{Carlo}   & \text{Bianchi} & \text{Produzione}      & 20 & 36 & \text{Torino} \\
+\text{Giovanni}& \text{Verdi}   & \text{Amministrazione} & 20 & 40 & \text{Roma}   \\
+\text{Franco}  & \text{Neri}    & \text{Distribuzione}   & 16 & 45 & \text{Napoli} \\
+\text{Carlo}   & \text{Rossi}   & \text{Direzione}       & 14 & 80 & \text{Milano} \\
+\text{Lorenzo} & \text{Gialli}  & \text{Direzione}       &  7 & 73 & \text{Genova} \\
+\text{Paola}   & \text{Rosati}  & \text{Amministrazione} & 75 & 40 & \text{Venezia}\\
+\text{Marco}   & \text{Franco}  & \text{Produzione}      & 20 & 46 & \text{Roma}   \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\textsc{Dipartimento}\\[4pt]
+\begin{tabular}{|c|c|c|}
+\hline
+\text{Nome} & \text{Indirizzo} & \text{Città} \\
+\hline
+\text{Amministrazione} & \text{Via Tito Livio, 27} & \text{Milano} \\
+\text{Produzione}      & \text{P.le Lavater, 3}    & \text{Torino} \\
+\text{Distribuzione}   & \text{Via Segre, 9}       & \text{Roma}   \\
+\text{Direzione}       & \text{Via Tito Livio, 27} & \text{Milano} \\
+\text{Ricerca}         & \text{Via Venosa, 6}      & \text{Milano} \\
+\hline
+\end{tabular}
+\end{table}
+
+
+  Una query che selezioni lo stipendio degli impiegati di cognome "Rossi"
+  potrebbe essere:
+
+     #+begin_src sql
+    SELECT Stipendio AS Salario
+    FROM Impiegato
+    WHERE Cognome = 'Rossi'
+  #+end_src
+
+** Target list (clausola =select=)
+
+  La *target list* specifica gli *elementi* dello schema della *tabella
+  risultato*. Come argomento della clasola =select= può anche comparire il
+  carattere speciale *star* o *wildcard*: =*=, che rappresenta la selezione di *tutti
+  gli attributi* delle tabelle elencate nella clausola =from=. Altri esempi di
+  query:
+
+  #+caption: Tutte le informazioni relative a impiegati di cognome "Rossi":
+  #+begin_src sql
+    SELECT *
+    FROM Impiegato
+    WHERE Cognome = 'Rossi'
+  #+end_src
+
+  con risultato:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\text{Nome} & \text{Cognome} & \text{Dipart} & \text{Ufficio} & \text{Stipendio} & \text{Città} \\
+\hline
+\text{Mario} & \text{Rossi} & \text{Amministrazione} & 10 & 45 & \text{Milano} \\
+\text{Carlo} & \text{Rossi} & \text{Direzione}       & 14 & 80 & \text{Milano} \\
+\hline
+\end{tabular}
+\end{table}
+
+  #+caption: Stipendio mensile dell'impiegato di cognome "Bianchi":
+  #+begin_src sql
+    SELECT Stipendio / 12 AS StipendioMensile
+    FROM Impiegato
+    WHERE Cognome = 'Bianchi'
+  #+end_src
+
+  con risultato:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|}
+\hline
+\text{StipendioMensile} \\
+\hline
+3,00 \\
+\hline
+\end{tabular}
+\end{table}
+
+** Clausola =from=
+
+  Quando si desidera formulare una query che *coinvolge righe* appartenenti a *più
+  di una tabella*, si pone come *argomento* della clausola =from= l'*insieme* delle
+  tabelle alle quali si vuole accedere. La tabella computata dalla query
+  conterrà dunque le righe, tra quelle che costituiscono il prodotto cartesiano
+  delle tabelle indicate, che soddisfano il [[id:69fabf03-2ade-411b-bed9-9c4f404a7494][predicato]] dichiarato nella clasuola
+  =where=. Quindi un [[id:2954b2ba-e8a2-472f-9123-52756ac5474a][join]] può essere dichiarato (/implicitamente/) indicando le
+  condizioni che esprimono il *legame* tra le *diverse tabelle*.
+
+  #+caption: Nome e cognome degli impiegati e città in cui lavorano:
+  #+begin_src sql
+    SELECT Impiegato.Nome, Impiegato.Cognome, Dipartimento.Città
+    FROM Impiegato, Dipartimento
+    WHERE Impiegato.Dipart = Dipartimento.Nome
+  #+end_src
+
+  o, in una forma più compatta:
+
+  #+begin_src sql
+    SELECT I.Nome, I.Cognome, D.Città
+    FROM Impiegato AS I, Dipartimento AS D
+    WHERE I.Dipart = D.Nome
+  #+end_src
+
+  con risultato:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\text{Impiegato.Nome} & \text{Impiegato.Cognome} & \text{Dipartimento.Città} \\
+\hline
+\text{Mario}    & \text{Rossi}   & \text{Milano} \\
+\text{Carlo}    & \text{Bianchi} & \text{Torino} \\
+\text{Giovanni} & \text{Verdi}   & \text{Milano} \\
+\text{Franco}   & \text{Neri}    & \text{Roma}   \\
+\text{Carlo}    & \text{Rossi}   & \text{Milano} \\
+\text{Lorenzo}  & \text{Gialli}  & \text{Milano} \\
+\text{Paola}    & \text{Rosati}  & \text{Milano} \\
+\text{Marco}    & \text{Franco}  & \text{Torino} \\
+\hline
+\end{tabular}
+\end{table}
+
+** Clausola =where=
+
+  La clausola =where= ammette come argomento un predicato le cui sottoformule sono
+  combinate tramite gli operatori =and=, =or= e =not=. Ciascuna sottoformula è un
+  confronto tra *valori assunti dagli attributi*, *costani* o *altre sottoformule*
+  tramite gli operatori ===, =<=, =<==, =>=, =>==, e =<>=. Il *linguaggio* al quale questi
+  predicati appartengono è generato dalla [[id:6de97bec-9381-4d65-86c3-86d030d26fbd][grammatica]]:
+
+\begin{equation*}
+G_{where} =
+\begin{cases}
+\Sigma = \{ \text{\texttt{=}}, \text{\texttt{<>}}, \text{\texttt{<}}, \text{\texttt{>}}, \text{\texttt{<=}}, \text{\texttt{>=}}, \text{\texttt{and}}, \text{\texttt{or}}, \text{\texttt{not}}, \text{\texttt{(}}, \text{\texttt{)}}, \text{\texttt{attr}}, \text{\texttt{cost}} \} \\
+\mathcal{V} = \{E, P, T, O\} \\
+\mathcal{T} = \Sigma \\
+\mathcal{S} = E \\[6pt]
+\mathcal{P} =
+\begin{cases}
+E \rightarrow P \\
+E \rightarrow E\text{\texttt{and}}E \\
+E \rightarrow E \text{\texttt{or}} E \\
+E \rightarrow \text{\texttt{not}} E \\
+E \rightarrow \text{\texttt{(}} E \text{\texttt{)}} \\[4pt]
+P \rightarrow TOT \\[4pt]
+T \rightarrow \text{\texttt{attr}} \\
+T \rightarrow \text{\texttt{cost}} \\[4pt]
+O \rightarrow \text{\texttt{=}} \\
+O \rightarrow \text{\texttt{<>}} \\
+O \rightarrow \text{\texttt{<}} \\
+O \rightarrow \text{\texttt{>}} \\
+O \rightarrow \text{\texttt{<=}} \\
+O \rightarrow \text{\texttt{>=}} \\
+\end{cases}
+\end{cases}
+\end{equation*}
+
+  A differenza delle [[id:dad62964-0c98-488f-9eb1-b5b98710e920][algebre di boole]] e dei linguaggi [[id:69fabf03-2ade-411b-bed9-9c4f404a7494][predicativi]] o
+  [[id:2fe5e1f7-1fe0-48dd-bbef-ae1c01b29ad2][proposizionali]], la sintassi SQL assegna la precedenza al solo operatore =not=,
+  ma non definisce una relazione di precedenza tra gli altri operatori, che può
+  altresì essere resa tramite l'uso di parentesi. Seguono altri esempi di
+  query, d'ora in avanti si farà sempre uso di *alias* per brevità, nonostante
+  siano totalmente facoltativi:
+
+  #+caption: Nome e cognome degli impiegati che lavorano in ufficio 20,
+  #+caption: nel dipartimento di amministrazione:
+  #+begin_src sql
+    SELECT I.Nome, I.Cognome
+    FROM Impiegato AS I
+    WHERE I.Ufficio = 20 AND I.Dipart = 'Amministrazione'
+  #+end_src
+
+  con risultato:
+
+  \begin{tabular}{|c|c|}
+  \hline
+  Nome & Cognome \\ \hline
+  Giovanni & Verdi \\ \hline
+  \end{tabular}
+
+
+  #+caption: Nome e cognome degli impiegati che lavorano nel dipartimento di
+  #+caption: amministrazione o nel dipartimento di produzione:
+  #+begin_src sql
+    SELECT I.Nome, I.Cognome
+    FROM Impiegato AS I
+    WHERE I.Dipart = 'Amministrazione' OR
+          I.Dipart = 'Produzione'
+  #+end_src
+
+  con risultato:
+
+  \begin{tabular}{|c|c|}
+  \hline
+  Nome & Cognome \\ \hline
+  Mario & Rossi \\
+  Carlo & Bianchi \\
+  Giovanni & Verdi \\
+  Paola & Rosati \\
+  Marco & Franco \\ \hline
+  \end{tabular}
+
+
+  #+caption: Nome degli impiegati di cognome Rossi che lavorano del dipartimento
+  #+caption: di amministrazione o nel dipartimento di produzione:
+  #+begin_src sql
+    SELECT I.Nome, I.Cognome
+    FROM Impiegato AS I
+    WHERE I.Cognome = 'Rossi' AND
+          (I.Dipart = 'Amministrazione' OR
+          I.Dipart = 'Produzione')
+  #+end_src
+
+  con risultato:
+
+  \begin{tabular}{|c|}
+  \hline
+  Nome \\ \hline
+  Mario \\ \hline
+  \end{tabular}
+
+  Oltre ai normali predicati di confronto relazionali, SQL mette a disposizione
+  un operatore =like= per il confronto di stringhe, che permette di effettuare
+  confronti con stringhe in cui compaiono i caratteri speciali:
+
+  + =_=: sostituisce l'operatore UNIX =.=
+  + =%=: sostituisce la [[id:a8e84493-508b-4a30-8978-8a2a124b9a06][regex]] UNIX =.*=
+
+  Ad esempio:
+
+  #+caption: Gli impiegati che hanno un cognome che ha una "o" come seconda
+  #+caption: lettera e che finisce per "i":
+  #+begin_src sql
+    SELECT *
+    FROM Impiegato AS I
+    WHERE I.Cognome LIKE '_o%i'
+  #+end_src
+
+* Tratti comuni e differenze con l'algebra relazionale
+
+** Logica a tre valori
+
+  Il valore nullo di un attributo può significare che l'attributo *non* è
+  *applicabile*, o che il valore è applicabile ma è *sconosciuto*. L'algebra
+  booleana non distingue tra un dato sconosciuto e un dato falso, il linguaggio
+  SQL, invece, implementa la *logica a tre valori* dell'algebra relazionale. La
+  sintassi per selezionare i termini con valori nulli è:
+
+  \[
+  \textit{Attributo} \texttt{ is [ not ] null}
+  \]
+
+  Il predicato =is null= risulta vero solo se l'attributo ha valore nullo. Il
+  predicato =is not null= è la sua negazione. Ad esempio, il predicato:
+
+  \[
+  \texttt{Stipendio > 40}
+  \]
+
+  sarà:
+
+  + =true=: per le righe in cui l'attributo =stipendio= è *maggiore* di 40,
+  + =false=: per le righe in cui l'attributo =stipendio= è *minore* di 40,
+  + =unknown=: per le righe in cui l'attributo è =null=
+
+** Duplicati
+
+  Una significativa differenza tra SQL e l'algebra relazionale

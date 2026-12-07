@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: f2a3592c-4b54-48a0-b5b6-7d49789c8536
+:CREATED: [2026-11-20 Fri 19:04]
+:END:
+#+title: disjoint-set
+#+author: melt
+#+filetags: :uni:
+
+* Strutture dati per insiemi disgiunti

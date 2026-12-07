@@ -1,0 +1,22 @@
+:PROPERTIES:
+:ID: b0513efe-7ba3-4aa1-b66a-4defff1e2332
+:CREATED: [2024-09-29 Mon 01:00]
+:BOOK_TITLE: Programmazione di base e avanzata con Java - Walter Savitch
+:END:
+#+title: java-language
+#+author: melt
+#+filetags: :uni:index:
+
+* [..]
+
+
+
+* I Metodi: Concetti Base
+
+  [[id:3f343243-2234-4330-8a96-d3bba09d14de][metodi]]
+
+* Approfondimenti su Classi, Oggetti e Metodi
+
+  [[id:1bd473c6-11cc-4e73-8252-5bd42aebbf21][costruttori]]
+
+* [..]

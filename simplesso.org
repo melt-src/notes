@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: fa87369d-b502-4b9d-b883-82757de64c36
+:CREATED: [2026-11-20 Fri 19:14]
+:END:
+#+title: simplesso
+#+author: melt
+#+filetags: :uni:
+
+* L'algoritmo del simplesso

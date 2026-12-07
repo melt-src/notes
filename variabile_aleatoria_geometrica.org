@@ -1,0 +1,262 @@
+:PROPERTIES:
+:ID: fbe8cbff-8960-4050-89a0-5e5b97f06aad
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: va-geometrica
+#+author: melt
+#+filetags: :uni:
+
+* Variabili aleatorie Geometriche
+
+  Spesso, studiando un esperimento aleatorio, come un [[id:4a6bf656-3b49-441a-8277-a572e40f59c6][processo di Bernoulli]], si
+  è interessati a prevedere l'istante in cui si verificherà il primo
+  successo. Allora, la [[id:6f4db9b1-37af-4e6a-b82f-89aee27eb6e5][variabile aleatoria discreta]] $T$ che restituisce il
+  numero della prova in cui si verifica il *primo successo* è detta variabile
+  *geometrica* di parametro $p$ se assume tutti i valori naturali:
+
+  #+begin_latex
+
+  $$
+  T(\Omega) = \mathbb{N} = \{1, 2, 3, \ldots\}
+  $$
+
+  #+end_latex
+
+  e si indica con:
+
+  #+begin_latex
+
+  $$
+  T \sim \text{Geo}(p)
+  $$
+
+  #+end_latex
+
+** Densità discreta
+
+  Affinché il primo successo avvenga esattamente alla prova $k$, è necessario che
+  si verifichino $k-1$ insuccessi consecutivi seguiti da un successo alla prova
+  k-esima. Sfruttando l'indipendenza delle prove di [[id:909efed7-41c1-482d-a2de-90b39043db83][Bernoulli]], la densità
+  discreta si calcola, per $k\in\mathbb{N}$ come:
+
+  #+begin_latex
+
+  $$
+  \rho_T(k) = P(T=k) = p(1-p)^{k-1}
+  $$
+
+  #+end_latex
+
+  graficamente, la densità mostra come i valori iniziali siano i più
+  probabili. Per $p=0.5$ si osserva un "*decadimento rapido*":
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar, axis lines=left,
+      ymin=0, ymax=0.6,
+      xmin=0.5, xmax=8.5,
+      width=8cm, height=5cm,
+      bar width=2pt,
+      title={$T \sim \text{Geo}(0.5)$},
+      xlabel={$k$ (istante primo successo)}, ylabel={$\rho_T(k)$},
+      xtick={1,2,3,4,5,6,7,8}
+    ]
+      \addplot[color=red, fill=red] coordinates {
+        (1,0.5) (2,0.25) (3,0.125) (4,0.0625) (5,0.0312) (6,0.0156) (7,0.0078) (8,0.0039)
+      };
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex
+
+  , mentre nel caso con probabilità più bassa $p=0.2$, la probabilità si
+  distribuisce su più valori producendo una "*coda lunga*":
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar, axis lines=left,
+      ymin=0, ymax=0.3,
+      xmin=0.5, xmax=12.5,
+      width=8cm, height=5cm,
+      bar width=2pt,
+      title={$T \sim \text{Geo}(0.2)$},
+      xlabel={$k$}, ylabel={$\rho_T(k)$},
+      xtick={1,2,3,4,5,6,7,8,9,10,11,12}
+    ]
+      \addplot[color=red, fill=red] coordinates {
+        (1,0.2) (2,0.16) (3,0.128) (4,0.102) (5,0.082) (6,0.065)
+        (7,0.052) (8,0.042) (9,0.033) (10,0.026) (11,0.021) (12,0.017)
+      };
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex
+
+*** Natura algebrica della densità discreta geometrica
+
+  La natura algebrica della densità di una geometrica è simile a quella di una
+  [[id:4a6bf656-3b49-441a-8277-a572e40f59c6][binomiale]]. Infatti si può motivare la struttura della formula osservando la
+  sequenza degli eventi:
+
+  #+begin_latex
+
+  \begin{align*}
+  P(T=1) &= P(X_1=1) = p \\
+  P(T=2) &= P(X_1=0, X_2=1) = (1-p)p \\
+  P(T=k) &= P(X_1=0, \ldots, X_{k-1}=0, X_k=1) = (1-p)^{k-1}p
+  \end{align*}
+
+  #+end_latex
+
+** Valore atteso
+
+  Il [[id:ca3dba31-a9e7-489b-848d-30749ad4d500][valore atteso]] di una variabile geometrica rappresenta il numero medio di
+  prove necessarie per ottenere il primo successo ed è pari a:
+
+  #+begin_latex
+
+  $$
+  E[T] = \frac{1}{p}
+  $$
+
+  #+end_latex
+
+  La dimostrazione sfrutta la derivata della [[id:af17d470-01a1-42b6-9077-0d2ced3b0d76][serie geometrica]]:
+
+  #+begin_latex
+
+  \begin{align*}
+  E[T] &= \sum_{k=1}^{\infty} k \cdot p(1-p)^{k-1} = p \cdot \sum_{k=1}^{\infty} \left\{ -\frac{d}{dp} (1-p)^k \right\} \\
+  &= -p \cdot \frac{d}{dp} \left\{ \sum_{k=1}^{\infty} (1-p)^k \right\} = -p \cdot \frac{d}{dp} \left\{ \frac{1}{1-(1-p)} - 1 \right\} \\
+  &= -p \cdot \frac{d}{dp} \left\{ \frac{1}{p} \right\} = -p \cdot \left( -\frac{1}{p^2} \right) = \frac{1}{p}
+  \end{align*}
+
+  #+end_latex
+
+** Varianza
+
+  La [[id:c78b2a1e-6ba6-497e-8c0b-bff2aacddcc7][varianza]] di una variabile geometrica è data da:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[T] = \frac{1-p}{p^2}
+  $$
+
+  #+end_latex
+
+** Funzione di ripartizione
+
+  La funzione di ripartizione di una variabile geometrica rappresenta la
+  probabilità accumulata che il primo successo si verifichi entro il t-esimo
+  tentativo. Per ogni valore reale $t \in \mathbb{R}$, essa è definita
+  formalmente come:
+
+  #+begin_latex
+
+  \[
+  F_T(t) = P(T \le t) = \begin{cases}
+  0 & \text{se } t < 1 \\
+  1 - (1-p)^{\lfloor t \rfloor} & \text{se } t \ge 1
+  \end{cases}
+  \]
+
+  #+end_latex
+
+*** Osservazioni sulla probabilità in coda
+
+  Spesso è interessante calcolare la probabilità che il primo successo avvenga
+  *dopo* l'n-esima prova. Tale evento si verifica se e solo se le prime $n$ prove
+  sono state tutte dei fallimenti:
+
+  #+begin_latex
+
+  $$
+  P(T > n) = P(X_1=0, \ldots, X_n=0) = (1-p)^n \quad \forall n \in \mathbb{N}
+  $$
+
+  #+end_latex
+
+  di conseguenza, si ricava per complemento la funzione di ripartizione:
+
+  #+begin_latex
+
+  $$
+  P(T \leq n) = \sum_{k=1}^{n} \rho_T(k) = 1 - P(T > n) = 1 - (1-p)^n
+  $$
+
+  #+end_latex
+
+  Infine, si osserva che il successo avviene quasi certamente in un tempo finito.
+  La probabilità totale è data dalla [[id:af17d470-01a1-42b6-9077-0d2ced3b0d76][serie]]:
+
+  #+begin_latex
+
+  $$
+  P(T < +\infty) = \sum_{k=1}^{\infty} \rho_T(k) = \sum_{k=1}^{\infty} p(1-p)^{k-1}
+  $$
+
+  #+end_latex
+
+  Trattandosi di una *serie geometrica* di ragione $r = (1-p)$, poiché per
+  ipotesi $p \in (0, 1]$, si ha che $|r| < 1$. La serie è dunque *convergente*
+  e, per i teoremi algebrici sulla somma della serie geometrica, si ha:
+
+  #+begin_latex
+
+  $$
+  \sum_{k=1}^{\infty} p(1-p)^{k-1} = p \cdot \frac{1}{1-(1-p)} = \frac{p}{p} = 1
+  $$
+
+  #+end_latex
+
+  Il carattere convergente della serie con somma unitaria conferma la coerenza
+  della distribuzione su tutto il supporto $\mathbb{N}$.
+
+** Esempio applicativo: tentativi di connessione a un server
+
+  Un client tenta ripetutamente di stabilire una connessione a un server remoto
+  tramite un canale di rete instabile. Ogni tentativo di connessione costituisce
+  una prova di Bernoulli indipendente che ha successo con probabilità $p = 0.2$.
+
+  Sia $T$ la variabile aleatoria che indica il *numero del tentativo in cui la
+  connessione viene stabilita con successo*. Assumiamo $T \sim
+  \text{Geo}(0.2)$. La probabilità che la connessione riesca esattamente al
+  terzo tentativo ($k=3$) è:
+
+  #+begin_latex
+
+  $$
+  P(T = 3) = \rho_T(3) = (1 - 0.2)^{3-1} \cdot 0.2 = (0.8)^2 \cdot 0.2 = 0.64 \cdot 0.2 = 0.128 = 12.8\%
+  $$
+
+  #+end_latex
+
+  mentre la probabilità che la connessione riesca entro il terzo tentativo
+  ($k\geq3$) è:
+
+  #+begin_latex
+
+  $$
+  P(T \le 3) = F_T(3) = 1 - (1 - 0.2)^3 = 1 - (0.8)^3 = 1 - 0.512 = 0.488 = 48.8\%
+  $$
+
+  #+end_latex
+
+  infine, il numero medio di tentativi attesi prima di connettersi:
+
+  #+begin_latex
+
+  $$
+  E[T] = \frac{1}{p} = \frac{1}{0.2} = 5 \text{ tentativi}
+  $$
+
+  #+end_latex

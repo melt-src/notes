@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: ae4111b5-1954-4f0d-a443-16fedecd8dd7
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: succ-lim-not
+#+author: melt
+#+filetags: :uni:

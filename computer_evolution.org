@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: a3cb7062-1e4a-4347-a358-2b516e21da3a
+:CREATED: [2025-09-29 Tue 01:00]
+:END:
+#+title: computers-evolution
+#+author: melt
+#+filetags: :uni:

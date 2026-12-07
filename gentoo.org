@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: bedfc72b-8b40-476a-9784-261f3d399a3b
+:CREATED: [2026-07-25 Sat 13:51]
+:BOOK_TITLE: [[https://wiki.gentoo.org/wiki/Handbook:AMD64/Installation/About][Gentoo Handbook]]
+:END:
+#+title: gentoo
+#+author: melt
+#+filetags: :uni:index:

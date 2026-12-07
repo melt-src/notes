@@ -1,0 +1,84 @@
+:PROPERTIES:
+:ID: a913dbdc-9011-48bd-9d41-2d03255268a0
+:CREATED: [2026-11-22 Sun 16:15]
+:END:
+#+title: lis-example
+#+author: melt
+#+filetags: :uni:
+
+** Esempio:
+
+  Sia data la sequenza $X = \langle 6, 4, 7, 3, 5, 9, 11, 8 \rangle$ di lunghezza $n = 8$.
+
+*** Calcolare la lunghezza della LIS
+
+  L'esecuzione dell'algoritmo $\proc{LIS-Length}(X, 8)$ calcola iterativamente i
+  vettori $c[1 \dots 8]$ e $b[1 \dots 8]$:
+
+#+begin_latex
+
+  \begin{center}\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+    % Indici sopra le celle
+    \foreach \i in {1,...,8} {
+      \node at (\i * 1.3 - 0.65, 1.9) {$\i$};
+    }
+
+    % --- Vettore b ---
+    \node[anchor=east] at (-0.2, 1.3) {$b[1 \dots 8]$};
+    \foreach \i/\v in {1/0, 2/0, 3/1, 4/0, 5/2, 6/3, 8/3} {
+      \draw[thick] ((\i - 1) * 1.3, 1.0) rectangle ++(1.3, 0.6);
+      \node at (\i * 1.3 - 0.65, 1.3) {$\v$};
+    }
+    % Cella di partenza b[7] (associata a ind-m = 7)
+    \draw[thick, fill=cyan!30] (6 * 1.3, 1.0) rectangle ++(1.3, 0.6);
+    \node at (7 * 1.3 - 0.65, 1.3) {$\mathbf{6}$};
+
+    % --- Vettore c ---
+    \node[anchor=east] at (-0.2, 0.3) {$c[1 \dots 8]$};
+    \foreach \i/\v in {1/1, 2/1, 3/2, 4/1, 5/2, 6/3, 8/3} {
+      \draw[thick] ((\i - 1) * 1.3, 0) rectangle ++(1.3, 0.6);
+      \node at (\i * 1.3 - 0.65, 0.3) {$\v$};
+    }
+    % Cella di valore massimo c[7]
+    \draw[thick, fill=cyan!30] (6 * 1.3, 0) rectangle ++(1.3, 0.6);
+    \node at (7 * 1.3 - 0.65, 0.3) {$\mathbf{4}$};
+
+    % Frecce di tracciamento sui puntatori di b (a ritroso partendo da ind-m = 7)
+    % da 7 a b[7] = 6
+    \draw[->, >=stealth, orange!90!black, thick] (7 * 1.3 - 0.65, 2.15) to[bend right=45] (6 * 1.3 - 0.65, 2.15);
+    % da 6 a b[6] = 3
+    \draw[->, >=stealth, orange!90!black, thick] (6 * 1.3 - 0.65, 2.15) to[bend right=45] (3 * 1.3 - 0.65, 2.15);
+    % da 3 a b[3] = 1
+    \draw[->, >=stealth, orange!90!black, thick] (3 * 1.3 - 0.65, 2.15) to[bend right=45] (1 * 1.3 - 0.65, 2.15);
+  \end{tikzpicture}\end{center}
+
+  #+end_latex
+
+  Al termine dell'algoritmo si ha $m = 4$ e $\id{ind\hyph m} = 7$ (poiché il valore massimo
+  si ottiene in $c[7]$). La lunghezza della LIS è quindi:
+
+  $$\max \{c_1, \dots, c_8\} = 4$$
+
+*** Ricostruire la LIS
+
+  La chiamata iniziale $\proc{Print-LISv}(X, b, \id{ind\hyph m})$ ovvero con $i = 7$,
+  ripercorre a ritroso i predecessori indicati nel vettore $b$:
+
+  #+begin_latex
+
+  \begin{alignat*}{2}
+  Z^{(7)} &= Z^{(b[7])} \mid x_7 = Z^{(6)} \mid 11             && \quad \text{poiché } b[7] = 6 \ (x_7 = 11) \\
+          &= (Z^{(b[6])} \mid x_6) \mid 11 = (Z^{(3)} \mid 9) \mid 11 && \quad \text{poiché } b[6] = 3 \ (x_6 = 9) \\
+          &= ((Z^{(b[3])} \mid x_3) \mid 9) \mid 11 = ((Z^{(1)} \mid 7) \mid 9) \mid 11 && \quad \text{poiché } b[3] = 1 \ (x_3 = 7) \\
+          &= ((\langle x_1 \rangle \mid 7) \mid 9) \mid 11     && \quad \text{caso base: } b[1] = 0 \implies Z^{(1)} = \langle x_1 \rangle = \langle 6 \rangle \\
+          &= ((\langle 6 \rangle \mid 7) \mid 9) \mid 11 \\
+          &= (\langle 6, 7 \rangle \mid 9) \mid 11 \\
+          &= \langle 6, 7, 9 \rangle \mid 11 \\
+          &= \langle 6, 7, 9, 11 \rangle
+  \end{alignat*}
+
+  #+end_latex
+
+  La più lunga sottosequenza crescente calcolata è dunque:
+
+  $$Z = \langle 6, 7, 9, 11 \rangle$$

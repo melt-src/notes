@@ -1,0 +1,25 @@
+:PROPERTIES:
+:ID: ea52b8a5-e1df-4ed0-a826-7bc08ba51f60
+:CREATED: [2026-09-21 Mon 16:46]
+:END:
+#+title: good-meal-problem
+#+author: melt
+#+email: melt@campus.unimib.it
+#+latex_class: cs-paper
+#+latex_header: \author{melt\thanks{Equal contribution.}}
+#+latex_header: \affil{Università di Milano Bicocca \\ \texttt{melt@campus.unimib.it}}
+#+filetags: :uni:paper:
+
+#+options: toc:t
+
+#+begin_abstract
+This is the abstract. [fn:1]
+#+end_abstract
+
+* Introduction
+
+The paper starts here.
+
+* Bibliography
+
+[fn:1] Footnote example.

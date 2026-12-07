@@ -1,0 +1,38 @@
+:PROPERTIES:
+:ID: 02ce80e8-b795-4b9d-8768-f9550b49a385
+:CREATED: [2026-10-11 Sun 19:42]
+:END:
+#+title: sequenza
+#+author: melt
+#+filetags: :uni:
+
+* Coppie e n-uple ordinate
+
+
+
+* Sequenze
+
+  Sia S un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme]], $\sigma$ si dice *sequenza finita* di elementi di S *se e solo
+  se* $\sigma$ è una n-upla ordinata:
+
+  #+begin_latex
+
+  $$
+  \sigma=\langle s_1,\ldots,s_n\rangle
+  $$
+
+  #+end_latex
+
+  per qualche intero $n$ e ciascun $s_i\in S$. Una *sequenza* $\sigma'$ è detta
+  *sottosequenza* di $\sigma$, indicato $\sigma'\sqsubseteq\sigma$, se e solo se:
+
+  #+begin_latex
+
+  $$
+  \sigma'=\langle s_k,s_{k+1},\ldots,s_{m-1},s_m \rangle,
+  \text{ con } 1\leq k\leq m \leq n
+  $$
+
+  #+end_latex
+
+  le sottosequenze che hanno $k=1$ sono dette *prefissi*, si indicano con $\sigma_k$.

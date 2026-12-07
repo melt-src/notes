@@ -1,0 +1,41 @@
+:PROPERTIES:
+:ID: bb7a1fc6-49a4-454a-9d14-c8ead8c4ec66
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: sum-array
+#+author: melt
+#+filetags: :uni:
+
+  Consider the procedure *SUM-ARRAY* on the facing page. It computes the sum of
+  the $n$ numbers in array $A[1:n]$. State a loop invariant for this procedure,
+  and use its initialization, maintenance, and termination properties to show
+  that the *SUM-ARRAY* procedure returns the sum of the numbers in $A[1:n]$.
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{Sum-Array}(A, n)$}
+  \li $\id{sum} = 0$
+  \li \For $i = 1$ \To $n$
+  \li     \Do $\id{sum} = \id{sum} + A[i]$
+      \End
+  \li \Return $\id{sum}$
+  \end{codebox}
+
+  #+end_latex
+
+  Proof of correctness using the loop invariant method:
+
+    + *Initialization*: for $i = 1$ variable $sum$ value is $A[i]$. The variable
+      $sum$ then stores the value of the sum of each element stored in the
+      subarray $A[1:i]$.
+
+    + *Maintenance*: for each increment of $i$ the value stored in $A[i]$ is
+      summed to the current value of $sum$, so it can be said that at each
+      iteration of the loop the variable $sum$ stores the sum of the elements
+      stored in the subarray $A[1:i]$.
+
+    + *Termination*: once the loop variable $i$ is incremented to the value of $n$
+      (representing the size of the array $A[1:n]$) the loop terminates, so the
+      value stored in $sum$ is $\sum_{i=1}^{n}A[i]$. Hence, *the algorithm is
+      correct*. $\square$

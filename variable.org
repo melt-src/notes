@@ -1,0 +1,93 @@
+:PROPERTIES:
+:ID: 0593bcf9-6965-42b6-a01e-eca6d90af083
+:CREATED: [2025-09-29 Tue 01:00]
+:END:
+#+title: variables
+#+author: melt
+#+filetags: :uni:
+
+* Names, Bindings and Scopes
+
+  The concepts of names, bindings, and scopes are among the most fundamental in
+  the semantics of programming languages. Names are the primary mechanism
+  through which we, as programmers, refer to entities within a program, such as
+  variables and subprograms. A *variable*, which is an *abstraction of a memory
+  cell*, possesses several key attributes, including a *name*, an *address* in
+  memory, a *type*, and a *value*.The association between these attributes and
+  the variable itself is established through a process called *binding*. The
+  rules of a language that dictate where a *name* is visible and can be used are
+  defined by its *scope*. Together, these concepts form the foundation for how
+  data and operations are organized and accessed within a program.
+
+**  Names
+
+  At the most basic level, a *name is* simply *an identifier* a string of
+  characters used to *label a programmable entity*. The design of naming rules
+  within a language, however, involves several critical considerations that
+  impact writability and readability.
+
+  One of the primary design issues is *case sensitivity*. Languages like C, C++,
+  Java, and C# treat uppercase and lowercase letters as distinct, meaning
+  'name', 'Name', and 'NAME' are three different identifiers. While this offers
+  flexibility, it can be detrimental to readability, as seemingly similar names
+  may refer to entirely different entities, creating a potential source of
+  subtle and hard-to-find bugs.
+
+  Another crucial aspect is the handling of *special words*. These are words
+  used by the language to form its statements, such as 'if', 'while', or
+  'class'. Most modern languages use *reserved words*, which are special words
+  that cannot be used as programmer-defined names. This prevents ambiguity. For
+  example, COBOL is notorious for its large number of reserved words (around
+  300), which can create difficulties for programmers trying to choose
+  meaningful names. An alternative, less common approach is to use *keywords*,
+  which are only special in certain contexts. Fortran provides a classic
+  example, where a programmer could write 'Real Integer', declaring a variable
+  named 'Integer' of type 'Real'. While this adds flexibility, it can make
+  parsing and reading the code more complex.
+
+  The actual form of names has evolved significantly. Early languages like
+  Fortran were highly restrictive, limiting names to six characters. Modern
+  languages offer much more freedom, typically allowing names to start with a
+  letter followed by any combination of letters, numbers, and underscores, with
+  no practical length limit. Some languages use special characters to convey
+  additional information. In PHP, all variable names must begin with a dollar
+  sign. In Perl, the initial character (/like '$', '@', or '%'/) indicates the
+  variable's type (/e.g. scalar, array, or hash/). Similarly, in Ruby, '@' and '@@'
+  denote instance and class variables, respectively. These conventions make the
+  type or kind of a variable immediately apparent from its name.
+
+** Variables
+
+  A variable can be thought of as a sextuple of attributes: $\id{name}$, $\id{address}$,
+  $\id{value}$, $\id{type}$, $\id{lifetime}$, and $\id{scope}$:
+
+  $$
+  x=\langle n,a,v,l,s\rangle
+  $$
+
+  where:
+
+  + $n:$ *name*, the identifier discussed above.
+
+  + $a:$ *address*, refers to the specific memory address with which the
+    variable is associated. This address is sometimes called the variable's
+    *l-value*, as it is the location required when the variable appears on the
+    *left side* of an *assignment statement*. The association between a name and
+    an address is *not always permanent*; a variable can be associated with
+    different addresses at different times, for example, in recursive subprogram
+    calls. When multiple names refer to the same memory address, this is known
+    as *aliasing*, a feature that can significantly complicate program
+    verification and readability.
+
+  - $v:$ *value*, the content of the memory location associated with the
+    variable. The value is known as the variable's *r-value* because it is what
+    is retrieved when the variable is used on the right side of an assignment or
+    in an expression.
+
+  - $t:$ *type*, defines the range of values it can store and the set of
+    operations that can be performed on it. For example, the 'int' type in Java
+    not only restricts the variable to whole numbers but also defines its value
+    range and allows operations like addition and multiplication.
+
+  The final two attributes, lifetime and scope, are complex enough to warrant
+  their own detailed discussion.

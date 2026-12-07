@@ -1,0 +1,41 @@
+:PROPERTIES:
+:ID: 0edabbe3-40bf-4b72-859e-e3b04c98190a
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: analisi-progettazione-software
+#+author: melt
+#+filetags: :uni:index:
+
+* Analisi e Progettazione Orientata agli Oggetti
+
+
+
+* Iterativo ed Evolutivo
+
+
+
+* Agile
+
+
+
+* Studi di Caso
+
+  [[id:e2b327c4-d12d-4a55-82e9-b99f6d086a3d][rubrica]]
+
+* Ideazione
+
+
+
+* Requisiti Evolutivi
+
+
+
+* Casi d'uso
+
+
+
+* Iterazione 1: Concetti Fondamentali
+
+
+
+*

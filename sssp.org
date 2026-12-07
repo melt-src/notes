@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 1dbb0858-dd61-48b9-8021-9b7d7887ab61
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: sssp
+#+author: melt
+#+filetags: :uni:

@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 37bf8b1a-e2aa-4e72-bdb7-ec32d5dd66a6
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: numeri-irrazionali
+#+author: melt
+#+filetags: :uni:

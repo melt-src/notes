@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 653f218d-7c8a-41a7-b44d-d0394550ec88
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: prodotto-cartesiano
+#+author: melt
+#+filetags: :uni:

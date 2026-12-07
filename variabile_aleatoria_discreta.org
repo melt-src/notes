@@ -1,0 +1,147 @@
+:PROPERTIES:
+:ID: 6f4db9b1-37af-4e6a-b82f-89aee27eb6e5
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: va-discrete
+#+author: melt
+#+filetags: :uni:
+
+* Definizione di variabile aleatoria discreta
+
+  Una [[id:f9225f80-9974-44fa-98d5-149017f93193][variabile aleatoria]] si dice *discreta* se i valori che può assumere sono un
+  *insieme finito* oppure un insieme *infinito numerabile*:
+
+  #+begin_latex
+
+  $$
+  X(\Omega)=\{x_1,\ldots,x_n:n\in\mathbb{N}\}\subseteq\mathbb{R}
+  $$
+
+  #+end_latex
+
+** Densità discreta
+
+  Ad ogni variabile aleatoria discreta è possibile associare una *densità
+  discreta*, anche detta *distribuzione di probabilità*:
+
+  #+begin_latex
+
+  $$
+  \rho_X(x_i)=P(X=x_i)
+  $$
+
+  #+end_latex
+
+  informalmente, la densità discreta quantifica la /probabilità che
+  una variabile aleatoria $X$ assuma il valore $x_i$/, ed è dunque definita come
+  una funzione:
+
+  #+begin_latex
+
+  $$
+  \rho_X:\mathbb{R}\rightarrow[0,1]
+  $$
+
+  #+end_latex
+
+** Proprietà della densità discreta
+
+  La densità discreta gode di diverse proprietà, ad esempio, assume
+  valore nullo se $x_i$ non è un valore assunto dalla variabile aleatoria
+  discreta $X$:
+
+  #+begin_latex
+
+  $$
+  x_i\notin X\Leftrightarrow\rho_X(x_i)=0
+  $$
+
+  #+end_latex
+
+  inoltre, è sempre positiva:
+
+  #+begin_latex
+
+  $$
+  \forall i(\rho_X(x_i)\geq0)
+  $$
+
+  #+end_latex
+
+  e, poiché gli eventi $\{X=x_i\}$ sono sempre *disgiunti* per $i\geq1$,
+  rappresentando una *partizione dello spazio campionario*:
+
+  #+begin_latex
+
+  $$
+  \sum_{i\geq1}^n\rho_X(x_i)=1
+  $$
+
+  #+end_latex
+
+  la probabilità di un evento $\{X\in B\}$ inoltre può essere calcolata
+  facilmente grazie alla densità discreta:
+
+  #+begin_latex
+
+  $$
+  P(X\in B)=P(\{\omega\in\Omega:X(\omega)\in B\})=\sum_{x_i\in B}^n\rho_X(x_i)
+  $$
+
+  #+end_latex
+
+  Ad esempio, si immagini di estrarre a caso una *famiglia con due
+  figli*. L'esperimento aleatorio avrà spazio campionario:
+
+  #+begin_latex
+
+  $$
+  \Omega=\{\text{MM},\text{MF},\text{FM},\text{FF}\}
+  $$
+
+  #+end_latex
+
+  Sia $X$ una variabile aletoria discreta che rappresenta il /numero di figli
+  maschi/:
+
+  #+begin_latex
+
+  $$
+  X(\text{MM})=2,X(\text{MF})=X(\text{FM})=1,X(\text{FF})=0
+  $$
+
+  #+end_latex
+
+  si ha:
+
+  #+begin_latex
+
+  \begin{align*}
+  &P(X=0)=P(\{FF\})=\frac{1}{4} \\
+  &P(X=1)=P(\{MF,FM\})=\frac{1}{2} \\
+  &P(X=2)=P(\{MM\})=\frac{1}{4} \\
+  \end{align*}
+
+  #+end_latex
+
+  e quindi si avrà:
+
+  #+begin_latex
+
+  \begin{align*}
+  &\rho_X(0)=\rho_X(2)=\frac{1}{4}\\
+  &\rho_X(1)=\frac{1}{2} \\
+  \end{align*}
+
+  #+end_latex
+
+  si noti come l'usa di una variabile aleatoria discreta e il calcolo della
+  densità discreta abbiano *semplificato e astratto i calcoli*,
+  eliminando l'*informazione superflua* del sesso dei figli, e riducendo il
+  problema ad un *problema numerico*. Inoltre, il più delle volte, quando si è
+  interessati ad una variabile aleatoria discreta $X$, non è necessario
+  rappresentare lo spazio campionario $\Omega$ ed esprimere $X$ come funzione:
+  basta conoscere la densità discreta.
+
+  Un [[id:c91550bd-55cd-4037-8339-c491e97275d3][esempio riassuntivo]] consente di apprezzare ulteriormente l'uso delle
+  variabili aleatorie discrete e della densità discreta.

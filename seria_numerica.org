@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: af17d470-01a1-42b6-9077-0d2ced3b0d76
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: serie-numeriche
+#+author: melt
+#+filetags: :uni:

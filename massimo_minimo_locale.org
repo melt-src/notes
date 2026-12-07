@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: a3d08ab5-11fe-474d-82a8-b441fa4ba717
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: massimo-minimo-locali
+#+author: melt
+#+filetags: :uni:

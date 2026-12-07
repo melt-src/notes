@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: e5d5e952-ed2d-43e4-997f-8dd9d56e3f8e
+:CREATED: [2026-11-20 Fri 19:16]
+:END:
+#+title: pli
+#+author: melt
+#+filetags: :uni:
+
+* Programmazione lineare intera

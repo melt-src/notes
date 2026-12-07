@@ -1,0 +1,50 @@
+:PROPERTIES:
+:ID: d1a94811-ba63-4efd-a9d4-257c13efd224
+:CREATED: [2024-09-29 Mon 01:00]
+:BOOK_TITLE: Analisi Matematica I - M. Bramanti, C. Pagani, S. Salsa
+:END:
+#+title: analisi-matematica-i
+#+author: melt
+#+filetags: :uni:index:
+
+* Numeri reali e complessi
+
+  [[id:47463e91-2a34-42ce-a874-9226e32414a6][L'insieme dei numeri naturali]]
+  [[id:1a865966-022d-463f-af7c-434e3e3b9ce0][L'insieme dei numeri interi]]
+  [[id:6f308847-c77a-4c8a-8d82-b516d92aacd9][L'insieme dei numeri razionali]]
+  [[id:37bf8b1a-e2aa-4e72-bdb7-ec32d5dd66a6][L'insieme dei numeri irrazionali]]
+  [[id:f5c4abf4-9a21-4377-9dea-31b0f66a9eda][L'insieme dei numeri reali]]
+  [[id:a18ff66b-ab2b-4d5c-acd0-9014f16c6bcb][L'insieme dei numeri complessi]]
+
+* Funzioni
+
+  [[id:854ea697-c129-46c0-9067-a5c4571a5ef6][Generalità sulle funzioni]]
+  [[id:8b806f38-9ef2-415a-90a0-6a3f67c3ea57][Funzioni reali di una variabile]]
+  [[id:c39eb9f4-ae37-48c0-b8b9-5e92d569a0e6][Funzioni elementari]]
+
+* Successioni
+
+  [[id:6be13deb-fa54-47d7-a88e-571659deb097][Introduzione alle successioni, limiti di una successione]]
+  [[id:55fa85cb-520d-436f-870b-59e74b92aee8][Principio di induzione]]
+  [[id:ae4111b5-1954-4f0d-a443-16fedecd8dd7][Limiti notevoli]]
+
+* Limiti e Continuità
+
+  [[id:d22867aa-9aab-4c0c-8f9c-efcf2da22d2e][Limiti di funzioni]]
+  [[id:1dd7142d-0c78-465f-ae26-c192c601a8c4][Funzioni continue]]
+
+* Calcolo differenziale per funzioni di una variabile
+
+  [[id:68b84198-5111-4eb2-aa12-b095eb5ed5d6][Formula di Taylor-MacLaurin]]
+
+* Serie numeriche
+
+  [[id:af17d470-01a1-42b6-9077-0d2ced3b0d76][serie-numeriche]]
+
+* Calcolo integrale per funzioni di una variabile
+
+  [[id:2037aab7-284b-46e2-b4b6-5dd90ac031e7][Introduzione al calcolo integrale]]
+
+** Altro
+
+  [[id:adb189d6-601d-4656-8656-696c7adc9a8c][formula-di-gauss]]

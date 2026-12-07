@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 24680b87-d884-4d0d-808b-6a9fa94617e0
+:CREATED: [2026-11-20 Fri 19:06]
+:END:
+#+title: mst
+#+author: melt
+#+filetags: :uni:
+
+* Il problema Minimum Spanning Tree

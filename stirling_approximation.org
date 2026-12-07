@@ -1,0 +1,52 @@
+:PROPERTIES:
+:ID: f560e2e0-722b-4752-b62b-3e186010b7d5
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: stirling-approximation
+#+author: melt
+#+filetags: :uni:
+
+* Stirling's Approximation
+
+  Stirling's approximation plays a crucial role in estimating the *factorial of
+  positive integers*. The factorial function, defined for every positive natural
+  integer as:
+
+$$n! = 1 \cdot 2 \cdot 3 \cdots (n-1) \cdot n$$
+
+  grows faster than any polynomial or simple exponential function. For very large
+  values of $n$, it is useful to have an analytical approximation of the
+  factorial.
+
+  *Stirling's approximation* provides an *asymptotic estimate* of the factorial
+  for $n \to \infty$, and is expressed in the form:
+
+$$n! \sim \sqrt{2\pi n} \cdot \left(\frac{n}{e}\right)^n \cdot
+\left(1+\Theta\left(\frac{1}{n}\right)\right)$$
+
+** Proof
+
+  Stirling's approximation can be derived using advanced methods of analysis,
+  including:
+
+  + The *Laplace integral method* applied to the integral definition of the Gamma
+    function;
+
+  + *Asymptotic analysis* via the logarithm of the factorial and integration by
+    parts;
+
+  + *Series expansions* such as De Moivre's and Binet's formulas.
+
+** Application Examples
+
+  Estimate of $10!$:
+
+$$10! \sim \sqrt{2\pi \cdot 10} \cdot \left(\frac{10}{e}\right)^{10} \cdot
+\left(1+\Theta\left(\frac{1}{10}\right)\right)$$
+
+  Working out the calculations:
+
+  + $\sqrt{2\pi \cdot 10} \sim \sqrt{62.83} \sim 7.93$
+  + $\left(\frac{10}{e}\right)^{10} = \left(\frac{10}{2.718}\right)^{10} \sim
+    (3.6788)^{10} = 2755730$
+  + $10! \sim 7.93 \cdot 2755730 = 21867600$

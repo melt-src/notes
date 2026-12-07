@@ -1,0 +1,213 @@
+:PROPERTIES:
+:ID: 64dc56ed-0624-4748-8b87-6f5f780dea82
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: assiomi-probabilita
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è il calcolo delle probabilità
+
+  Il *calcolo delle probabilità* è una teoria matematica che permette di studiare
+  e descrivere *esperimenti aleatori* (/i.e. fenomeni il cui esito non è/
+  /prevedibile con certezza/). Non è affatto evidente infatti che i fenomani
+  casuali possano essere descritti mediante una teoria matematica.
+
+  #+begin_comment
+
+  Le *radici storiche* del calcolo delle probabilità riguardano il *gioco
+  d'azzardo*. La prima trattazione matematica di un problema probabilistico non
+  banale è contenuta in uno *scambio epistolare* tra *Blair Pascal* e *Pierre de
+  Fermat*, motivato da due problemi di gioco d'azzardo.
+
+  #+end_comment
+
+* Descrivere esperimenti aleatori
+
+  La descrizione matematica di un esperimento aleatorio si articola in tre
+  passi:
+
+  1. *SPAZIO CAMPIONARIO*: l'insieme $\Omega$ che contiene *tutti i possibili esiti*
+     dell'esperimento.
+
+  2. *EVENTO*: sottoinsieme $A\subseteq\Omega$ dello spazio campionario
+
+  3. *PROBABILITÀ*: funzione che mappa ad ogni evento $A\subseteq\Omega$ un "*grado
+     di fiducia*" tra $0$ e $1$ che l'evento si verifichi.
+
+  Sono possibili diverse interpretazioni del concetto di probabilità. Un punto
+  di vista *soggettivista* attribuisce un grado di fiducia "adeguato al contesto"
+  dell'esperimento aleatorio. Un punto di vista *frequentista* attribuisce invece
+  il grado di fiducia ad una *frazione asintotica* di volte in cui si verifica un
+  evento $A$, ripetendo un esperimento.
+
+** Spazi di probabilità uniforme
+
+  Uno *spazio di probabilità uniforme* è definito come una coppia $\langle \Omega,
+  P \rangle$,
+  formata da un insieme, o spazio campionario $\Omega$ e da una
+  funzione $P$ tali che:
+
+  #+begin_latex
+
+
+  $$
+  P(A)=\frac{|A|}{|\Omega|}\text{, }\forall A\subseteq\Omega
+  $$
+
+  #+end_latex
+
+  e tali che:
+
+  #+begin_latex
+
+  $$
+  P(\{\omega\})=\frac{1}{|\Omega|}=\frac{1}{n}\text{, }\forall\omega\in\Omega
+  $$
+
+  #+end_latex
+
+  Uno spazio di probabilità uniforme è il modello appropriato per *descrivere
+  esperimenti aleatori* i cui esisti $\omega\in\Omega$ siano *tutti
+  equiprobabili*. Quando si dice "/si scelga casualmente un ogetto in un insieme
+  finito/", senza ulteriori precisazioni, si sottintende che la scelta è
+  effettuata in *modo uniforme*. Affinché la probabilità uniforme sia ben
+  definita, lo spazio campionario $\Omega$ *deve essere finito*.
+
+* Assiomi della probabilità
+
+  La teoria moderna della probabilità fu assiomizzata nel 1933 da [[https://en.wikipedia.org/wiki/Andrey_Kolmogorov][Andrej
+  Kolmogorov]], e si fonda sul seguente assioma:
+
+** Definizione di Probabilità
+
+  Sia $\Omega$ uno spazio campionario. Si dice *probabilità* qualsiasi funzione:
+
+  #+begin_latex
+
+  $$
+  P:\Omega\rightarrow[0,1]
+  $$
+
+  #+end_latex
+
+  che soddisfa i seguenti *assiomi*:
+
+  1. Assioma dell'*evento certo*:
+
+  #+begin_latex
+
+    $$
+    P(\Omega)=1
+    $$
+
+  #+end_latex
+
+  2. Assioma di *additività*:
+
+  #+begin_latex
+
+  $$
+  A\cap B = \emptyset \rightarrow P(A\cup B)=P(A)+P(B)
+  $$
+
+  #+end_latex
+
+  a partire dalla definizione assiomatica di probabilità si possono dedurre
+  diverse altre proprietà:
+
+** Probabilità uniforme
+
+  Dato uno spazio campionario *finito* $\Omega$ e un evento $A\subseteq\Omega$, la
+  *probabilità uniforme* che questo evento si verfichi è definita come:
+
+  #+begin_latex
+
+  $$
+  P(A)=\frac{|A|}{|\Omega|}
+  $$
+
+  #+end_latex
+
+** Proprietà di Proposizione
+
+*** Probabilità dell'insieme vuoto
+
+  #+begin_latex
+
+  $$
+  P(\emptyset)=0
+  $$
+
+  #+end_latex
+
+
+  L'intuizione dietro questa proprietà è l'identificazione dell'insieme vuoto
+  con l'*evento impossibile*. Se lo spazio campionario $\Omega$ rappresenta la
+  totalità degli esiti prevedibili (/la certezza/), l'assenza di esiti non può
+  avere alcun grado di fiducia.
+
+*** Complementare
+
+  #+begin_latex
+
+  $$
+  \forall A.(P(A^c)=1-P(A))
+  $$
+
+  #+end_latex
+
+  da cui segue:
+
+  #+begin_latex
+
+  \begin{align*}
+  &\Omega=A\cup A^c \\
+  &A\cap A^c = \emptyset\\
+  &P(\Omega)=P(A)+P(A^c)\equiv P(A)=1-P(A^c)\\
+  \end{align*}
+
+  #+end_latex
+
+  Poiché un evento $A$ e il suo opposto $A^c$ (/i.e il fatto che $A$ non si
+  verifichi/) sono *disgiunti* e la loro unione copre l'intero spazio $\Omega$,
+  la probabilità si "spartisce" tra i due.
+
+*** Addizione di Probabilità
+
+  #+begin_latex
+
+  $$
+  \forall A,B.(P(A\cup B)=P(A)+P(B)-P(A\cap B)
+  $$
+
+  #+end_latex
+
+  L'intuizione è quella di "correggere" il "*problema del doppio conteggio*":
+  quando si vuole calcolare la probabilità che si verifichi $A\lor B$, sommare
+  semplicemente $P(A)$ e $P(B)$ è corretto solo se i due eventi non hanno esiti
+  in comune (/i.e. sono disgiunti/). Se l'intersezione $A \cap B$ non è vuota,
+  quegli esiti vengono sommati due volte (/una volta dentro $A$ e una dentro
+  $B$/). Dunque è necessario sottrarre $P(A \cap B)$ una volta per ristabilire il
+  bilancio corretto.
+
+*** Monotonia
+
+  #+begin_latex
+
+  $$
+  (A\subseteq B)\rightarrow P(A) \leq P(B)
+  $$
+
+  #+end_latex
+
+  L'intuizione in questo caso riguarda il concetto di *contenimento degli
+  esiti*. Se l'evento $A$ implica l'evento $B$ (ovvero $A$ è un sottoinsieme di
+  $B$), ogni volta che si verifica $A$, si è verificato automaticamente anche
+  $B$; di conseguenza, $B$ avrà probabilità *almeno pari* ad $A$, poiché possiede
+  tutti gli esiti di $A$ più (/eventualmente/) altri.
+
+** Esempi
+
+  Grazie a tali proprietà si possono risolvere una classe di
+  problemi defita come *"almeno uno"*: [[id:87313f5a-a8d1-4236-b00c-77a8772249b9][problemi-almeno-uno]]

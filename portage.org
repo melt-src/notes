@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: f1671026-1478-453d-befd-2cad270783f3
+:CREATED: [2026-07-25 Sat 13:59]
+:END:
+#+title: portage
+#+author: melt
+#+filetags: :uni:

@@ -1,0 +1,112 @@
+:PROPERTIES:
+:ID: 87313f5a-a8d1-4236-b00c-77a8772249b9
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: problema-almeno-uno
+#+author: melt
+#+filetags: :uni:
+
+* Problema A
+
+  #+begin_quote
+
+  Qual è la probabilità di ottenere *almeno un* $6$ lanciando due dadi regolari a
+  sei facce?
+
+  #+end_quote
+
+  Si inizia col definire lo *spazio campionario*:
+
+  #+begin_latex
+
+    \begin{align*}
+    \Omega
+    &= \{1,2,3,4,5,6\}\times\{1,2,3,4,5,6\}\\
+    &=\{\langle x,y \rangle :1\leq x,y\leq 6\text{, con }x,y\in\mathbb{N}\}
+    \end{align*}
+
+  #+end_latex
+
+  con:
+
+  #+begin_latex
+
+  $$|\Omega|=6\times 6=36$$
+
+  #+end_latex
+
+  , in questo caso la *probabilità* è uniforme su $\Omega$. In secondo luogo si
+  definisce formalmente l'*evento* /"esce almeno un sei"/:
+
+  #+begin_latex
+
+  $$
+  A=\{\omega=\langle x,y \rangle \in\Omega: x=6 \lor y=6\}
+  $$
+
+  #+end_latex
+
+  , il problema può quindi essere risolto per *conteggio diretto*:
+
+  #+begin_latex
+
+  $$|A|=11 \implies P(A)=\frac{|A|}{|\Omega|}=\frac{11}{36}$$
+
+  #+end_latex
+
+  o per complemento (/i.e. "non esce nemmeno un sei"/):
+
+  #+begin_latex
+
+  $$
+  A^c=\{1,2,3,4,5\}\times\{1,2,3,4,5\}
+  $$
+
+  #+end_latex
+
+  quindi $|A^c|=5\times 5=25$, per cui:
+
+  #+begin_latex
+
+  $$P(A^c)=\frac{|A^c|}{|\Omega|}=\frac{25}{36} \implies P(A)=1-P(A^c)=1-\frac{25}{36}=\frac{11}{36}$$
+
+  #+end_latex
+
+* Problema B
+
+  #+begin_quote
+
+  Si stima che il 30% dei cittadini U.S.A. sia obeso, il 3% sia diabetico
+  e il 2% entrambe le cose. Quale frazione di cittadini presenta *almeno uno*
+  di questi fattori?
+
+  #+end_quote
+
+  In questo caso lo *spazio campionario* rappresenta l'insieme dei cittadini
+  U.S.A., la *probabilità* è uniforme. Gli *eventi* sono definiti come segue:
+
+  + $A=$ /"l'individuo è obeso"/ $\implies P(A)=0{,}30$
+  + $B=$ /"l'individuo è diabetico"/ $\implies P(B)=0{,}03$
+  + $A\cap B=$ /"l'individuo è obeso e diabetico"/ $\implies P(A\cap B)=0{,}02$
+
+  , mentre l'*evento cercato* (/i.e. "almeno uno dei due fattori"/) è definito come:
+
+  #+begin_latex
+
+  $$
+    C = A\cup B
+    $$
+
+  #+end_latex
+
+  la *soluzione* al problema si ottiene tramite un'addizione di probabilità:
+
+  #+begin_latex
+
+  \begin{align*}
+  P(C) &= P(A)+P(B)-P(A\cap B)\\
+  &= 0{,}30+0{,}03-0{,}02\\
+  &= 0{,}31 = 31\%
+  \end{align*}
+
+  #+end_latex

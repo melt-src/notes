@@ -1,0 +1,83 @@
+:PROPERTIES:
+:ID: 9fef1576-031e-463a-9d3c-692ad5123bda
+:CREATED: [2026-07-29 Wed 20:50]
+:END:
+#+title: vea-ass-cont
+#+author: melt
+#+filetags: :uni:
+
+* Vettori aleatori assolutamente continui
+
+  Un [[id:b64122ba-f5c5-4224-89ee-fd0301d012cf][vettore aleatorio]]:
+
+  #+begin_latex
+
+  $$
+  \mathbf{X} = \langle X_1, \ldots, X_n \rangle
+  $$
+
+  #+end_latex
+
+  si dice *assolutamente continuo* se esiste una funzione non negativa e
+  integrabile, detta *densità congiunta*, tale che la probabilità che il vettore
+  assuma valori in un certo [[id:339f3b5b-9556-4ead-a73c-facadfa76c46][iper-rettangolo]] sia l'integrale della densità
+  stessa.
+
+** Densità congiunta
+
+  Sia $f_{\mathbf{X}}$ tale funzione:
+
+  #+begin_latex
+
+  $$
+  f_{\mathbf{X}} : \mathbb{R}^n \rightarrow [0, +\infty)
+  $$
+
+  #+end_latex
+
+  La probabilità dell'evento:
+
+  #+begin_latex
+
+  $$
+  P(X_1 \in [a_1, b_1], \dots, X_n \in [a_n, b_n])
+  $$
+
+  #+end_latex
+
+  si ricava integrando la funzione di densità congiunta su tutti gli intervalli
+  $[a_k, b_k]$ che definiscono l'iper-rettangolo:
+
+  #+begin_latex
+
+  $$
+  \int_{a_1}^{b_1} \cdots \int_{a_n}^{b_n} f_{\langle X_1, \dots, X_n\rangle}(x_1, \dots, x_n) \, dx_n \dots dx_1
+  $$
+
+  #+end_latex
+
+  Si osservi che la condizione di assoluta continuità del vettore implica
+  necessariamente che le variabili aleatorie componenti siano, singolarmente,
+  assolutamente continue. Tuttavia, è importante sottolineare che il viceversa
+  non è sempre garantito.
+
+** Densità marginali
+
+  L'informazione relativa alla distribuzione di una singola componente può
+  essere estratta dalla densità congiunta tramite un processo di integrazione.
+  In analogia con la [[id:64dc56ed-0624-4748-8b87-6f5f780dea82][formula di disintegrazione]] del caso discreto, per
+  determinare la *densità marginale* della k-esima componente, si integra la
+  funzione congiunta su tutto lo spazio reale rispetto a tutte le altre $n-1$
+  variabili:
+
+  #+begin_latex
+
+  $$
+  f_{X_k}(x_k) = \int_{-\infty}^{+\infty} \dots \int_{-\infty}^{+\infty}
+  f_{\langle X_1, \dots, X_n\rangle}(x_1, \dots, x_n) \, dx_1 \dots dx_{k-1} dx_{k+1} \dots dx_n
+  $$
+
+  #+end_latex
+
+  Tale operazione permette di "saturare" l'incertezza relativa alle componenti
+  non studiate, isolando il comportamento probabilistico della variabile $X_k$.

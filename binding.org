@@ -1,0 +1,103 @@
+:PROPERTIES:
+:ID: b8997932-9ab9-4d25-bfc4-e3bd2ff6ac48
+:CREATED: [2025-09-29 Tue 01:00]
+:END:
+#+title: binding
+#+author: melt
+#+filetags: :uni:
+
+
+* The Concept of Binding
+
+  A *binding* is an association between an attribute and an entity. The time at
+  which this association occurs is known as *binding time*. Bindings can happen
+  at various stages, from language design time to compile time to run time. A
+  binding is considered *static* if it occurs before run time and remains fixed
+  throughout program execution. Conversely, a binding is *dynamic* if it occurs
+  during run time or can change in the course of execution.
+
+  To illustrate, in the C++ assignment statement 'count = count + 5;', the type
+  of 'count' is statically bound at compile time, the meaning of the `+` symbol
+  is statically bound at compile time, but the value of 'count' is dynamically
+  bound at execution time.
+
+** Type Bindings
+
+  The association of a [[id:0593bcf9-6965-42b6-a01e-eca6d90af083][variable]] with its type is a critical binding. If this
+  binding is static, it is done before run time. This can be achieved through an
+  *explicit declaration*, like 'int sum;' in C, or an *implicit declaration*,
+  where a default convention, such as Fortran's rule for variables starting with
+  I-N being integers, determines the type. While implicit declarations are
+  convenient, they can lead to errors that are difficult to debug, often
+  stemming from simple typos.
+
+  In contrast, *dynamic type binding* delays the type association until a value
+  is assigned to a variable during run time. Languages like JavaScript, Python,
+  and Ruby employ this mechanism, allowing a variable to hold values of
+  different types at different times. This provides a high degree of
+  flexibility, making it easier to write generic code that operates on data of
+  varying types. However, this flexibility comes at a significant cost. The lack
+  of static type information prevents the compiler from detecting type errors,
+  which can lead to run-time failures. Furthermore, dynamic typing necessitates
+  run-time type checking for every operation and requires that each variable be
+  associated with a descriptor that maintains its current type, leading to
+  slower program execution.
+
+** Storage Bindings and Lifetime
+
+  The *lifetime* of a variable is the period during which it is bound to a
+  specific memory location. Variables can be categorized into four groups based
+  on their lifetimes.
+
+*** Static variables
+
+     Static variables are bound to memory before program execution begins and
+     remain so until the program terminates. This is the most efficient method,
+     as all addressing can be direct. It also allows subprograms to be
+     "history-sensitive" retaining values between calls. However, static
+     allocation is inflexible; it cannot support recursive subprograms, and
+     storage cannot be shared among variables that are not active
+     simultaneously. In C++, the 'static' keyword can be used to give a local
+     variable a static lifetime.
+
+*** Stack-dynamic variables
+
+     Stack-dynamic variables are bound to storage when their declaration is
+     elaborated (/i.e. when execution reaches the declaration/). Their storage is
+     allocated on the run-time stack. This is the primary mechanism that enables
+     recursion, as each call to a subprogram gets its own instance of local
+     variables. However, this incurs the run-time overhead of allocation and
+     deallocation, and these variables cannot be history-sensitive. In Java,
+     C++, and C#, method local variables are stack-dynamic by default.
+
+*** Explicit heap-dynamic variables
+
+     Explicit heap-dynamic variables are nameless memory cells allocated and
+     deallocated by explicit programmer instructions. They are accessed through
+     reference variables or pointers. This provides direct control over dynamic
+     storage and is essential for building complex data structures like linked
+     lists and trees. The management of this memory is, however, a significant
+     source of errors, including memory leaks and dangling pointers. In C++, the
+     'new' and 'delete' operators are used to manage this memory. Java
+     simplifies this by making all non-primitive types objects (/which are/
+     /heap-dynamic/) and managing their deallocation automatically via garbage
+     collection.
+
+  #+begin_src cpp
+    // Create a pointer
+    int *intnode;
+    // Create the heap-dynamic
+    int node = new int;
+
+    // Deallocate the heap-dynamic variable to which int node points
+    delete intnode;
+  #+end_src
+
+*** Implicit heap-dynamic variables
+
+     Implicit heap-dynamic variables are bound to heap storage only when they
+     are assigned a value. This offers the highest flexibility, as all
+     attributes are dynamic. However, it incurs significant run-time overhead to
+     maintain these attributes and weakens the compiler's ability to detect
+     errors. JavaScript variables behave this way, for example, when assigned an
+     array literal.

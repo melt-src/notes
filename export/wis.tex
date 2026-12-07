@@ -1,0 +1,344 @@
+% Created 2026-10-21 Wed 20:18
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+\usepackage{melt-setup}
+\tcolorboxenvironment{codebox}{
+colback=gray!7,
+colframe=gray!30,
+boxrule=0.6pt,
+arc=2mm,
+left=8pt,
+right=8pt,
+top=6pt,
+bottom=6pt,
+before skip=12pt,
+after skip=12pt,
+breakable
+}
+\author{melt}
+\date{\today}
+\title{wis}
+\hypersetup{
+ pdfauthor={melt},
+ pdftitle={wis},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.11)}, 
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\section{Il problema Weighted Interval Scheduling}
+\label{sec:org26b444b}
+
+La \textbf{programmazione di intervalli}, o \textbf{programmazione di attività}, è un problema
+definito su un insieme di intervalli o "attività" e un "valore" associato. Il
+problema consiste nel calcolare il sottoinsieme di attività di \textbf{valore massimo}
+che siano \textbf{mutuamente compatibili}. Gli algoritmi che risolvono il problema WIS
+(\emph{i.e. Weighted Interval Scheduling}) hanno larga applicazione nella
+progettazione di \href{scheduling_processi.org}{sistemi operativi} (\emph{in particolare nello scheduling dei
+processi}), e nel \href{planning.org}{planning}. Un'istanza del problema WIS è dunque definita
+formalmente da un \href{insieme.org}{insieme indicizzato} \(X_n=\{x_1,\ldots,x_n\}\) in cui a
+ciascun elemento \(x_i\) è sono associati:
+
+\begin{itemize}
+\item \(s_i\): il tempo di inizio,
+\item \(f_i\): il tempo di fine,
+\item \(v_i\): il valore.
+\end{itemize}
+
+per definire la struttura di una soluzione è necessario dare una definizione
+di attività "mutuamente compatibili", e di sottoproblema.
+\subsection{Definire la struttura della soluzione}
+\label{sec:org0a91b18}
+
+Una soluzione del problema WIS è un sottoinsieme dell'istanza, di valore
+massimo e le cui attività sono tutte \textbf{mutuamente compatibili}. Per \textbf{compatibili}
+in questo caso si intende che le due attività non sono "sovrapposte", dunque
+che gli intervalli di inizio-fine a loro associati non si intersecano;
+formalmente: \([s_i,f_i)\cap[s_j,f_j)=\emptyset\). La funzione di compatibilità
+\(CMT: \mathcal{P}(X_n}\rightarrow\{\top,\bot\}\) che dato un sottoinsieme A
+dell'istanza restituisce \texttt{vero} se i suoi elementi sono mutuamente compatibili e
+\texttt{falso} altrimenti, è definita come:
+
+\begin{latex}
+
+
+\[\proc{Comp}(A)=\begin{cases}\top&\forall
+  a_i,a_j\in A.(a_i\neq a_j\rightarrow
+  [s_{a_i},f_{a_i})\cap[s_{a_j},f_{a_j})=\emptyset)\\
+  \top&A=\emptyset\\
+  \bot&\text{altrimenti}\end{cases}\]
+\end{latex}
+
+si introduce inoltre la funzione valore
+\(V:\mathcal{P}(X_n)\rightarrow\mathbb{R}_+\) che dato un sottoinsieme
+dell'istanza restituisce il valore complessivo delle sue attività:
+
+\begin{latex}
+
+
+\[V(A)=\begin{cases}\sum_{i\in A}v_i&\text{se }A\neq\emptyset\\0&\text{se }A=\emptyset\end{cases}\]
+\end{latex}
+
+formalmente quindi, una soluzione al problema WIS è scritta:
+
+\begin{latex}
+
+
+$$
+  S\subseteq X_n:V(S)=\max\{V(A):A\subseteq X_n \land \proc{Comp}(A)=\top \}
+  $$
+\end{latex}
+\subsection{Calcolare ricorsivamente la soluzione}
+\label{sec:orgdf23abd}
+
+Per calcolare ricorsivamente una soluzione al problema WIS è necessario:
+descrivere il problema in termini di sottoproblemi: il passo ricorsivo; e
+definire un sottoproblema di "dimensione minima" (\emph{i.e che non richiede di
+essere ulteriormente scomposto per essere risolto}): il caso base. Quando si ha
+a che fare con un insiemi indicizzato \(X_n\), un esempio di sottoproblema è (\emph{in
+maniera simile alle \href{sequenza.org}{sequenze}}) un \textbf{sottoinsieme prefisso} \(X_i\). Descrivere il
+problema in termini di sottoproblemi, in questo caso, vuol dire calcolare la
+soluzione per l'istanza \(X_n\), usando suoi sottoinsiemi prefissi \(X_i\) con
+\(i=\{0,1,\ldots,n\}\).
+\subsubsection{Caso base}
+\label{sec:orgce596f8}
+
+Una volta definito un sottoproblema come insieme prefisso, si può immaginare
+il caso base del problema WIS come il prefisso di lunghezza zero:
+\(X_0\). Essendo la soluzione S un sottoinsieme dell'istanza \(X_i\), quando i=0
+si avrà sempre \(S=\emptyset\), e l'unico valore \(V(S)\) che tale insieme di
+attività può assumere è zero.
+\subsubsection{Passo ricorsivo}
+\label{sec:org8a70a49}
+
+Il passo ricorsivo si verifica quando si ha \(X_i\) con i>0. In questo caso il
+problema ha dimensione sufficiente ad essere scomposto in sottoproblemi
+\(X_0,\ldots,X_{i-1}\). Si assuma di avere già calcolato le soluzioni
+\(S_0,\ldots,S_{i-1}\) agli i-1 problemi più piccoli e si consideri dunque
+l'elemento i-esimo dell'istanza \(X_i\). Si distinguono due casi:
+
+a) se \(i\in S_i\) allora:
+
+\begin{latex}
+
+
+$$
+  S_i=S_{i-1}\text{ con }c_i=V(S_i)=c_{i-1}
+  $$
+\end{latex}
+
+b) se \(i\in S_i\) allora:
+
+\begin{latex}
+
+
+$$
+  S_i=S_{p(i)}\cup \{i\}\text{ con }c_i=V(S_i)=c_{p(i)}+v_i
+  $$
+\end{latex}
+
+dove \(p(i)=\max\{j<i:\proc{Comp}(\{i,j\})=\top\}\), così facendo, \(S_{p(i)\)
+cotniene attività tutte mutuamente compatibili e ciascuna delle quali è
+compatibile con i, oltre ad essere di valore massimo. Purtroppo non si può
+stabilire a priori se l'elemento i faccia parte o meno della soluzione, per
+cui occorre riformulare l'equazione di ricorrenza:
+
+\begin{latex}
+
+
+\[S_i=\begin{cases}S_i&\text{se }c_{i-1}>c_{p(i)}+v_i\\S_{p(i)}\cup \{i\}&\text{se }c_{i-1}\leqc_{p(i)}+v_i\\\end{cases}\]
+\end{latex}
+
+e quindi:
+
+\begin{latex}
+
+
+\[c_i=\begin{cases}c_{i-1}&\text{se }c_{i-1}>c_{p(i)}+v_i\\c_{p(i)}+v_i&\text{se
+}c_{i-1}\leq c_{p(i)}+v_i\\\end{cases}\]
+\end{latex}
+\subsection{Calcolare la soluzione con un approccio bottom up}
+\label{sec:org22da17f}
+
+Il calcolo \textbf{bottom-up} del valore o peso di una soluzione al problema WIS
+permette di ottimizzare notevolmente i tempi di calcolo:
+
+\begin{latex}
+
+
+\begin{codebox}
+\Procname{$\proc{WIS-Weight}(n,P)$}
+\li let $c$ be a new array
+\li $c[0]=0$ \Comment caso base
+\li \For $i \gets 0$ \To $n$
+\li     \Do $c[i] = \max\{c_{i-1},c_{p(1)}+v_i\}
+\li \End
+\li \Return c
+\end{codebox}
+\end{latex}
+
+questo algoritmo iterativo infatti calcola la soluzione in tempo O(n) e spazio
+\(\Theta(n)\).
+\subsection{(Ri)costruire la soluzione}
+\label{sec:org8d9cb4b}
+
+Per ricostruire la struttura della soluzione ottima è sufficiente "percorrere a
+ritroso" il calcolo dei coefficienti memorizzati nell'array \(c\):
+
+\begin{latex}
+
+
+\begin{codebox}
+\Procname{$\proc{WIS-Build}(i, c)$}
+\li \If $i \isequal 0$
+\li     \Then \Return $\emptyset$
+\li \Else
+\li     \If $c[p(i)] + v_i \ge c[i-1]$
+\li         \Then \Return $\proc{WIS-Build}(p(i), c) \cup \{i\}$
+\li         \Else
+\li               \Return $\proc{WIS-Build}(i-1, c)$
+        \End
+    \End
+\end{codebox}
+\end{latex}
+\subsection{Esempio:}
+\label{sec:orgd4cf3c4}
+
+Si consideri l'istanza composta da \(n = 6\) attività, ordinate per tempo di fine
+crescente, con i relativi pesi \(v_i\) e indici di compatibilità \(p(i)\):
+
+\begin{latex}
+
+
+\begin{center}\begin{tikzpicture}[scale=0.9, every node/.style={font=\small}]
+  % Intestazioni tabella/intervalli
+  \node at (-1.5, 3.5) {$i$};
+  \node at (-0.5, 3.5) {$v_i$};
+  \node at (4.5, 3.5) {Attività $[s_i, f_i)$};
+  \node at (9.5, 3.5) {$p(i)$};
+
+  % Righe attività
+  % 1: v=10, p=0
+  \node at (-1.5, 3.0) {$1$}; \node at (-0.5, 3.0) {$10$};
+  \draw[cyan, thick] (1.0, 3.0) -- (3.0, 3.0);
+  \node at (9.5, 3.0) {$0$};
+
+  % 2: v=2, p=0
+  \node at (-1.5, 2.4) {$2$}; \node at (-0.5, 2.4) {$2$};
+  \draw[cyan, thick] (0.5, 2.4) -- (4.2, 2.4);
+  \node at (9.5, 2.4) {$0$};
+
+  % 3: v=8, p=1
+  \node at (-1.5, 1.8) {$3$}; \node at (-0.5, 1.8) {$8$};
+  \draw[cyan, thick] (3.2, 1.8) -- (5.8, 1.8);
+  \node at (9.5, 1.8) {$1$};
+
+  % 4: v=1, p=2
+  \node at (-1.5, 1.2) {$4$}; \node at (-0.5, 1.2) {$1$};
+  \draw[cyan, thick] (4.4, 1.2) -- (6.8, 1.2);
+  \node at (9.5, 1.2) {$2$};
+
+  % 5: v=1, p=1
+  \node at (-1.5, 0.6) {$5$}; \node at (-0.5, 0.6) {$1$};
+  \draw[cyan, thick] (3.3, 0.6) -- (7.8, 0.6);
+  \node at (9.5, 0.6) {$1$};
+
+  % 6: v=3, p=4
+  \node at (-1.5, 0.0) {$6$}; \node at (-0.5, 0.0) {$3$};
+  \draw[cyan, thick] (7.0, 0.0) -- (8.8, 0.0);
+  \node at (9.5, 0.0) {$4$};
+\end{tikzpicture}\end{center}
+\end{latex}
+\subsubsection{Calcolare il valore della soluzione}
+\label{sec:org9fa87aa}
+
+L'algoritmo \(\proc{WIS-Weight}\) calcola iterativamente i valori ottimi \(c[i] = \max\{c[i-1], c[p(i)] + v_i\}\):
+
+\begin{itemize}
+\item \(c[0] = 0\)
+\item \(c[1] = \max\{c[0], c[0] + 10\} = 10\)
+\item \(c[2] = \max\{c[1], c[0] + 2\} = \max\{10, 2\} = 10\)
+\item \(c[3] = \max\{c[2], c[1] + 8\} = \max\{10, 18\} = 18\)
+\item \(c[4] = \max\{c[3], c[2] + 1\} = \max\{18, 11\} = 18\)
+\item \(c[5] = \max\{c[4], c[1] + 1\} = \max\{18, 11\} = 18\)
+\item \(c[6] = \max\{c[5], c[4] + 3\} = \max\{18, 21\} = 21\)
+\end{itemize}
+
+La \textbf{soluzione in termini di peso} è data dall'ultimo elemento dell'array: \(c[6] = 21\).
+
+\begin{latex}
+
+
+\begin{center}\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  % Indici sopra le celle
+  \foreach \i in {0,...,6} {
+    \node at (\i * 1.3 + 0.65, 0.9) {$\i$};
+  }
+
+  % Celle array c
+  \foreach \i/\v in {0/0, 1/10, 2/10, 3/18, 4/18, 5/18} {
+    \draw[thick] (\i * 1.3, 0) rectangle ++(1.3, 0.6);
+    \node at (\i * 1.3 + 0.65, 0.3) {$\v$};
+  }
+  % Cella finale c[6] evidenziata
+  \draw[thick, fill=cyan!30] (6 * 1.3, 0) rectangle ++(1.3, 0.6);
+  \node at (6 * 1.3 + 0.65, 0.3) {$\mathbf{21}$};
+
+  % Etichetta array
+  \node[anchor=east] at (-0.2, 0.3) {$c[0 \dots 6]$};
+
+  % Frecce di tracciamento (ricostruzione a ritroso)
+  % da 6 a 4 (salto di compatibilità p(6) = 4)
+  \draw[->, >=stealth, orange!90!black, thick] (6 * 1.3 + 0.65, 1.15) to[bend right=45] (4 * 1.3 + 0.65, 1.15);
+  % da 4 a 3 (esclusione, scivola a i-1 = 3)
+  \draw[->, >=stealth, orange!90!black, thick] (4 * 1.3 + 0.65, 1.15) to[bend right=45] (3 * 1.3 + 0.65, 1.15);
+  % da 3 a 1 (salto di compatibilità p(3) = 1)
+  \draw[->, >=stealth, orange!90!black, thick] (3 * 1.3 + 0.65, 1.15) to[bend right=45] (1 * 1.3 + 0.65, 1.15);
+  % da 1 a 0 (salto di compatibilità p(1) = 0)
+  \draw[->, >=stealth, orange!90!black, thick] (1 * 1.3 + 0.65, 1.15) to[bend right=45] (0 * 1.3 + 0.65, 1.15);
+\end{tikzpicture}\end{center}
+\end{latex}
+\subsubsection{Ricostruzione la struttura della soluzione}
+\label{sec:orgbbd0bf5}
+
+La chiamata iniziale \(\proc{WIS-Build}(6, c)\) genera lo sviluppo ricorsivo
+per calcolare il sottoinsieme ottimale \(S_6\):
+
+\begin{latex}
+
+
+\begin{alignat*}{2}
+S_6 &= S_4 \cup \{6\}                           && \quad \text{poiché } c[p(6)] + v_6 \ge c[5] \ (18 + 3 \ge 18) \\
+    &= S_3 \cup \{6\}                           && \quad \text{poiché } c[p(4)] + v_4 < c[3] \ (10 + 1 < 18) \\
+    &= (S_1 \cup \{3\}) \cup \{6\}              && \quad \text{poiché } c[p(3)] + v_3 \ge c[2] \ (10 + 8 \ge 10) \\
+    &= ((S_0 \cup \{1\}) \cup \{3\}) \cup \{6\} && \quad \text{poiché } c[p(1)] + v_1 \ge c[0] \ (0 + 10 \ge 0) \\
+    &= ((\emptyset \cup \{1\}) \cup \{3\}) \cup \{6\} && \quad \text{caso base: } i = 0 \implies S_0 = \emptyset \\
+    &= (\{1\} \cup \{3\}) \cup \{6\} \\
+    &= \{1, 3\} \cup \{6\} \\
+    &= \{1, 3, 6\}
+\end{alignat*}
+\end{latex}
+
+La \textbf{soluzione in termini di sottoinsieme} è dunque:
+
+$$S_6 = \{1, 3, 6\}$$
+
+con peso totale \(v_1 + v_3 + v_6 = 10 + 8 + 3 = 21\).
+\end{document}

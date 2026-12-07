@@ -1,0 +1,79 @@
+:PROPERTIES:
+:ID: 04b48587-17e7-4f66-b54a-9b3ee56a20ed
+:CREATED: [2026-11-10 Tue 20:19]
+:END:
+#+title: merge-tables
+#+author: melt
+#+filetags: :uni:
+
+* Definizione problema
+
+  Date una matrice M e una matrice P tali che:
+
+  #+begin_latex
+
+  $$
+  M[1..m,1..n]:M_{i,j}\in X\land m,n \in \mathbb{N}_+
+  $$
+
+  #+end_latex
+
+  dove X è l'insieme delle sequenze finite sull'alfabeto ricavato dai numeri
+  naturali:
+
+  #+begin_latex
+
+  $$X=\langle x_1, \ldots, x_k \rangle:x_i\in\mathbb{N}$$
+
+  #+end_latex
+
+  ,e:
+
+  #+begin_latex
+
+  \[P[1..m,1..2]:P_{i,j}=\begin{cases}M_{i,1}\mid D&\text{se }j=1\\M_{i,1}\mid R&\text{se }j=2\end{cases}\]
+
+  #+end_latex
+
+  , si vuole ottenere una matrice O tale che:
+
+  #+begin_latex
+
+  \[O[1..m,1..(n+2)]:O_{i,j}=\begin{cases}P_{i,j}&\text{se }j\leq2\\M_{i,j}&\text{se }j>2\end{cases}\]
+
+  #+end_latex
+
+* Pseudocodice
+
+  Lo pseudo-codice per questo algoritmo è:
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{Merge-Tables}(M,S)$}
+  \li let $O[1...m, 1..(n+2)]$ be a new table
+  \li let $P[1...m, 1..2]$ be a new table
+  \li
+  \li \For $i \gets 1$ \To $m$ \Do
+  \li     \For $j \gets 1$ \To $2$ \Do
+  \li         \If $j = 1$ \Then
+  \li             $P[i, j] \gets \proc{Remove}(S,M[i,1]\mid D)$
+  \li         \Else
+  \li             $P[i, j] \gets \proc{Remove}(S,M[i,1]\mid R)$
+              \End
+          \End
+      \End
+  \li
+  \li \For $i \gets 1$ \To $m$ \Do
+  \li     \For $j \gets 1$ \To $n+2$ \Do
+  \li         \If $j \leq 2$ \Then
+  \li             $O[i, j] \gets P[i,j]$
+  \li         \Else
+  \li             $O[i, j] \gets M[i,j-2]$
+              \End
+          \End
+  \li \End
+  \li \Return $O$
+  \end{codebox}
+
+  #+end_latex

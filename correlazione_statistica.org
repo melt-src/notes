@@ -1,0 +1,155 @@
+:PROPERTIES:
+:ID: 457b5104-c8c6-4c03-9d97-0952e9371154
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: correlazione-statistica
+#+author: melt
+#+filetags: :uni:
+
+* Dati a più variabili
+
+  Talvolta è interessante, per ciascuna misurazione, conservare le informazioni
+  relative a $n$ variabili. Un insieme di $n$ [[id:f48aea13-86a5-4886-83e1-f691a03e24e8][dati]] $k\text{-variati}$ si
+  presenta come segue:
+
+  #+begin_latex
+
+  $$
+  D = \{\langle x_1,\ldots,x_k \rangle, \langle y_1,\ldots,y_k \rangle,
+  \ldots, \langle n_1,\ldots,n_k \rangle\}
+  $$
+
+  #+end_latex
+
+  Di solito, quando si fanno considerazioni su dati $n\text{-variati}$ si cerca
+  una possibile *correlazione* tra questi.
+
+  Una $n\text{-arietà}$ comune per tale tipo di dati è $2$, questi dati sono detti
+  *bivariati*. Ad esempio, sia $D$ l'insieme dei dati relativi all'anno di scuola
+  frequentato da un individuo e dalla delle sue pulsazioni a riposo, in un
+  campione di $n=10$ individui:
+
+  #+begin_latex
+
+  \begin{tikzpicture}
+\node[align=left, font=\ttfamily] {
+  $\langle 12, 73 \rangle \quad \langle 16, 67 \rangle \quad \langle 13, 74 \rangle \quad \langle 18, 63 \rangle \quad \langle 19, 73 \rangle$ \\[6pt]
+  $\langle 12, 84 \rangle \quad \langle 18, 60 \rangle \quad \langle 19, 62 \rangle \quad \langle 12, 76 \rangle \quad \langle 14, 71 \rangle$
+};
+\end{tikzpicture}
+
+  #+end_latex
+
+  Una possibile *correlazione* tra le componenti di queste coppie di dati potrebbe
+  essere quella relativa alla variazione di pulsazioni a riposo all'aumentare
+  degli anni di scuola. Nonostante non sia possibile affermare una correlazione
+  che valga *in assuluto* (/e.g. $\langle 19,73 \rangle$ e $\langle 19,62 \rangle$/)
+  è possibile evidenziare una tendenza:
+
+  #+begin_latex
+
+  \begin{tikzpicture}
+  \begin{axis}[
+    xtick={12,13,14,15,16,17,18,19},
+    xticklabel style={font=\small},
+    ytick={60,65,70,75,80,85},
+    ymin=57, ymax=88,
+    xmin=11, xmax=20,
+    width=10cm,
+    height=7cm,
+    axis lines=left,
+    only marks,
+  ]
+  \addplot[
+    color=red,
+    mark=*,
+    mark options={fill=red, draw=red, scale=0.8},
+  ] coordinates {
+    (12, 73)
+    (16, 67)
+    (13, 74)
+    (18, 63)
+    (19, 73)
+    (12, 84)
+    (18, 60)
+    (19, 62)
+    (12, 76)
+    (14, 71)
+  };
+  \end{axis}
+  \end{tikzpicture}
+
+  #+end_latex
+
+  L'istogramma evidenzia che all'*aumentare degli anni scuola* le pulsazioni a
+  riposo tendono a *diminuire*. È importante osservare che *correlazione non*
+  *significa causalità*. Non è detto che l'aumento di una variabile causi la
+  diminuzione dell'altra, potrebbe esserci una causa comune "nel mezzo"
+  (/e.g. in questo esempio, l'età/).
+
+** Coefficiente di correlazione lineare
+
+  È possibile quantificare matematicamente la correlazione tra le componenti
+  dati $n\text{-variabili}$ o, più precisamente (/nel caso di dati bivariati)/: la
+  *tendenza* per cui a *valori* *grandi* di $x$ corrispondono *valori grandi* di $y$
+  (/i.e. correlazione positiva/) o *valori piccoli* di $y$ (/i.e. correlazione
+  negativa/). Uno degli strumenti comunemente usati a questo scopo è il
+  *coefficiente di correlazione lineare campionario*:
+
+  #+begin_latex
+
+  $$
+  r=\frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{(n-1)s_xs_y}
+  $$
+
+  #+end_latex
+
+  È utile osservare che $-1\leq r \leq 1$. Informalmente, si può osservare
+  inoltre che una *correlazione positiva* (/i.e $r>0$/) o una *correlazione*
+  *negativa* (/i.e. $r<0$/) è considerata:
+
+    + *significativa* per $|r|\gtrsim0.7$
+    + *debole* per        $|r|\lesssim0.3$
+
+  L'intuizione è che se $x_i$ è abbastanza "/grande/" allora lo scarto rispetto
+  alla media $x_i-\bar{x}>0$. Se anche $y_i$ è abbastanza "grande", allora
+  $y_i-\bar{y}>0$, per cui:
+
+  #+begin_latex
+
+  $$
+  (x_i-\bar{x})(y_i-\bar{y})>0
+  $$
+
+  #+end_latex
+
+  Viceversa, se $y_i$ è "/piccolo/", e quindi $y_i-\bar{y}<0$, si ha:
+
+  #+begin_latex
+
+  $$
+  (x_i-\bar{x})(y_i-\bar{y})<0
+  $$
+
+  #+end_latex
+
+  Se ne deduce quindi che la *correlazione lineare* $r$ è proporzionale alla somma
+  del prodotto di ciascuno scarto, di entrambe le variabili:
+
+  #+begin_latex
+
+  $$
+  \sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})
+  $$
+
+  #+end_latex
+
+  Il *coefficiente di correlazione lineare* può essere espresso anche come:
+
+  #+begin_latex
+
+  $$
+  r=\frac{\sum_{i=1}^{n}x_iy_i-n\bar{x}\bar{y}}{(n-1)s_xs_y}
+  $$
+
+  #+end_latex

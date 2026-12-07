@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: d0ef25fb-7005-4ccf-a2f9-aa278c7c9c0d
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: min-and-max
+#+author: melt
+#+filetags: :uni:

@@ -1,0 +1,122 @@
+:PROPERTIES:
+:ID: 5264a41c-de65-455a-acd0-998995bb1ee8
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: whats-an-algorithm
+#+author: melt
+#+filetags: :uni:
+
+* What's an algorithm, and why is it worth studying algorithms?
+
+  Informally, an algorithm is any well-defined *computational procedure* that
+  takes some *value*, or set of values, as *input* and produces some value, or set
+  of values, as *output*. An algorithm is thus a /sequence/ of /computational steps/
+  that /transforms/ an /input into an output/.
+
+  One could indeed think of an algorithm as a *tool* for *solving* a *computational*
+  *problem*.
+
+  Many kinds of problems are solved by algorithms:
+
+  - Genetical and biological problems. (/see [[https://www.genome.gov/human-genome-project][The Human Genome Project]]/)
+  - Internet traffic routing problems.
+  - Information compression and cryptographic problems.
+  - Logistic probles.
+  - Medical/diagnostic problems.
+
+** The searching problem
+
+  The *searching problem* is another common example of computational problem, that
+  can be informally defined as /"searching for an element in a set of elements"/.
+  Formal definition of the searching problem follows:
+
+  #+begin_latex
+
+  \begin{array}{l}
+  \text{Input: } A=\langle a_1, a_2, \ldots, a_n \rangle, x \\
+  \text{Output: } i \in \mathbb{N} : x=A[i] \lor \const{nil}
+  \end{array}
+
+  #+end_latex
+
+  In this case a searching algorithm takes a vector $A[1:n]$ and a value $x$ as
+  input and either returns an integer $i$ such that $A[i]=x$ or the value
+  $\const{NIL}$ (if the element is not found).
+
+* Algorithms as technology
+
+  If an ideal world existed where computers were /infinitely fast/ and computer
+  /memory were free/, would we have any reason to study algorithms at all? The
+  answer is *still positive*, for the reason that we would still need for an
+  algorithm to *halt* in a *finite amount of time* and compute the *correct*
+  output.
+
+  On top of that, in the real world computers are fast for sure, but not
+  infinitely fast, and computer memory is not cheap at all (at least in the
+  current economy, in 2026); then algorithmic solutions to real world problems
+  not only need to be correct, but also *efficient*.
+
+** Efficienct algorithms
+
+  But what does it mean that an *algorithm* is efficient, or better that an
+  algorithm is *more efficient* compared to another? We can view it from two main
+  perpectives: the *temporal* and the *spatial* one. Since spatial efficiency should
+  be discussed only after introducing the concept of *data structure*, we'll
+  focus more on the temporal aspect.
+
+  Basically, the more *temporally efficient* an algorithm is, the less time it
+  takes to *halt*. Different algorithms devised to solve the same problem often
+  differ dramatically in their efficiency. As an example, let's compare the
+  efficiency of the popular sorting algorithms: the *insertion sort*, and the
+  *merge sort*.
+
+  The [[id:a1cb875d-44cd-47c1-baf1-5fcf965e07e2][insertion sort]] algorithm takes time roughly equal to $c_1n^2\vphantom{X}$ to sort $n^2$
+  items, where $c_1$ is a constant that does not depend on $n$ and represents
+  the amount of time needed to compute a single instruction. That is, it takes
+  time roughly equal to $n^2\vphantom{X}$.
+
+  The [[id:7cafbe2e-0bd2-46e7-bad2-53684a55e64d][merge sort]] algorithm takes time roughly equal to $c_2n\lg{n}$ (where
+  $\lg{n}$ stands for $\log_2{n}$). That is, it takes time roughly equal to $n\lg{n}$.
+
+  Insertion sort usually has a smaller constant factor than merge sort, that is
+  $c_1<c_2$, but we'll see that on a large enough input it won't matter.
+  We say that *insertion sort* has a factor of $n^2$ in its running time, while
+  *merge sort* has a factor of $n\lg{n}$.
+
+  Now lets compare the running times of insertion and merge sort on the same
+  input of $10\text{ million}$ numbers, to emphasize the difference between an
+  efficient and a less efficient algorithm, we'll imagine the *merge sort* to be
+  implemented in a *high-level programming language* and to be run on a *slow*
+  machine, and the *insertion sort* to be implemented in a *low-level* language, and
+  to be run on a *faster* machine.
+
+  Let $c_1=2\text{ns}$ be the constant amount of time required to compute an
+  instruction of a really low-level programming language, and $c_2=50\text{ns}$
+  the amount of time required to compute an instruction of an high-level
+  language, let $10^{10}$ be the amount of instructions per second computed by a
+  fast CPU, and let $10^7$ be the amount of instructions per second computed by
+  a slower CPU. The running time of *insertion sort* would be:
+
+  #+begin_latex
+
+  $$
+  \frac
+  {2\text{ns}\cdot(10^7)^2\text{ instructions}}
+  {10^{10}\text{ instructions/s}}
+  = 20,000\text{s (more than }5.5\text{ hours)}
+  $$
+
+  #+end_latex
+
+  while the running time of *merge sort* would be:
+
+  #+begin_latex
+
+  $$
+  \frac
+  {50\text{ns}\cdot(10^7)\lg{10^7}\text{ instructions}}
+  {10^{7}\text{ instructions/s}}
+  = 1163\text{s (under 20 minutes)}
+  $$
+
+  #+end_latex

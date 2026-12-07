@@ -1,0 +1,223 @@
+:PROPERTIES:
+:ID: e55047f1-c43f-4ecf-b16c-5e8c3b905dfa
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: relazione-attributi
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è il modello relazionale
+
+  Il modello relazionale è un modello logico risponde al requisito
+  dell'[[id:57485b19-4626-4cd3-8649-5f59c74a086a][indipendenza dei dati]], che prevede una *distinzione* nella descrizione dei
+  dati, fra il /livello fisico/ e il /livello logico/. Al contrario, i modelli
+  *proposti precedentemente* al modello relazionale (/quello reticolare e quello
+  gerarchico/) includevano *espliciti riferimenti* alla sottostante *struttura
+  realizzativa* attraverso l'uso di *puntatori* e l'ordinamento fisico dei dati.
+
+  Il *modello relazionale* si basa su due concetti: *relazione* e *tabella*, di natura
+  diversa ma facilmente riconducibili l'uno all'altro. La nozione di [[id:8a7e6b26-9789-44c3-b1c5-2044c076224a][relazione]]
+  proviene dalla *teoria degli insiemi*, mentre il concetto di tabella è *semplice
+  e intuitivo*.
+
+* Da relazione matematica a relazione nelle basi di dati
+
+  Una precisazione è utile prima di passare ad una discussione più dettagliata
+  del modello relazionale. Il termine *relazione* viene utilizzato in tre
+  accezioni che, nei dettagli, differiscono in modo importante: *relazione
+  matematica*, *relazione* (/secondo il modello relazionale/) e *relationship*
+  (/costrutto del modello concettuale Entity-Relationship/). Se da un lato il
+  concetto di *relationship* merita una discussione individuale nel contesto del
+  [[id:c1fb7eca-92ec-417d-a5f5-38c2571d93ec][modello concettuale]], è opportuno in questo contesto delineare precisamente le
+  caratteristiche comuni le distinzioni tra *relazione matematica* e *relazione* del
+  modello relazionale, alle quali d'ora in avanti ci si riferirà con
+  l'appellativo di *relazioni*.
+
+** Caratteristiche comuni
+
+*** Rappresentazione tabellare
+
+  Sia le relazioni matematiche che le relazioni possono essere rappresentate
+  graficamente tramite una notazione tabellare. Ad esempio la relazione
+  matematica di grado tre (/i.e. la tabella di destra/) sui domini $C=\{x,y\}$,
+  $D=\{a,b,c\}$ ed $E=\{3,5\}$:
+
+  \begin{table}[h]
+  \centering
+  \begin{tabular}{|c|c|c|}
+  \hline
+  x & a & 3 \\
+  x & a & 5 \\
+  x & b & 3 \\
+  x & b & 5 \\
+  x & c & 3 \\
+  x & c & 5 \\
+  y & a & 3 \\
+  y & a & 5 \\
+  y & b & 3 \\
+  y & b & 5 \\
+  y & c & 3 \\
+  y & c & 5 \\
+  \hline
+  \end{tabular}
+  \qquad
+  \begin{tabular}{|c|c|c|}
+  \hline
+  x & a & 3 \\
+  x & a & 5 \\
+  x & c & 5 \\
+  y & a & 3 \\
+  y & c & 3 \\
+  y & c & 5 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  o una relazione che contiene dati relativi ai risultati di un insieme di
+  partite di calcio:
+
+  \begin{table}[h]
+  \centering
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  Juventus & Lazio & 3 & 1 \\
+  Lazio & Milan & 2 & 0 \\
+  Juventus & Roma & 1 & 2 \\
+  Roma & Milan & 0 & 1 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  Quest'ultima è definita con riferimento a due domini $\text{Intero}$ e
+  $\text{Stringa}$, ognuno dei quali compare due volte. La relazione è infatti
+  un sottoinsieme del prodotto cartesiano:
+
+  $$
+  \text{Stringa} \times \text{Stringa} \times \text{Intero} \times \text{Intero}
+  $$
+
+*** Definizione insiemistica
+
+  Sulle relazioni e sulle loro rapprentazioni tabellari è possibile fare diverse
+  osservazioni. Nonostante le *relazioni matematiche* e le *relazioni* siano
+  concetti diversi, ne condividono diversi:
+
+  In base alla [[id:8a7e6b26-9789-44c3-b1c5-2044c076224a][definizione]], una relazione matematica è un insieme di
+  $n\text{-uple}$ ordinate; allo stesso modo una *relazione*, è una
+  $n\text{-upla}$ che stabilisce un legame tra i dati che la compongono (/e.g. la
+  relazione relativa ai risultati delle partite di calcio/). Sia le relazioni
+  matematiche che le relazioni inoltre sono degli *insiemi*, per cui: *non* è
+  definito *alcun ordine* tra le $n\text{-uple}$, che a inolte sono *distinte le
+  une dalle altre*.
+
+** Elementi di distinzione
+
+*** Relazioni con attributi
+
+  Ciascuna $n\text{-upla}$ di una *relazione matematica* è, al proprio interno,
+  *ordinata*: l'$i\text{-esimo}$ valore di ciascuna proviene dall'$i\text{-esimo}$
+  dominio. È quindi definito un *ordinamento tra i domini*, che è significativo ai
+  fini dell'interpretazione dei dati. L'ordinamento appena descritto corrisponde
+  ad una *caratteristica insoddisfacente* del concetto di *relazione matematica*
+  rispetto alla possibilità di organizzare e utilizzare i dati.
+
+  Risulta evidente come le informazioni che si vogliono organizzare nelle
+  relazioni delle basi di dati abbiano una struttura che si può naturalmente
+  ricondurre a quella dei [[id:d034b2b7-71fc-472d-b02c-d23652417f62][record]]: una *relazione* è sostanzialmente un *insieme di
+  record omogenei*, cioè definiti sugli stessi *campi*. Nel caso dei *record*, a ogni
+  campo è associato un nome: si associa a ciascuna *occorrenza di dominio* nella
+  relazione un *nome*, detto *attributo*, che descrive il "ruolo" giocato dal
+  dominio stesso. Ad esempio:
+
+  \begin{table}[h]
+  \centering
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  SquadraDiCasa & SquadraOspitata & RetiCasa & RetiOspitata \\
+  \hline
+  Juventus & Lazio & 3 & 1 \\
+  Lazio & Milan & 2 & 0 \\
+  Juventus & Roma & 1 & 2 \\
+  Roma & Milan & 0 & 1 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  Modificando la definizione di relazione con l'aggiunta degli attributi, si può
+  osservare che l'*ordinamento* degli attributi *risulta irrilevante*.
+
+  Sia $\mathcal{D}$ l'insieme dei domini, e $X$ l'insieme degli attributi si
+  specifica la corrispondenza tra attributi e domini per mezzo della funzione:
+
+  $$
+  \text{dom}:X\rightarrow\mathcal{D}
+  $$
+
+  che associa a ciascun attributo $a\in X$ un dominio $\text{dom}(a)$. Mentre una
+  *tupla* su un insieme di attributi $X$ è una funzione:
+
+  $$
+  t:X\rightarrow \text{dom}(a)
+  $$
+
+  Se $t$ è una tupla su $X$ e $a\in X$, si dice che $t.a$ è il valore di $t$
+  sull'attributo $a$. Ad esempio:
+
+  $$
+  t.\text{SquadraOspitata}=\text{Lazio}
+  $$
+
+  Una *relazione* su $X$ quindi è un *insieme di tuple* su $X$. La *differenza* tra
+  questa definizione e quella *tradizionale* di relazione matematica risiede solo
+  nella definizione di tupla: le relazioni matematiche si hanno $n\text{-uple}$ i cui
+  elementi sono individuati *per posizione*, mentre nelle tuple gli elementi sono
+  individuati *per mezzo di attributi*.
+
+*** Finitezza delle relazioni
+
+  Nella pratica, poiché le basi di dati devono essere *memorizzate* in sistemi di
+  calcolo di *dimensione finita*, le relazioni sono *necessariamente
+  finite*. Peraltro, in talune trattazioni teoriche vengono talvolta ammesse
+  relazioni infinite. Al tempo stesso è *comodo* a volte che i *domini* abbiano
+  *dimensione infinita* (/in modo che sia sempre possibile assumere l'esistenza di
+  un valore non presente nella base di dati/). Pertanto, si assume, ove
+  necessario che le basi di dati siano costituite da *relazioni finite su domini
+  eventualmente infiniti*.
+
+* Schema di relazione, schema di base di dati relazionale
+
+  È possibile a questo punto riassumere le definizioni relative al *modello
+  relazionale* (/e alla variante di relazione in esso definita/), con più
+  precisione, distinguendo il [[id:57485b19-4626-4cd3-8649-5f59c74a086a][livello degli schemi da quello delle istanze]].
+
+  Uno *schema di relazione* è costuito da un simbolo $R$, detto *nome* della
+  relazione, e da un insieme di *nomi di attributi*:
+
+  $$
+  X=\{a_1,a_2,\ldots,a_n\}
+  $$
+
+  il tutto di solito viene indicato con:
+
+  $$
+  R(X)
+  $$
+
+  A ciascun attributo è associato un dominio (/tramite la funzione
+  $\text{dom}(a)$/). Uno *schema di base di dati* è un *insieme di schemi di
+  relazione* con *nomi diversi*:
+
+  $$
+  B=\{R_1(X_1),R_2(X_2),\ldots,R_n(X_n)
+  $$
+
+  Si noti che i *nomi di relazione* hanno lo scopo principale di distinguere le
+  varie relazioni in una base di dati, al fine di evitare ambiguità. Una
+  *istanza di relazione* su uno schema $R(X)$ è un insieme $r$ di tuple su
+  $X$. Talvolta si usa la notazione $r(X)$ per indicare un'istanza di relazione
+  sull'insieme di attributi $X$. Una *istanza di base di dati* su uno schema $B$ è
+  un *insieme di istanze di relazione*:
+
+  $$
+  b=\{r_1,r_2,\ldots,r_n\}
+  $$

@@ -1,0 +1,88 @@
+:PROPERTIES:
+:ID: 3ff0aa35-d3bb-4693-ad7c-a6c0b6dd8aff
+:CREATED: [2026-03-01 Tue 02:00]
+:BOOK_TITLE: Introduzione alla Statistica - S. Ross
+:END:
+#+title: probabilita-statistica
+#+author: melt
+#+filetags: :uni:index:
+
+* Descrivere Insiemi di Dati
+
+  [[id:f48aea13-86a5-4886-83e1-f691a03e24e8][Introduzione alla Statistica e ai suoi strumenti descrittivi]]
+
+* Uso delle Statistiche per Riassumere Dati
+
+  [[id:b0c89e21-68ad-482c-8517-33f9392d39d6][Riassumere dati: media campionaria, mediana, percentili]]
+  [[id:457b5104-c8c6-4c03-9d97-0952e9371154][Misurare la correlazione tra dati: coefficiente di correlazione lineare]]
+  [[id:dcfed91c-c96c-4994-896e-cf08f3745f37][Misurare la dispersione dei dati: varianza, deviazione standard, Chebyschev]]
+
+* Probabilità
+
+  [[id:64dc56ed-0624-4748-8b87-6f5f780dea82][Introduzione alla probabilità: assiomi della probabilità]]
+  [[id:a794f20b-e18c-43e6-bb3a-6701f9604337][Introduzione al conteggio e al calcolo combinatorio]]
+  [[id:07cef27f-3aae-481f-9fbe-2397acee8ea6][Probabilità condizionata: dipendenza di eventi, teorema di Bayes]]
+
+* Variabili Aleatorie
+
+  [[id:f9225f80-9974-44fa-98d5-149017f93193][Introduzione alle variabili aleatorie: cosa sono, a cosa servono]]
+  [[id:ca3dba31-a9e7-489b-848d-30749ad4d500][Riassumere variabili aleatorie: il valore atteso]]
+  [[id:c78b2a1e-6ba6-497e-8c0b-bff2aacddcc7][Misurare la dispersione di variabili aleatorie: varianza, deviazione standard]]
+
+** Variabili Aleatorie Discrete
+
+  [[id:6f4db9b1-37af-4e6a-b82f-89aee27eb6e5][Variabili aleatorie discrete: densità discreta]]
+
+*** Distribuzioni notevoli discrete
+
+  [[id:909efed7-41c1-482d-a2de-90b39043db83][Variabili aleatorie di Bernoulli]]
+  [[id:4a6bf656-3b49-441a-8277-a572e40f59c6][Variabili aleatorie Binomiali]]
+  [[id:c0bf687b-0657-46c4-8283-8d73ae73e27f][Variabili aleatorie di Poisson]]
+  [[id:fbe8cbff-8960-4050-89a0-5e5b97f06aad][Variabili aleatorie Geometriche]]
+
+** Variabili Assolutamente Continue
+
+  [[id:da10820e-0eb7-4d64-9d8e-20795a7128cc][Introduzione alle variabili aleatorie assolutamente continue]]
+  [[id:87df0b0d-478b-4cc1-b1cd-2c1a5dbb6ad7][Variabili aleatorie uniformi continue]]
+  [[id:47ef8780-d993-47ec-9f24-db74d9ab2d7e][Variabili aleatorie esponenziali]]
+
+*** Variabili Aleatorie Gaussiane
+
+  [[id:d81906da-d0b6-4229-b7e3-8a54dd87bfe8][Forma generale]]
+  [[id:4a6dea1a-d85c-4318-9185-764a0efad4eb][Forma standard]]
+
+** Vettori aleatori
+
+  [[id:b64122ba-f5c5-4224-89ee-fd0301d012cf][Vettori aleatori discreti]]
+  [[id:9fef1576-031e-463a-9d3c-692ad5123bda][Vettori aleatori assolutamente continui]]
+  [[id:11c4486e-5ab1-4da2-8fff-cc0b38cd6ac2][Misurare la correlazione tra variabili aleatorie]]
+
+* La Distribuzione Campionaria delle Statistiche
+
+  [[id:68184c91-3619-472f-9164-31da12b82245][Teorema centrale del limite]]
+
+* Stima
+
+
+* Verifica delle Ipotesi Statistiche
+
+
+* Analisi della Varianza
+
+
+* Regressione Lineare
+
+
+* Test Chi-Quadrato di Adattamento
+
+
+* Test Non Parametrici
+
+
+* Controllo di Qualità
+
+
+
+* [BONUS]: Analisi statistica su campagna pubblicitaria
+
+  [[id:f14c991d-6eb0-4cfb-8de7-608b1583b10e][campagna-pubblicitaria]]

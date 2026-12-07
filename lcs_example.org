@@ -1,0 +1,89 @@
+:PROPERTIES:
+:ID: 3192f468-b411-4176-ae6b-29528e70a016
+:CREATED: [2026-11-22 Sun 16:18]
+:END:
+#+title: lcs-example
+#+author: melt
+#+filetags: :uni:
+
+** Esempio:
+
+  Siano date due sequenze genetiche ridotte:
+
+  * X = =ATCG=
+  * Y = =ACG=
+
+*** Calcolare la lunghezza della LCS
+
+  L'esecuzione di $\proc{LCS-Length}(X, Y, 4, 3)$ produce le tabelle dei
+  coefficienti $c$ e dei puntatori $b$:
+
+  #+begin_latex
+
+  \begin{center}\begin{tikzpicture}[
+      every node/.style={font=\small},
+      lcs/.style={circle, fill=cyan!25, inner sep=2pt}]
+
+    % evidenzia il cammino di ricostruzione (i/j)
+    \foreach \i/\j in {0/0, 1/1, 2/1, 3/2, 4/3}
+      \fill[cyan!25] (\j-0.5,-\i-0.5) rectangle (\j+0.5,-\i+0.5);
+
+    % griglia (4 colonne: 0..3, 5 righe: 0..4)
+    \begin{scope}[shift={(-0.5,-0.5)}]
+      \draw[gray] (0,-4) grid (4,1);
+    \end{scope}
+
+    % contenuto: d = ↖, u = ↑, l = ←, n = nessuna freccia
+    \newcommand{\arrd}{\nwarrow}\newcommand{\arru}{\uparrow}
+    \newcommand{\arrl}{\leftarrow}\newcommand{\arrn}{}
+    \foreach \i/\row in {
+        0/{n/0,n/0,n/0,n/0},
+        1/{n/0,d/1,l/1,l/1},
+        2/{n/0,u/1,u/1,u/1},
+        3/{n/0,u/1,d/2,l/2},
+        4/{n/0,u/1,u/2,d/3}}
+      \foreach \a/\v [count=\j from 0] in \row {
+        \node[anchor=north west, inner sep=2pt] at (\j-0.5,-\i+0.5) {$\csname arr\a\endcsname$};
+        \node[anchor=south east, inner sep=2pt] at (\j+0.5,-\i-0.5) {\v};
+      }
+
+    % intestazioni: j e y_j (sopra), i e x_i (a sinistra)
+    \node at (-2,1.5) {$j$};  \node at (-2,0) {$i$};
+    \foreach \j in {0,...,3} \node at (\j,1.5) {\j};
+    \foreach \i in {0,...,4} \node at (-2,-\i) {\i};
+    \node at (-1,1) {$y_j$};  \node at (-1,0) {$x_i$};
+    \foreach \l/\j in {A/1, C/2, G/3}
+      \node at (\j,1) {\l};
+    \foreach \l/\i in {A/1, T/2, C/3, G/4}
+      \node at (-1,-\i) {\l};
+
+    % lettere appartenenti alla LCS cerchiate
+    \foreach \j in {1,2,3} \node[lcs] at (\j,1) {\pgfmathparse{{"","A","C","G"}[\j]}\pgfmathresult};
+    \foreach \i in {1,3,4} \node[lcs] at (-1,-\i) {\pgfmathparse{{"","A","T","C","G"}[\i]}\pgfmathresult};
+  \end{tikzpicture}\end{center}
+
+  #+end_latex
+
+  la più lunga sottosequenza ha dunque lunghezza $c_{4,3} = 3$.
+
+*** Ricostruire la LCS
+
+  La procedura $\proc{LCS-Build}$ costruisce la sequenza $Z^{(4,3)}$ ripercorrendo i
+  puntatori di $b$. Sviluppando analiticamente la ricorsione:
+
+  #+begin_latex
+
+\begin{alignat*}{2}
+  Z^{(4,3)} &= Z^{(3,2)} \mid x_4                       && \quad \text{poiché } b[4,3] = \text{``}\nwarrow\text{''} \ (x_4 = y_3 = \text{G}) \\
+            &= (Z^{(2,1)} \mid x_3) \mid x_4            && \quad \text{poiché } b[3,2] = \text{``}\nwarrow\text{''} \ (x_3 = y_2 = \text{C}) \\
+            &= (Z^{(1,1)} \mid x_3) \mid x_4            && \quad \text{poiché } b[2,1] = \text{``}\uparrow\text{''} \\
+            &= ((Z^{(0,0)} \mid x_1) \mid x_3) \mid x_4 && \quad \text{poiché } b[1,1] = \text{``}\nwarrow\text{''} \ (x_1 = y_1 = \text{A}) \\
+            &= ((\langle\rangle \mid A) \mid C) \mid G   && \quad \text{caso base: } i=0 \implies Z^{(0,0)} = \langle\rangle \\
+            &= (\langle A \rangle \mid C) \mid G \\
+            &= \langle A, C \rangle \mid G \\
+            &= \langle A, C, G \rangle
+  \end{alignat*}
+
+  #+end_latex
+
+  La sequenza restituita è dunque Z = =ACG=.

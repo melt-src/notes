@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 1a865966-022d-463f-af7c-434e3e3b9ce0
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: numeri-interi
+#+author: melt
+#+filetags: :uni:

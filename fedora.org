@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: fcb7bd20-a29e-4bf3-af01-c19e8f7626ec
+:CREATED: [2026-07-25 Sat 13:52]
+:BOOK_TITLE: [[https://docs.fedoraproject.org/en-US/fedora/latest/][Fedora Docs]]
+:END:
+#+title: fedora
+#+author: melt
+#+filetags: :uni:index:

@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 69fabf03-2ade-411b-bed9-9c4f404a7494
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: sintassi-predicativa
+#+author: melt
+#+filetags: :uni:

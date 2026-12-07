@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: 77e4f2b5-de11-4359-90d3-669ad40f6ab2
+:CREATED: [2025-09-29 Tue 01:00]
+:BOOK_TITLE: Fondamenti di Fisica - Halliday
+:END:
+#+title: fisica-i
+#+author: melt
+#+filetags: :uni:index:

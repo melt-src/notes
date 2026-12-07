@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 63060624-5f99-40dd-abb9-7fe68896b8a9
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: selection-in-linear-time
+#+author: melt
+#+filetags: :uni:

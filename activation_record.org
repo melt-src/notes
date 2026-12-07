@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 97ba5775-6187-4bc5-8e49-ab8062485bab
+:CREATED: [2025-09-29 Tue 01:00]
+:END:
+#+TITLE: activation-record
+#+AUTHOR: melt
+#+FILETAGS: :uni:

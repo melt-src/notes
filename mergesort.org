@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 7cafbe2e-0bd2-46e7-bad2-53684a55e64d
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: mergesort
+#+author: melt
+#+filetags: :uni:
+
+* What's merge sort and why is called like that?

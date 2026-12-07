@@ -1,0 +1,85 @@
+:PROPERTIES:
+:ID: 092b79c0-cae5-4328-9e5d-2e7092e54753
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: sql-language
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è il linguaggio SQL
+
+  *SQL* (/pronunciato es-que-el o sequel/) è il linguaggio riferimento per le basi
+  di dati [[id:e55047f1-c43f-4ecf-b16c-5e8c3b905dfa][relazionali]]. Il nome SQL rappresentava originariamente l'acronimo
+  *Structured Query Language*, ma lo standard specifica ora che SQL deve essere
+  considerato un *nome proprio*. SQL è ben più di un linguaggio per scrivere
+  interrogazioni (/i.e. query/). Contiene infatti al suo interno sia le
+  funzionalità di un [[id:57485b19-4626-4cd3-8649-5f59c74a086a][DDL]] (/i.e. Data Definition Language/); con un insieme di
+  *comandi* per la *definizione* dello *schema di una base di dati* relazionale, sia
+  quelle di un DML (/i.e. Data Manipulation Language/); con un insieme di comandi
+  per la *modifica* e l'*interrogazione* dell'istanza di una base di dati.
+
+* Evoluzione del linguaggio SQL, il ruolo di SQL-2
+
+  La diffusionr di SQL è dovuta in buona parte alla intensa opera di
+  *standardizzazione* dedicata a questo linguaggio, svolta principalmente
+  nell'ambito degli organismi [[https://www.ansi.org/][ANSI]] e [[https://www.iso.org/home.html][ISO]] (/e.g. la prima definizione di uno
+  standard per il linguaggio SQL è stata emanata nel 1986 dall'ANSI/). Nel tempo
+  sono state prodotte diverse versioni:
+
+ \begin{table}[h]
+  \centering
+  \begin{tabular}{|c|c|p{6cm}|}
+  \hline
+  \textbf{\text{Nome informale}} & \textbf{\text{Nome ufficiale}} & \textbf{\text{Caratteristiche}} \\
+  \hline
+  \multirow{\text{SQL base}} & \text{SQL-86} & \text{Costrutti base} \\
+  \cline{2-3}
+   & \text{SQL-89} & \text{Integrità referenziale} \\
+  \hline
+  \text{SQL-2} & \text{SQL-92} & \text{Modello relazionale} \newline \text{Vari costrutti nuovi} \newline \text{tre livelli: entry, intermediate, full} \\
+  \hline
+  \multirow{\text{SQL-3}} & \text{SQL:1999} & \text{Modello relazionale a oggetti} \newline \text{Organizzato in diverse parti} \newline \text{Trigger, funzioni esterne,} \ldots \\
+  \cline{2-3}
+   & \text{SQL:2003} & \text{Estensioni del modello a oggetti} \newline \text{Eliminazione di costrutti non usati} \newline \text{Nuove parti: SQL/JRT, SQL/XML,} \ldots \\
+  \cline{2-3}
+   & \text{SQL:2006} & \text{Estensione della parte XML} \\
+  \cline{2-3}
+   & \text{SQL:2008} & \text{Lievi aggiunte (per esempio, }\newline\text{trigger \texttt{instead of})} \\
+  \cline{2-3}
+   & \text{SQL:2011} & \text{Ricco supporto per dati temporali} \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  SQL base possedeva già *gran parte* delle primitive di formulazione di
+  *interrogazioni* (/i.e. DML/) , mentre offriva un supporto *limitato* per il
+  DDL. Questo standard è stato esteso in modo limitato nel *1989*; l'aggiunta più
+  significativa di questa versione è stata la dell'[[id:5efa4128-46fe-470f-aa58-8c270c03b0d4][integrità referenziale]]. Una
+  seconda versione fu pubblicata nel *1992*.A questa versione si fa riferimento
+  con il *nome ufficiale*: *SQL-92* o con il nome *informale*: *SQL-2*.
+
+  Sono state preparate successivamente *altre versioni* dello standard (/i.e 1999,
+  2003, 2006, 2008, 2011/), cui si fa riferimento con il nome informale
+  *SQL-3*. SQL-3 rappresenta un'estensione *molto significativa* rispetto a SQL-2,
+  come è testimoniato dal fatto che lo standard è ora *organizzato* in *diverse
+  parti* opportunamente numerate e denominate, ciascuna *dedicata* a un particolare
+  *aspetto* del linguaggio. Ad diversi *anni* di *distanza* dalla pubblicazione di
+  SQL-3, esso è ancora lontano dall'essere comunemente adottato.
+
+  Pur senza le estensioni introdotte in *SQL-3*, *SQL-2* è un linguaggi ricco e
+  complesso, tanto che, a *molti anni* dalla pubblicazione del documento di
+  definizione, ancora *nessun sistema commerciale* mette a *disposizione tutte le
+  funzionalità* previste dal linguaggio. Per quantificare in modo preciso
+  l'*aderenza* allo standard, sono stati definiti *tre livelli* di supporto dei
+  costrutti del linguaggio:
+
+  + *Entry SQL*: simile a SQL-89, da cui differisce per pochi dettagli.
+  + *Intermediate SQL*: contiene le caratteristiche più importanti per uso
+    commerciale.
+  + *Full SQL*: lo standard nella sua interezza.
+
+  Nonostante la diffusione di sistemi di DDL e DML a *GUI* (/i.e. Graphical User
+  Interface/), rimane importante conoscere la "/lingua franca/" dei sistemi di basi
+  di dati, in quanto la sua conoscenza è *quasi sempre indispensabile* per
+  realizzare *applicazioni sofisticate* che accedono a basi di dati,
+  *indipendentemente* *dall'interfaccia* offerta dal sistema.

@@ -1,0 +1,199 @@
+:PROPERTIES:
+:ID: de18b002-f9a5-4102-a6fb-0cad6baf56b0
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: linked-lists
+#+author: melt
+#+filetags: :uni:
+
+* What linked lists are and what are they used for?
+
+  A *linked list* is a data structure in which the objects are arranged in a
+  *linear order*. Unlike an [[id:ac1cc59b-bb01-4dbd-9462-a915bd5605f2][array]] however, the order in a linked list is
+  determined by one ore more pointers in each object.
+
+  Since elements in a linked list often store *keys* that can be *searched for*,
+  linked lists are sometimes called *search lists*. Linked lists provide a simple,
+  flexible *representation for dynamic sets*, supporting the [[id:0ad047ae-54aa-41a2-af3c-5e73f72de92f][abstract data type
+  API]].
+
+* Types of linked lists
+
+  A list may have one of several forms. It may be either *singly linked* or
+  *doubly linked*, it may be *sorted* or not, and it may be *circular* or not.
+
+** Doubly linked lists
+
+  Each element of a *doubly linked* list $L$ is an object with an attribute /key/
+  and two pointer attributes: /next/ and /prev/ The object may also contain
+  *satellite data*. Given an element /x/ in the list, /x.next/ points to its successor
+  in the linked list, and /x.prev/ points to its predecessor.
+
+  If /x.prev/ is $\const{nil}$ the element /x/ has no predecessor and is therefore
+  the first element or *head* of the list. If /x.next/ is $\const{nil}$ the element
+  /x/ has no successor and is therefore the last element or *tail* of the list. An
+  attribute $L.\id{head}$ points to the first element of the list, if
+  $L.\id{head}=\const{nil}$, the list is *empty*.
+
+  \begin{tikzpicture}[
+    node distance=0pt,
+    cell/.style={
+      draw, thick, minimum width=0.5cm, minimum height=0.5cm,
+      font=\small, inner sep=1pt
+    },
+    slash/.style={cell, path picture={
+      \draw[thick]
+        (path picture bounding box.south west) --
+        (path picture bounding box.north east);
+    }},
+    ptr/.style={->, >=Stealth, thick},
+    rptr/.style={<-, >=Stealth, thick}
+  ]
+
+  % ============================================================
+  % (a)
+  % ============================================================
+  \node[slash]                     (a1a) {};
+  \node[cell, right=0pt of a1a]    (a1b) {9};
+  \node[cell, right=0pt of a1b]    (a1c) {};
+
+  \node[cell, right=0.8cm of a1c]  (a2a) {};
+  \node[cell, right=0pt of a2a]    (a2b) {16};
+  \node[cell, right=0pt of a2b]    (a2c) {};
+
+  \node[cell, right=0.8cm of a2c]  (a3a) {};
+  \node[cell, right=0pt of a3a]    (a3b) {4};
+  \node[cell, right=0pt of a3b]    (a3c) {};
+
+  \node[cell, right=0.8cm of a3c]  (a4a) {};
+  \node[cell, right=0pt of a4a]    (a4b) {1};
+  \node[slash, right=0pt of a4b]   (a4c) {};
+
+  \draw[ptr]  ([yshift=4pt]a1c.east)  -- ([yshift=4pt]a2a.west);
+  \draw[ptr]  ([yshift=4pt]a2c.east)  -- ([yshift=4pt]a3a.west);
+  \draw[ptr]  ([yshift=4pt]a3c.east)  -- ([yshift=4pt]a4a.west);
+  \draw[rptr] ([yshift=-4pt]a1c.east) -- ([yshift=-4pt]a2a.west);
+  \draw[rptr] ([yshift=-4pt]a2c.east) -- ([yshift=-4pt]a3a.west);
+  \draw[rptr] ([yshift=-4pt]a3c.east) -- ([yshift=-4pt]a4a.west);
+
+  % ============================================================
+  % (b)
+  % ============================================================
+  \node[slash, below=0.6cm of a1a]  (b1a) {};
+  \node[cell, right=0pt of b1a]     (b1b) {25};
+  \node[cell, right=0pt of b1b]     (b1c) {};
+
+  \node[cell, right=0.8cm of b1c]   (b2a) {};
+  \node[cell, right=0pt of b2a]     (b2b) {9};
+  \node[cell, right=0pt of b2b]     (b2c) {};
+
+  \node[cell, right=0.8cm of b2c]   (b3a) {};
+  \node[cell, right=0pt of b3a]     (b3b) {16};
+  \node[cell, right=0pt of b3b]     (b3c) {};
+
+  \node[cell, right=0.8cm of b3c]   (b4a) {};
+  \node[cell, right=0pt of b4a]     (b4b) {4};
+  \node[cell, right=0pt of b4b]     (b4c) {};
+
+  \node[cell, right=0.8cm of b4c]   (b5a) {};
+  \node[cell, right=0pt of b5a]     (b5b) {1};
+  \node[slash, right=0pt of b5b]    (b5c) {};
+
+  \draw[ptr]  ([yshift=4pt]b1c.east)  -- ([yshift=4pt]b2a.west);
+  \draw[ptr]  ([yshift=4pt]b2c.east)  -- ([yshift=4pt]b3a.west);
+  \draw[ptr]  ([yshift=4pt]b3c.east)  -- ([yshift=4pt]b4a.west);
+  \draw[ptr]  ([yshift=4pt]b4c.east)  -- ([yshift=4pt]b5a.west);
+  \draw[rptr] ([yshift=-4pt]b1c.east) -- ([yshift=-4pt]b2a.west);
+  \draw[rptr] ([yshift=-4pt]b2c.east) -- ([yshift=-4pt]b3a.west);
+  \draw[rptr] ([yshift=-4pt]b3c.east) -- ([yshift=-4pt]b4a.west);
+  \draw[rptr] ([yshift=-4pt]b4c.east) -- ([yshift=-4pt]b5a.west);
+
+  % ============================================================
+  % (c)
+  % ============================================================
+  \node[slash, below=0.6cm of b1a]  (c1a) {};
+  \node[cell, right=0pt of c1a]     (c1b) {25};
+  \node[cell, right=0pt of c1b]     (c1c) {};
+
+  \node[cell, right=0.8cm of c1c]   (c2a) {};
+  \node[cell, right=0pt of c2a]     (c2b) {9};
+  \node[cell, right=0pt of c2b]     (c2c) {};
+
+  \node[cell, right=0.8cm of c2c]   (c3a) {};
+  \node[cell, right=0pt of c3a]     (c3b) {36};
+  \node[cell, right=0pt of c3b]     (c3c) {};
+
+  \node[cell, right=0.8cm of c3c]   (c4a) {};
+  \node[cell, right=0pt of c4a]     (c4b) {16};
+  \node[cell, right=0pt of c4b]     (c4c) {};
+
+  \node[cell, right=0.8cm of c4c]   (c5a) {};
+  \node[cell, right=0pt of c5a]     (c5b) {4};
+  \node[cell, right=0pt of c5b]     (c5c) {};
+
+  \node[cell, right=0.8cm of c5c]   (c6a) {};
+  \node[cell, right=0pt of c6a]     (c6b) {1};
+  \node[slash, right=0pt of c6b]    (c6c) {};
+
+  \draw[ptr]  ([yshift=4pt]c1c.east)  -- ([yshift=4pt]c2a.west);
+  \draw[ptr]  ([yshift=4pt]c2c.east)  -- ([yshift=4pt]c3a.west);
+  \draw[ptr]  ([yshift=4pt]c3c.east)  -- ([yshift=4pt]c4a.west);
+  \draw[ptr]  ([yshift=4pt]c4c.east)  -- ([yshift=4pt]c5a.west);
+  \draw[ptr]  ([yshift=4pt]c5c.east)  -- ([yshift=4pt]c6a.west);
+  \draw[rptr] ([yshift=-4pt]c1c.east) -- ([yshift=-4pt]c2a.west);
+  \draw[rptr] ([yshift=-4pt]c2c.east) -- ([yshift=-4pt]c3a.west);
+  \draw[rptr] ([yshift=-4pt]c3c.east) -- ([yshift=-4pt]c4a.west);
+  \draw[rptr] ([yshift=-4pt]c4c.east) -- ([yshift=-4pt]c5a.west);
+  \draw[rptr] ([yshift=-4pt]c5c.east) -- ([yshift=-4pt]c6a.west);
+
+  % ============================================================
+  % (d)
+  % ============================================================
+  \node[slash, below=0.6cm of c1a]  (d1a) {};
+  \node[cell, right=0pt of d1a]     (d1b) {25};
+  \node[cell, right=0pt of d1b]     (d1c) {};
+
+  \node[cell, right=0.8cm of d1c]   (d2a) {};
+  \node[cell, right=0pt of d2a]     (d2b) {9};
+  \node[cell, right=0pt of d2b]     (d2c) {};
+
+  \node[cell, right=0.8cm of d2c]   (d3a) {};
+  \node[cell, right=0pt of d3a]     (d3b) {36};
+  \node[cell, right=0pt of d3b]     (d3c) {};
+
+  \node[cell, right=0.8cm of d3c]   (d4a) {};
+  \node[cell, right=0pt of d4a]     (d4b) {16};
+  \node[cell, right=0pt of d4b]     (d4c) {};
+
+  \node[cell, right=0.8cm of d4c]   (d5a) {};
+  \node[cell, right=0pt of d5a]     (d5b) {1};
+  \node[slash, right=0pt of d5b]    (d5c) {};
+
+  \draw[ptr]  ([yshift=4pt]d1c.east)  -- ([yshift=4pt]d2a.west);
+  \draw[ptr]  ([yshift=4pt]d2c.east)  -- ([yshift=4pt]d3a.west);
+  \draw[ptr]  ([yshift=4pt]d3c.east)  -- ([yshift=4pt]d4a.west);
+  \draw[ptr]  ([yshift=4pt]d4c.east)  -- ([yshift=4pt]d5a.west);
+  \draw[rptr] ([yshift=-4pt]d1c.east) -- ([yshift=-4pt]d2a.west);
+  \draw[rptr] ([yshift=-4pt]d2c.east) -- ([yshift=-4pt]d3a.west);
+  \draw[rptr] ([yshift=-4pt]d3c.east) -- ([yshift=-4pt]d4a.west);
+  \draw[rptr] ([yshift=-4pt]d4c.east) -- ([yshift=-4pt]d5a.west);
+
+  \end{tikzpicture}
+
+
+
+
+** Circular, doubly linked lists
+
+  In a *circular list*, the /prev/ pointer of the /head/ of the list points to the
+  /tail/, and the /next/ pointer of the /tail/ of the list points to the /head/. You can
+  think of a circular list as a *ring of elements*.
+
+
+** Other types of linked lists
+
+  If a list is *singly linked*, each element has a /next/ pointer but not a /prev/
+  pointer. If a list is *sorted*, the linear order of the list corresponds to the
+  linear order of keys stored in elements of the list. The *minimum element* is
+  then the head of the list, and the maximum element is the tail. If the list is
+  *unsorted*, the elements can appear in any order.

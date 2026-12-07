@@ -1,0 +1,180 @@
+:PROPERTIES:
+:ID: 758d083b-f424-41ef-9d14-e93dfc9e3cb2
+:CREATED: [2026-10-14 Wed 08:56]
+:END:
+#+title: hateville
+#+author: melt
+#+filetags: :uni:
+
+* Il problema di Hateville
+
+  *Hateville* (/i.e. il "quartiere dell'odio"/) è un problema didattico: si immagini
+  un quartiere o vicinato in cui ciascuno dei residenti nutre un profondo
+  disprezzo per il proprio vicino. Un giorno, un associazione di beneficenza
+  decide di inviare un rappresentate a raccogliere delle donazioni. Presto il
+  rappresentante si accorge che ciascun residente, una volta appreso che il
+  proprio odiato vicino partecipa alla donazione, si tira indietro. Per portare
+  a termine la sua missione umanitaria, il rappresentante deve trovare l'insieme
+  di residenti "mutuamente compatibili" (/i.e. che non si detestano/) in grado di
+  offrire la massima donazione complessiva.
+
+  Per risolvere questo problema, simile al problema [[id:04610c4c-784c-42db-9acd-f7434a5dd24c][WIS]] occorre innanzitutto
+  rappresentare il "vicinato", la "compatibilità" tra i residenti e il valore
+  della "donazione complessiva":
+
+  * il vicinato si può rappresentare tramite un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme indicizzato]]
+    $X_n=\{x_1,\ldots,x_n\}$ i quali elementi rappresentano i *residenti*;
+  * ciascuno dei residenti ha associata una *donazione* $d_i$;
+  * la "mutua compatibilità" tra i residenti di un insieme $A\subseteq X_n$ è
+    rappresentata dalla funzione $\proc{Comp}:\mathcal{P}(X_n)\rightarrow\{\top,\bot\}$,
+  * la "donazione complessiva" di un insieme di residenti $A\subseteq X_n$ è
+    rappresentata dalla funzione $D:\mathcal{P}(X_n)\rightarrow\mathbb{R}$.
+
+  La funzione di compatibilità è definita come:
+
+  #+begin_latex
+
+  \[\proc{Comp}(A)=\begin{cases}\top&\forall
+  a_i\in A.( a_{i+1}\notin A\land a_{i-1} \notin A)\\
+  \top&A=\emptyset\\
+  \bot&\text{altrimenti}\end{cases}\]
+
+  #+end_latex
+
+  mentre la funzione che restituisce la donazione complessiva è definita come:
+
+  #+begin_latex
+
+  \[D(A)=\begin{cases}\sum_{a_i\in A}d_i&A\neq\emptyset\\0&\text{se }A=\emptyset\end{cases}\]
+
+  #+end_latex
+
+** Definire la struttura della soluzione
+
+  Dato $X_n=\{x_1,\ldots,x_n\}$, sia $S\subseteq X_n$ tale che
+  $D(S)=\max\{D(A):A\subseteq X_n \land \proc{Comp}(A)=\top \}$ l'insieme di
+  residenti mutuamente compatibili che offrono la donazione complessiva più
+  alta, e $c_i$ il valore di quest'ultima.
+
+  * Si può descrivere la soluzione $S_n$ per l'istanza $X_n$ ricorsivamente come
+    la combinazione di soluzioni $S_i$ per istanze di minore dimensione
+    $X_i$, con $i=\{0,\dots,n\}$,
+  * tali istanze $X_i$ si possono calcolare come *insiemi prefissi* di $X_n$.
+
+  Approcciando in questo modo il problema, si generano esattamente (n + 1)
+  insiemi prefissi, e dunque "sottoproblemi", le cui soluzioni $S_i$ andranno
+  combinate per ottenere la soluzione all'istanza più grande $S_n$.
+
+** Calcolare ricorsivamente la soluzione
+
+  Per calcolare ricorsivamente $S_n$ occorre definire un caso base ed un passo
+  ricorsivo:
+
+*** Caso base
+
+  I casi in cui il calcolo di una soluzione $S_i$ non richiede di ricorrere ad
+  alcun sottoproblema si verificano quando l'istanza $X_i$ ha *nessuno* o *un solo*
+  elemento, rispettivamente si ha $S_0=\emptyset$, $c_0=0$ e $S_1=x_1$,
+  $c_1=d_1$.
+
+*** Passo ricorsivo
+
+  Il passo ricorsivo si verifica per tutti gli $i>1$. Per definizione l'istanza
+  $X_i$ ha almeno due elementi. Si consideri $x_i$, l'ultimo elemento di $X_i$:
+  gli scenari possibili sono due:
+
+  a) se $x_i\notin S_i$, allora:
+
+  #+begin_latex
+
+  $$S_i=S_{i-1},\text{con }c_i=c_{i-1}$$
+
+  #+end_latex
+
+  assumendo che l'elemento $x_i$ non faccia parte della soluzione, la soluzione
+  $S_i$ per l'istanza $X_i$ è equivalente alla soluzione $S_{i-1}$ per l'istanza $X_{i-1}$.
+
+  b) se $x_i\in S_i$, allora:
+
+  #+begin_latex
+
+  $$
+  S_i=S_{i-2}\cup \{i\}\text{ con }c_i=c_{i-2}+d_i
+  $$
+
+  #+end_latex
+
+  assumendo invece che l'elemento $x_i$ faccia parte della soluzione, la
+  soluzione $S_i$ per l'istanza $X_i$ sicuramente *non conterrà* l'elemento
+  $x_{i-1}$ (/i.e. il "vicino"/), per cui sarà uguale alla soluzione $S_{i-2}$ per
+  l'istanza $X_{i-2}$.
+
+  Non potendo stabilire a priori se l'elemento $x_i$ faccia parte o meno della
+  soluzione, occorre riformulare l'equazione di ricorrenza:
+
+  #+begin_latex
+
+\[S_i=\begin{cases}S_{i-1}&\text{se }c_{i-1}>c_{i-1}+d_i\\S_{i-2}\cup \{i\}&\text{se
+}c_{i-1}\leq c_{i-2}+d_i\\\end{cases}\]
+
+  #+end_latex
+
+  e quindi:
+
+  #+begin_latex
+
+  $$c_i=\max\{c_{i-1},c_{i-2}+d_i\}$$
+
+  #+end_latex
+
+  Il calcolo ricorsivo richiederebbe di calcolare combinatoriamente ogni
+  possibile soluzione, scegliendo quella con la donazione complessiva più
+  alta. Con un approccio bottom-up, è possibile ottimizzare notevolmente il
+  calcolo (/che altrimenti avrebbe complessità esponenziale/).
+
+** Calcolare bottom-up la soluzione
+
+  Si procede calcolando il valore di ciascuno degli n + 1 coefficienti $c_i$ a
+  partire dai *casi base* $c_0$ e $c_1$. Ottenuto il valore della più alta
+  donazione per l'istanza di dimensione n, sarà possibile ricostrure la
+  soluzione:
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{\proc{Hateville-Donation}(X, n)}
+  \li let c[0..n] be a new vector
+  \li c[0] = 0
+  \li c[1] = d_i
+  \li
+  \li \For i \gets 2 \To n \Do
+  \li     c[i]=\max\{c[i-1],c[1-2]+d_i\}
+  \li \End
+  \li \Return c
+  \end{codebox}
+
+  #+end_latex
+
+  l'algoritmo calcola la soluzione in tempo e spazio $\Theta(n)$.
+
+** (Ri)costruire la soluzione
+
+  Per calcolare anche la struttura della soluzione, è sufficiente "percorrere a
+  ritroso" il calcolo dei coeffienti grazie al vettore c:
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{\proc{Hateville-Build}(i,c)}
+  \li \If i=0 \Then
+  \li     \Return \emptyset
+  \li \ElseIf i=1 \Then
+  \li     \Return \{x_i\}
+  \li \ElseIf c[i-1] > c[i-2] + d_i \Then
+  \li     \Return \proc{Hateville-Build}(i-1, c)
+  \li \Else
+  \li     \Return \proc{Hateville-Build}(i-2, c) \cup \{x_i\}
+      \End
+  \end{codebox}
+
+  #+end_latex

@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 56961bff-ec0b-40bf-9e47-3b7d187313cc
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: cardinalita-insiemistica
+#+author: melt
+#+filetags: :uni:

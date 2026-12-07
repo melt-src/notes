@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: 0fa4652a-7ea8-4e44-a4cf-e34afcb4759d
+:CREATED: [2026-07-25 Sat 01:12]
+:BOOK_TITLE: Practical Common Lisp - P. Seibel
+:END:
+#+title: lisp-language
+#+author: melt
+#+filetags: :uni:index:

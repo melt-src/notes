@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: e5dcefbf-7ba9-4b13-8e0c-b6f71d0c944b
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: modificare-dati-in-sql
+#+author: melt
+#+filetags: :uni:

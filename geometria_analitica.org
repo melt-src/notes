@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 60548263-c112-45e1-bcd8-fe80843ea9b5
+:CREATED: [2026-07-26 Sun 13:00]
+:END:
+#+title: geometria-analitica
+#+author: melt
+#+filetags: :uni:

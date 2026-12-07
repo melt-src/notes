@@ -1,0 +1,340 @@
+:PROPERTIES:
+:ID: 87077940-f736-4490-953d-0f5b3acea1d7
+:END:
+#+TITLE: good-meal-problem-draft
+#+AUTHOR: melt
+
+* Premessa
+
+  Il mio obiettivo è fornire la definizione matematica di un /buon pasto/. Prima
+  ancora di provare a modellare un /buon pasto/, tuttavia, è necessario
+  formalizzare il concetto di /pasto/; e cos'è un pasto senza i suoi
+  /ingredienti/?
+
+** Modello di ingrediente
+
+  Un /ingrediente/ può essere quindi modellato come una tripla
+  composta da un insieme di *composti aromatici* (/che ne determinano il profilo
+  organolettico/), un profilo di *sapori primari* e un profilo *nutrizionale*.
+  Una rappresentazione formale dell'insieme degli ingredienti $\mathcal{I}$ è
+  dunque:
+
+  #+begin_latex
+
+  $$
+  \mathcal{I} = \left\{ \langle C, \vec{T}, \vec{M} \rangle : C \subseteq \mathcal{C},\, \vec{T} \in [0,1]^5,\, \vec{M} \in [0,1]^3 \right\}
+  $$
+
+  #+end_latex
+
+  dove $\mathcal{C}$ rappresenta l'universo di tutti i composti aromatici noti,
+  $\vec{T}$ è il vettore contenente l'intensità normalizzata per ciascuno dei
+  /cinque sapori primari/: *amaro*, *aspro*, *dolce*, *umami* e *salato* e $\vec{M}$ è il
+  vettore contenente la proporzione dei tre macronutrienti: *carboidrati*, *grassi*
+  e *proteine* nell'ingrediente.
+
+** Modello di pasto
+
+  Ora che la definizione di /ingrediente/ è stata fornita, si può finalmente
+  passare a definire cos'è un /pasto/. Un pasto può essere visto come una
+  quadrupla composta da: un insieme di *ingredienti*, la media dei *composti
+  aromatici condivisi* tra essi, il loro profilo di *sapori primari* e il loro
+  *profilo nutrizionale*. Una rappresentazione formale dell'insieme dei pasti
+  $\mathcal{M}$ è dunque:
+
+  #+begin_latex
+
+  $$
+  \mathcal{M} = \{
+  \langle I_R, N_s(I_R), \vec{T}(I_R), \vec{M}(I_R) \rangle :
+  I_R \subseteq \mathcal{I}
+  \}
+  $$
+
+  #+end_latex
+
+  con:
+
+  * $N_s(I_R)$ restuisce il numero di composti aromatici condivisi,
+  * $\vec{T}(I_R)$ restituisce il vettore con il profilo dei sapori primari,
+  * $\vec{M}(I_R)$ restituisce il vettore con il profilo nutrizionale.
+
+* Definire il problema: cos'è un buon pasto?
+
+  Trovare un singolo modello per un "buon pasto" è, per la natura soggettiva del
+  concetto stesso di "buono", *impossibile*. Dopo aver fornito un modello di
+  /ingrediente/ e di /pasto/ allora rimane da rispondere alla domanda, cosa vuol
+  dire /buono/? Per convenzione sociale e culturale, si può convenire che un /pasto/
+  sia /buono/ se:
+
+  * è semplice da preparare,
+  * ha un buon sapore,
+  * è bilanciato dal punto di vista nutrizionale.
+
+  Queste tre caratteristiche di un pasto però, per quanto possano apparire come
+  banali, assumono significati incredibilmente variabili a seconda del /gusto/ di
+  chi le legge. Si immagini, ad esempio, una delizia al limone. Un dolce a base
+  di un frutto amaro, aspro e aromatico come il limone, accostato a latticini
+  dolci e grassi come la panna e il burro potrebbe risultare /buono/ per alcuni
+  palati, ma /pessimo/ per altri; senza tenere conto del forte sbilanciamento
+  nutrizionale verso i grassi e i carboidrati. Un altro aspetto da considerare è
+  che il gusto di ciascuno attribuisce importanza diversa agli aspetti
+  nutrizionali e culturali di un piatto: ad alcuni potrebbe importare solo che
+  un pasto sia gustoso, senza curarsi dell'aspetto nutrizionale, d'altro canto
+  ad altri potrebbe importare solo che il proprio pasto sia sano, non curandosi
+  di quali siano le sue origini culturali. L'idea è quindi quella di modellare
+  il /gusto/, dunque la nozione di /buon pasto/ come: *numero di ingredienti*, *cultura
+  culinaria*, *bilanciamento nutrizionale* e *desiderio di essere sorpresi*. Una
+  rappresentazione formale dell'insieme degli input (/i.e dei "gusti"/) quindi è
+  l'insieme delle triple: *ingredienti disponibili*, *preferenze*, *importanza*:
+
+  #+begin_latex
+
+  $$
+  \text{Input}=\{\langle G, \theta^{\star},\vec{w}\rangle :
+  G = (V, E) \text{ con } V \subseteq \mathcal{I},
+  \theta^{\star}\in\Theta^{\star},
+  \vec{w}\in\vec{W}
+  \}
+  $$
+
+  #+end_latex
+
+  con:
+
+  #+begin_latex
+
+  $$
+  \Theta^{\star}=\{\langle N_s^{\star},\vec{T}^{\star},\vec{M}^{\star}
+  \rangle : N_s^{\star}\in\mathbb{R}_{\ge 0},
+  \vec{T}^{\star}\in[0,1]^5,
+  \vec{M}^{\star}\in[0,1]^3
+  \}
+  $$
+
+  #+end_latex
+
+  e:
+
+  #+begin_latex
+
+  $$
+  \vec{W}=\{\langle w_k,w_N,w_T,w_M\rangle:w_j\geq0\land\sum_j{w_j}=1\}
+  $$
+
+  #+end_latex
+
+  l'insieme degli output sarà invece definito formalmente come un insieme di
+  /pasti/ i cui /ingredienti/ hanno cardinalità $k$:
+
+  #+begin_latex
+
+  $$
+  \text{Output}=\{m\in\mathcal{M}:|m.I_R|=k\}
+  $$
+
+  #+end_latex
+
+* Risolvere il problema
+
+  Un possibile approccio alla risoluzione di questo problema computazionale è
+  quello di impostare il calcolo di un buon pasto come un /subset selection
+  problem/: in questo caso l'insieme è quello degli ingredienti. L'idea è quella
+  di "assemblare" il pasto scegliendo il primo ingrediente tra quelli più
+  culturalmente affini, e aggiungendo un ingrediente alla volta, tentando di
+  bilanciarne le statistiche nutrizionali e gastronomiche man mano, usando
+  sempre come riferimento i gusti in input. In questo caso l'insieme degli
+  ingredienti è rappresentato da un grafo pesato, i cui nodi sono ingredienti e
+  in cui i pesi degli archi sono calcolati come il numero di composti aromatici
+  condivisi tra i due ingredienti [Barabasi]. La procedura $\proc{Good-Meal}$
+  calcola il numero di ingredienti da impiegare nella ricetta con la procedura
+  $\proc{Nof-Ingredients}$, sceglie il primo ingrediente con la procedura
+  $\proc{First-Ingredient}$ e calcola il pasto finale con la procedura $\proc{Compose-Meal}$:
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{Good-Meal}(G, \theta^*, \vec{w})$}
+  \li $k = \proc{Nof-Ingredients}(\vec{w}.w_k)$
+  \li $s = \proc{First-Ingredient}(G)$
+  \li $A = \proc{Compose-Meal}(G, s, k, \theta^*, \vec{w})$
+  \li \Return $A$
+  \end{codebox}
+
+  #+end_latex
+
+** Procedure ausiliarie
+
+  La procedura $\proc{Nof-Ingredients}$ prende in input la prima componente del
+  *care vector* $\vec{w}$, e calcola il numero di ingredienti come percentuale di
+  8:
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{Nof-Ingredients}(p)$}
+  \li \Return $\lceil 8 \cdot p \rceil$
+  \end{codebox}
+
+  #+end_latex
+
+  la procedura $\proc{First-Ingredient}$ *per ora* sceglie il primo ingrediente
+  casualmente:
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{First-Ingredient}(G)$}
+  \li $s = \proc{Random-Vertex}(G)$
+  \li \Return $s$
+  \end{codebox}
+
+  #+end_latex
+
+  la procedura $\proc{Compose-Meal}$ sceglie i restanti $k-1$ ingredienti della
+  ricetta seguendo una strategia *greedy*:
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{Compose-Meal}(G, s, k, \theta^*, \vec{w})$}
+  \li $A = \{s\}$
+  \li \While $|A| < k$
+  \li     \Do let $Q$ be a new empty min-heap
+  \li         $C = \proc{Candidates}(G, A)$
+  \li         \If $C == \emptyset$
+  \li             \Then \textbf{break}
+              \End
+  \li         \For each vertex $v \in C$
+  \li             \Do $v.\id{key} = \proc{Evaluate-Cost}(A \cup \{v\}, \theta^*, \vec{w})$
+  \li                 $\proc{Min-Heap-Insert}(Q, v)$
+              \End
+  \li         $v_{\id{best}} = \proc{Extract-Min}(Q)$
+  \li         $A = A \cup \{v_{\id{best}}\}$
+          \End
+  \li \Return $A$
+  \end{codebox}
+
+  #+end_latex
+
+  la procedura $\proc{Candidates}$ *per ora* calcola la lista di ingredienti
+  candidati come gli /ingredienti rimanenti/:
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{Candidates}(G, A)$}
+  \li \Return $G.V \setminus A$
+  \end{codebox}
+
+  #+end_latex
+
+  mentre la procedura $\proc{Evaluate-Cost}$ calcola il costo di aggiungere un
+  ingrediente alla ricetta come una media ponderata delle distanze euclidee tra
+  le statistiche aggiornate e le statistiche target:
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{Evaluate-Cost}(A', \theta^*, \vec{w})$}
+  \li $d_N = \frac{|N_s(A') - \theta^*.N_s^*|}{\theta^*.N_s^*}$
+  \li $d_T = \|\vec{T}(A') - \theta^*.\vec{T}^*\|_2$
+  \li $d_M = \|\vec{M}(A') - \theta^*.\vec{M}^*\|_2$
+  \li $\id{cost} = (\vec{w}.w_N \cdot d_N) + (\vec{w}.w_T \cdot d_T) + (\vec{w}.w_M \cdot d_M)$
+  \li \Return $\id{cost}$
+  \end{codebox}
+
+  #+end_latex
+
+* Parametri comuni e attesi
+
+** Numero di ingredienti
+
+  Si può convenire (/per Barabasi/) che il numero ottimale di ingredienti in un
+  pasto, per varietà e semplicità di preparazione, sia compreso tra 3
+  e 8. Questo poiché la distribuzione campionaria delle ricette analizzate nel
+  paper presenta un valore medio di circa 8 ingredienti per piatto.
+
+** Profilo aromatico
+
+  Si può convenire (/per Barabasi/) che, in base alla tradizione gastronomica di
+  riferimento, un "profilo aromatico interessante" si ottenga ancorando il
+  numero medio di composti condivisi $N_s(I_R)$ alle medie empiriche osservate
+  nei rispettivi ricettari:
+
+  * North American: $N_s \approx 11.6$ ($\Delta N_s = +1.42$, marcato /food pairing/)
+  * Western European: $N_s \approx 10.8$ ($\Delta N_s = +0.48$, moderato /food pairing/)
+  * Latin American: $N_s \approx 8.5$ ($\Delta N_s = +0.08$, profilo neutro / quasi casuale)
+  * Southern European: $N_s \approx 7.5$ ($\Delta N_s = -0.15$, moderato /food contrast/)
+  * East Asian: $N_s \approx 6.2$ ($\Delta N_s = -0.32$, marcato /food contrast/)
+
+** Profilo gustativo
+
+  Si può convenire (/per Breslin/) che un profilo gustativo bilanciato per un
+  piatto principale salato sia reso da un vettore $\vec{T}^* \in [0,1]^5$ in cui
+  la sapidità e l'umami sostengono la palatabilità sopprimendo l'amaro, mentre
+  l'acidità conferisce freschezza contrastando l'untuosità:
+
+  #+begin_latex
+
+  $$
+  \vec{T}^*_{\text{savory}} = \langle t^*_{\text{sw}},\, t^*_{\text{sa}},\, t^*_{\text{so}},\, t^*_{\text{bi}},\, t^*_{\text{um}} \rangle = \langle 0.10,\, 0.45,\, 0.20,\, 0.05,\, 0.60 \rangle
+  $$
+
+  #+end_latex
+
+  che rispetta i vincoli fisiologici di equilibrio edonico:
+
+  * $t_{\text{salty}} \in [0.30,\, 0.60]$ (sufficiente a inibire l'amaro periferico),
+  * $t_{\text{umami}} \in [0.40,\, 0.80]$ (pienezza e sazietà gustativa),
+  * $t_{\text{sweet}} \in [0.00,\, 0.20]$ (sottofondo senza stucchevolezza),
+  * $t_{\text{sour}} \in [0.10,\, 0.30]$ (bilanciamento e contrasto),
+  * $t_{\text{bitter}} \in [0.00,\, 0.10]$ (tenuto rigorosamente al di sotto del valore salino).
+
+** Profilo nutrizionale
+
+  Si può convenire che il profilo ideale di macronutrienti:
+
+  #+begin_latex
+
+  $$\vec{M}^* = \langle
+  m^*_{\text{carb}}, m^*_{\text{prot}}, m^*_{\text{lip}} \rangle \in [0,1]^3
+  \text{ con }
+  \sum m^*_k = 1
+  $$
+
+  #+end_latex
+
+  dipenda dalla funzione e dalla tipologia del pasto desiderato:
+
+  * Dieta Mediterranea bilanciata (standard OMS / piatto unico ideale):
+
+    #+begin_latex
+
+    $$ \vec{M}^*_{\text{med}} = \langle 0.50,\, 0.20,\, 0.30 \rangle $$
+
+    #+end_latex
+
+  * Piatto tradizionale a base di cereali/pasta (sbilanciato verso i carboidrati):
+
+    #+begin_latex
+
+    $$ \vec{M}^*_{\text{pasta}} = \langle 0.65,\, 0.12,\, 0.23 \rangle $$
+
+    #+end_latex
+
+  * Piatto tipico dell'Asia Orientale (base riso con verdure e proteine magre):
+
+    #+begin_latex
+
+    $$ \vec{M}^*_{\text{asia}} = \langle 0.55,\, 0.22,\, 0.23 \rangle $$
+
+    #+end_latex
+
+  * Piatto occidentale ad alto tenore proteico-lipidico (/meat & potatoes/):
+
+    #+begin_latex
+
+    $$ \vec{M}^*_{\text{usa}} = \langle 0.35,\, 0.25,\, 0.40 \rangle $$
+
+    #+end_latex

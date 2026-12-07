@@ -1,0 +1,64 @@
+:PROPERTIES:
+:ID: c06cbd17-794f-4c1f-bb2d-7a7c6662a612
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: divide-et-impera
+#+author: melt
+#+filetags: :uni:
+
+* What does "divide-et-impera" or "divide and conquer" mean?
+
+  The *divide-et-impera* or *divide-and-conquer* method is a powerful strategy for
+  designing asymptotically efficient algorithms based on solving an instance of
+  a problem *recursively*. If the instance size is *small enough* you can solve it
+  directly without recursing (/i.e. the base case/). Otherwhise you perform three
+  characteristic steps (/i.e the recursive case/):
+
+  *DIVIDE* the instance into one ore more subinstances of the same problem.
+
+  *IMPERA* by solving the subinstances recursively.
+
+  *COMBINA* (/i.e. combine/) the subinstance solutions to form a complete solution.
+
+  A divide-et-impera algorithm *breaks down* a *large problem* into *smaller sub*
+  *problems*, which themselves may be broken down into even *smaller subproblems*,
+  and so forth. The recursion *bottoms out* when it reaches a base case and the
+  subproblem is small enough to solve directly without further recursing.
+
+* Recurrences
+
+  To *analyze* recursive divide-et-impera algorithms a mathematical tool is
+  needed. A *recurrence* is an *equation* that describes a function in terms of its
+  value on other (/typically smaller/) arguments. Recurrences go /hand in hand/ with
+  the divide-et-impera method because they are a *natural way* to *characterize* the
+  *running times* of recursive algorithms mathematically.
+  The *general form* of a recurrence is an equation or inequality that *describes a*
+  *function* using *the function itself*. It contains *two or more cases*.
+
+  If a case *involves* the *recursive invocation* of the function on different
+  inputs, it is a *recursive case*.
+
+  If a case does *not involve* a recursive invocation, it is a *base case*. There
+  may be zero, one, or many functions that satisfy the statement of the
+  recurrence. The recurrence is *well defined* if there is at least one function
+  that satisfies it, and *ill defined* otherwise. The form of a recurrence is
+  usually:
+
+  #+begin_latex
+
+
+  \begin{cases}
+  \Theta(1) & \text{base case}\\
+  aT(\frac{n}{b}) + D(n) + C(n) & \text{recursive case}
+  \end{cases}
+
+  #+end_latex
+
+  where:
+
+  + $a \geq 1$: represents the number of subinstances computed in the *impera*
+    phase. It can also be seen as the number of *recursive calls*.
+
+  + $\frac{n}{b}$: the size of each subinstance.
+
+  + $D(n) + C(n) = f(n)$: the additional of the *divide* and *combine* phases.

@@ -1,0 +1,50 @@
+:PROPERTIES:
+:ID: 29abe22d-6241-46c9-a18c-bcb3b4a8dd83
+:CREATED: [2024-09-29 Mon 01:00]
+:BOOK_TITLE: Strutture, logica e linguaggi - L. Aiello, F. Pirri
+:END:
+#+title: fondamenti
+#+author: melt
+#+filetags: :uni:index:
+
+* Strutture Relazionali e Induttive
+
+** Insiemi, funzioni e relazioni
+
+*** Insiemi
+
+  [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][Introduzione agli insiemi]]
+  [[id:653f218d-7c8a-41a7-b44d-d0394550ec88][Il prodotto cartesiano]]
+  [[id:02ce80e8-b795-4b9d-8768-f9550b49a385][Sequenze]]
+  [[id:56961bff-ec0b-40bf-9e47-3b7d187313cc][La cardinalità di un insieme]]
+  [[id:601e8a9f-8b58-4c9c-9136-db4dee69a7d8][Il principio della piccionaia]]
+
+*** Relazioni e funzioni
+
+  [[id:854ea697-c129-46c0-9067-a5c4571a5ef6][Introduzione a relazioni e funzioni]]
+  [[id:aa3ad54e-4db7-45f1-b457-e2431b080634][Tabelle e matrici booleane]]
+
+** Strutture relazionali, grafi e ordinamenti
+
+  [[id:362c7203-1fca-400a-800b-97a7fed3ef82][Introduzione ai grafi]]
+  [[id:71e46caa-a5f7-4727-8ef7-e923688f14c9][Strutture relazionali]]
+
+** Algebre di boole
+
+  [[id:dad62964-0c98-488f-9eb1-b5b98710e920][Algebra di Boole]]
+
+** Induzione e ricorsione
+
+  [[id:55fa85cb-520d-436f-870b-59e74b92aee8][Introduzione all'induzione matematica]]
+  [[id:3d138001-8ac1-4fd7-863a-57b8553f502f][Ricorsione su insiemi]]
+  [[id:a716f422-0b0c-410c-b9ae-c33c66812f15][Stringhe e formule ben formate]]
+
+* Linguaggi Logici
+
+** Linguaggi proposizionali
+
+  [[id:2fe5e1f7-1fe0-48dd-bbef-ae1c01b29ad2][sintassi-proposizionale]]
+
+** Linguaggi Predicativi
+
+  [[id:69fabf03-2ade-411b-bed9-9c4f404a7494][sintassi-predicativa]]

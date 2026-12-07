@@ -1,0 +1,203 @@
+:PROPERTIES:
+:ID: a794f20b-e18c-43e6-bb3a-6701f9604337
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: calcolo-combinatorio
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è il calcolo combinatorio
+
+  *Contare* è un problema non banale per insiemi *grandi*. Quando poi nasce
+  l'esigenza di *contare i modi per raggruppare* e/o *ordinare* gli elementi di un
+  insieme finito secondo determinati criteri, la *complessità* di calcolo *aumenta*
+  ulteriormente. Il calcolo combinatorio si interessa soprattutto di contare
+  tali modi, tramite delle astrazioni matematiche (/i.e regole di conteggio/).
+
+  È utile ricordare che in uno [[id:64dc56ed-0624-4748-8b87-6f5f780dea82][spazio di probabilità uniforme]] $\langle \Omega, P
+  \rangle$,
+  calcolare una probabilità significa *contare gli elementi* di un *insieme*.
+
+** Principio fondamentale del calcolo combinatorio
+
+  Considerato un *esperimento aleatorio* costituito da $k$ parti (/i.e. insiemi/),
+  ciascuno con un numero qualunque di esiti possibili:
+
+  #+begin_latex
+
+  $$|A_i|\in\mathbb{N}\text{, }\forall i \in \{1, \ldots, k\}
+  $$
+
+  #+end_latex
+
+  Allora l'esperimento totale può avere esiti possibili pari a:
+
+  #+begin_latex
+
+  $$\prod_{i=1}^{k} |A_i|$$
+
+  #+end_latex
+
+  Ad esempio, per $k=2$ parti, una con $n$ e una con $m$ esiti possibili il
+  numero di esiti possibili di tutto l'esperimento si calcola come $n\cdot m$.
+  Nel caso del lancio di 2 dadi a 6 facce, lo spazio campionario è:
+
+  $$
+  \Omega=\{\langle x,y \rangle:x,y\in\{1,2,3,4,5,6\}\}
+  $$
+
+  per cui si hanno esiti possibili pari a:
+
+  $$|\Omega|=6\cdot6=36
+  $$
+
+* Disposizioni con ripetizione
+
+  Una disposizione con ripetizione è una *sequenza ordinata* di $k$ elementi
+  (/anche ripetuti/) scelti tra $n$ possibili. È possibile *contare* il numero di
+  disposizioni con ripetizioni di lunghezza $k$ esistenti, su un insieme di $n$
+  elementi con:
+
+  #+begin_latex
+
+  $$
+  n\cdot n\cdots n = n^k
+  $$
+
+  #+end_latex
+
+  Ad esempio, estraendo casualmente $3$ persone, la probabilità che siano nate
+  tutte in primavera si ricava, dopo aver rappresentato lo spazio campionario:
+
+  $$
+  \Omega=\{\langle x_1,x_2,x_3\rangle:x_1,x_2,x_3\in\proc{Calendario}\}
+  $$
+
+  come il numero di disposizioni con ripetizioni di 3 compleanni su tutti e
+  365 i giorni dell'anno:
+
+  $$|\Omega|=365^3=48.627.125
+  $$
+
+  mentre le disposizioni con ripetizioni di $3$ compleanni sui $92$ giorni di
+  primavera, definite come:
+
+  #+begin_latex
+
+  $$
+  A=\{\langle y_1,y_2,y_3 \ranlge :y_1,y_2,y_3\in[\text{20/03},\text{21/06})\}
+  $$
+
+  #+end_latex
+
+  sono esattamente:
+
+  #+begin_latex
+
+  $$|A|=92^3=778.688$$
+
+  #+end_latex
+
+  per cui:
+
+  #+begin_latex
+
+  $$
+  P(A)=\frac{|A|}{|\Omega|}=
+  \left(\frac{92}{365}\right)^3
+  \simeq\left(\frac{1}{4}\right)^3
+  \simeq0.016=1.6\%
+  $$
+
+  #+end_latex
+
+  più in generale, per $k$ persone si calcola come:
+
+  #+begin_latex
+
+  $$
+  P(A)=\frac{|A|}{|\Omega|}=
+  \left(\frac{92}{365}\right)^k
+  \simeq\left(\frac{1}{4}\right)^k
+  $$
+
+  #+end_latex
+
+* Disposizioni semplici
+
+  Una disposizione semplice è una sequenza ordinata di $k$ elementi distinti,
+  scelti tra $n$ possibili (/con $k\leq n$/). Le disposizioni semplici sono in
+  numero:
+
+  #+begin_latex
+
+  $$
+  n\cdot(n-1)\cdot(n-2)\cdots(n-k+1)=\frac{n!}{(n-k)!}
+  $$
+
+  #+end_latex
+
+** Permutazioni
+
+  Il caso particolare in cui $k=n$ è detto *permutazione* di $n$ oggetti. Le
+  permutazioni di $n$ oggetti sono $n!$. Ad esempio, tutti i possibili ordini di
+  arrivo di $3$ squadre $\{a, b, c\}$ in una gara si calcolano come la
+  *permutazione* di $3$ elementi:
+
+  #+begin_latex
+
+   $$
+   \{abc,\; acb,\; bac,\; bca,\; cab,\; cba\}
+   $$
+
+  #+end_latex
+
+  Sono esattamente:
+
+  #+begin_latex
+
+  $$3! = 3 \cdot 2 \cdot 1 = 6$$
+
+  #+end_latex
+
+*** Permutazioni di oggetti non distinti
+
+
+* Combinazioni
+
+  Una combinazione è un *insieme*, o collezione *non ordinata* di $k$ elementi
+  *distinti* scelti tra $n$ possibili (/con $k\leq n$/). Le *combinazioni* sono in
+  numero:
+
+  #+begin_latex
+
+  $$
+  \binom{n}{k}=\frac{n!}{k!(n-k)!}
+  $$
+
+  #+end_latex
+
+  È da osservare che non si tratta di altro che del rapporto numero di
+  *disposizioni semplici* con il numero di *permutazioni*:
+
+  #+begin_latex
+
+  $$
+  \frac{n\cdot(n-1)\cdots(n-k+1)}{k!}
+  $$
+
+  #+end_latex
+
+  Ad esempio, nel gioco del poker, tutte le possibili mani giocabili estraendo
+  $k=5$ carte da un mazzo di carte francesi (/che ne contiene $n=52$/), sono in
+  numero:
+
+  #+begin_latex
+
+  $$
+  \binom{52}{5}=\frac{52!}{5!\cdot47!}=
+  \frac{52\cdot51\cdot50\cdot49\cdot48}{5\cdot4\cdot3\cdot2\cdot1}
+  =2.598.960
+  $$
+
+  #+end_latex

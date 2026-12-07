@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: cce11f77-02c8-4662-b61b-be84977c450d
+:CREATED: [2025-09-29 Tue 01:00]
+:BOOK_TITLE: The Art of Prolog - E. Shapiro, S. Sterling
+:END:
+#+title: prolog-language
+#+author: melt
+#+filetags: :uni:index:

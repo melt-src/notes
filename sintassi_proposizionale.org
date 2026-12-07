@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 2fe5e1f7-1fe0-48dd-bbef-ae1c01b29ad2
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: sintassi-proposizionale
+#+author: melt
+#+filetags: :uni:

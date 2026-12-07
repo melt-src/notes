@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: f514ae92-c4d7-46d0-8783-2fdac5b1a7ea
+:CREATED: [2026-11-22 Sun 15:18]
+:END:
+#+title: agent
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è un agente?

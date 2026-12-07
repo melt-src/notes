@@ -1,0 +1,228 @@
+:PROPERTIES:
+:ID: c78b2a1e-6ba6-497e-8c0b-bff2aacddcc7
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: dispersione-probabilistica
+#+author: melt
+#+filetags: :uni:
+
+* Varianza
+
+  Il concetto di varianza, nel contesto delle [[id:f9225f80-9974-44fa-98d5-149017f93193][variabili aleatorie]], è simile al
+  concetto di [[id:dcfed91c-c96c-4994-896e-cf08f3745f37][varianza campionaria]]: entrambi questi oggetti misurano l'*ampiezza
+  di una variazione rispetto ad un baricentro* (/il [[id:ca3dba31-a9e7-489b-848d-30749ad4d500][valore attes]] nel caso delle
+  variabili aleatorie, la [[id:b0c89e21-68ad-482c-8517-33f9392d39d6][media campionaria]] nel caso dei dati statici/).
+
+  La differenza fondamentale tra questi due strumenti è nella loro natura: il
+  primo è uno strumento *probabilistico* (/un parametro, un modello previsionale/),
+  il secondo è uno strumento *statistico* (/uno stimatore, un modello descrittivo
+  statico/). La varianza di una variabile aleatoria dunque si definisce, per
+  $\mu=E[X]$:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X]=E[(X-\mu)^2]
+  $$
+
+  #+end_latex
+
+  anche se la formula di König-Huygens è quella più usata per calcolarla:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X]=E[X^2]-\mu^2
+  $$
+
+  #+end_latex
+
+** Proprietà della varianza
+
+  La varianza gode di diverse proprietà algebriche. Per ogni variabile aleatoria
+  $X$:
+
+*** Proprietà algebriche
+
+  #+begin_latex
+
+  \begin{align*}
+  &\text{Var}[X+c]=\text{Var}[X] \\
+  &\text{Var}[X\cdot c]=c^2\text{Var}[X] \\
+  \end{align*}
+
+  #+end_latex
+
+  inoltre, per una variabile $X$ "*degenere*" che ha valore costante $c$:
+
+  #+begin_latex
+
+  $$
+  (X=c)\rightarrow(\text{Var}[X]=0)
+  $$
+
+  #+end_latex
+
+*** Additività
+
+  Siano $X$ e $Y$ due variabili aleatorie che dipendono dallo stesso
+  esperimento aleatorio, queste si dicono *indipendenti* se e solo se *gli eventi
+  $\{X=x\}$ e $\{Y=y\}$ sono [[id:07cef27f-3aae-481f-9fbe-2397acee8ea6][indipendenti]]*, ossia:
+
+  #+begin_latex
+
+  $$
+  \forall x,y \in X,Y(P(X=x, Y=y)=P(X=x)\cdot P(Y=y))
+  $$
+
+  #+end_latex
+
+  L'indipendenza di due variabili aleatorie si può dimostrare, ma spesso è
+  assunta. Se due variabili aleatorie $X$ e $Y$ sono indipendenti, allora vale:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X+Y]=\text{Var}[X]+\text{Var}[Y]
+  $$
+
+  #+end_latex
+
+  si noti quindi che per $\text{Var}[X]=\text{Var}[Y]=\sigma^2$, vale:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X+Y]=2\sigma^2\rightarrow\text{SD}[X+Y]=\sqrt{2}\sigma
+  $$
+
+  #+end_latex
+
+  Questo risultato illustra come, nel caso di variabili indipendenti, la
+  dispersione della somma cresca in modo meno che lineare ($\sqrt{2}\sigma <
+  2\sigma$). Tale
+  principio è alla base della *riduzione del rumore* nelle
+  misurazioni ripetute e della *diversificazione* in ambito finanziario: combinare
+  eventi aleatori indipendenti tende a "stabilizzare" il risultato complessivo.
+
+  Il fenomeno diventa ancora più interessante quando si sommano variabili
+  aleatorie indipendenti $X_1,\ldots,X_N$ con $N\gg1$, con la [[id:68184c91-3619-472f-9164-31da12b82245][legge dei grandi
+  numeri]].
+
+** Calcolo operativo per variabili assolutamente continue
+
+  Per le [[id:da10820e-0eb7-4d64-9d8e-20795a7128cc][variabili aleatorie assolutamente continue]], il calcolo della varianza
+  tramite la formula di König-Huygens richiede il calcolo del *momento secondo*
+  tramite [[id:2037aab7-284b-46e2-b4b6-5dd90ac031e7][integrale]]:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X] = \left( \int_{-\infty}^{+\infty} x^2 f_X(x) \, dx \right) - (E[X])^2
+  $$
+
+  #+end_latex
+
+*** Esempi notevoli di varianza e deviazione standard
+
+  - *Variabile Uniforme* $X \sim U(a, b)$:
+
+    #+begin_latex
+
+    \begin{align*}
+    &\text{Var}[X] = \frac{(b-a)^2}{12} \\
+    &\text{SD}[X] = \sqrt{\frac{(b-a)^2}{12}} = \frac{b-a}{2\sqrt{3}}
+    \end{align*}
+
+    #+end_latex
+
+  - *Variabile Esponenziale* $X \sim \text{Exp}(\lambda)$:
+
+    #+begin_latex
+
+    \begin{align*}
+    &\text{Var}[X] = \frac{1}{\lambda^2} \\
+    &\text{SD}[X] = \frac{1}{\lambda}
+    \end{align*}
+
+    #+end_latex
+
+    Si noti che per la distribuzione esponenziale, il valore atteso e la
+    deviazione standard coincidono numericamente ($E[X] = \text{SD}[X] = 1/\lambda$).
+
+** Universalità delle proprietà
+
+  È fondamentale osservare che tutte le proprietà algebriche precedentemente
+  elencate (linearità del valore atteso, invarianza per traslazione della
+  varianza, additività in caso di indipendenza) continuano a valere
+  indipendentemente dalla natura discreta o assolutamente continua della
+  variabile aleatoria in esame.
+
+* Deviazione standard
+
+  Come per la varianza, la deviazione standard nel contesto delle variabili
+  aleatorie è la "*controparte probabilistica*" del concetto di deviazione
+  standard statistico. La deviazione standard probabilistica si definisce:
+
+  #+begin_latex
+
+  $$
+  \text{SD}[X]=\sqrt{\text{Var}[X]
+  $$
+
+  #+end_latex
+
+  sia la varianza che la deviazione standard misurano la dispersione dei valori
+  $x_i$ assunti da una variabile aleatoria rispetto al valore atteso $E[X]$,
+  tuttavia, diversamente dalla varianza, la deviazione standard ha la stessa
+  "unità di misura" di $X$.
+
+** Proprietà della deviazione standard
+
+  Dalla *proprietà di additività* della varianza, segue:
+
+  #+begin_latex
+
+  $$
+  \text{SD}[X+Y]=\sqrt{\text{SD}[X]^2+\text{SD}[Y]^2}
+  $$
+
+  #+end_latex
+
+* Teorema di Chebyschev
+
+  Anche il teorema di Chebyschev ha una sua interpretazione
+  probabilistica. Quando applicato alle variabili aleatorie questo teorema
+  consente di misurare la probabilità che il valore assunto da una variabile
+  aleatoria $X$ devii dal valore atteso $E[X]$ di un fattore $t$. Siano, per
+  brevità:
+
+  #+begin_latex
+
+  \begin{align*}
+  &\mu=E[X] \\
+  &\sigma^2=\text{Var}[X] \\
+  &\sigma=\text{SD}[X] \\
+  \end{align*}
+
+  #+end_latex
+
+  il teorema si definisce:
+
+  #+begin_latex
+
+  $$
+  P(|X-\mu|\geq t\cdot\sigma)\leq\frac{1}{t^2}
+  $$
+
+  #+end_latex
+
+  in altri termini:
+
+  #+begin_latex
+
+  $$
+  P(X\in(\mu-t\sigma,\mu+t\sigma))\geq 1-\frac{1}{t^2}
+  $$
+
+  #+end_latex

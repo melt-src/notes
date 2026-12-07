@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 54f042e0-4aa9-49fe-a5d7-00d870852adb
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: progettare-basi-di-dati
+#+author: melt
+#+filetags: :uni:

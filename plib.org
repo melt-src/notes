@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 8ea7a502-4680-43b6-a891-6516967cd17f
+:CREATED: [2026-11-20 Fri 19:17]
+:END:
+#+title: plib
+#+author: melt
+#+filetags: :uni:
+
+* Programmazione lineare intera binaria

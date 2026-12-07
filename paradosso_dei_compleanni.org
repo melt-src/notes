@@ -1,0 +1,136 @@
+:PROPERTIES:
+:ID: 4de405d0-7c98-4e01-9bf4-ad50aa80ee32
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: paradosso-dei-compleanni
+#+author: melt
+#+filetags: :uni:
+
+* Il paradosso dei compleanni
+
+  Estraendo casualmente $k$ persone, qual è la probabilità che almeno due
+  abbiano lo stesso compleanno? Lo spazio di probabilità è:
+
+  $$
+  \Omega = \{\langle x_1, x_2, \ldots, x_k \rangle : x_i \in \proc{Calendario},\;
+  \forall i \in \{1, \ldots, k\}\}
+  $$
+
+  ovvero l'insieme delle *disposizioni con ripetizione* di $k$ elementi estratti
+  dal calendario, con $|\proc{Calendario}| = 365$, per cui:
+
+  $$|\Omega| = 365^k$$
+
+  Definito l'evento:
+
+  $$A = \text{"almeno due persone hanno lo stesso compleanno"}$$
+
+  il suo complementare è:
+
+  $$
+  A^c &= \text{"tutti hanno compleanni distinti"} \\
+  $$
+
+  ovvero tutte le *disposizioni semplici* di $k$ compleanni da $\proc{Calendario}$
+  da cui:
+
+  $$|A^c|=
+  \frac{365 \cdot 364 \cdots (365 - k + 1) \cdot (365 - k)!}{(365-k)!}
+  $$
+
+  che semplificando è uguale a:
+
+  $$
+    365 \cdot 364 \cdots (365 - k + 1)
+  $$
+
+  e quindi:
+
+  $$P(A) = 1 - P(A^c) = 1 - \frac{|A^c|}{|\Omega|} =
+  1 - \frac{365 \cdot 364 \cdots (365 - k + 1)}{365^k}$$
+
+  Riscrivendo il rapporto come:
+
+  $$
+  \frac{365}{365} \cdot \frac{364}{365} \cdots
+  \frac{365 - k + 1}{365}
+  $$
+
+  si ottiene:
+
+  $$\boxed{P(A) = 1 - 1 \cdot \left(1 - \frac{1}{365}\right) \cdots
+  \left(1 - \frac{k-1}{365}\right)}$$
+
+  inoltre, poiché:
+
+  $$
+  1 - x \leq e^{-x}\text{, }\forall x \in \mathbb{R}
+  $$
+
+  con:
+
+  $$
+  1 - x \approx
+  e^{-x}
+  $$
+
+  per $x$ "piccolo", si può enunciare:
+
+   $$P(A) \geq 1 - e^{-\frac{1}{365}} \cdot e^{-\frac{2}{365}} \cdots
+   e^{-\frac{k-1}{365}} = 1 - e^{-\frac{1 + 2 + \cdots + (k-1)}{365}}$$
+
+  Per la [[id:adb189d6-601d-4656-8656-696c7adc9a8c][formula di Gauss]], quindi:
+
+  $$P(A) \geq 1 - e^{-\frac{\frac{k(k-1)}{2}}{365}}$$
+
+  #+begin_quote
+  Si noti che:
+
+  $$ \frac{k(k-1)}{2} $$
+
+  è il numero di *coppie* (non ordinate) tra $n$ persone, ovvero le [[id:a794f20b-e18c-43e6-bb3a-6701f9604337][combinazioni]]
+  di $k=2$ persone su un insieme di cardinalità $n$:
+
+  $$
+  \binom{n}{2}
+  $$
+
+  #+end_quote
+
+  Formalmente, dall'approssimazione esponenziale:
+
+  $$P(A) \geq 1 - e^{-\frac{\frac{k(k-1)}{2}}{365}}$$
+
+  quando:
+
+  $$
+  \frac{k(k-1)}{2} \approx 365
+  $$
+
+  l'esponente diventa $\approx -1$, quindi:
+
+  $$P(A) \gtrsim 1 - e^{-1} \approx 63\%$$
+
+  e cresce rapidamente al crescere di $k$. Dunque la soglia $\frac{k(k-1)}{2}
+  \gtrsim 365$ è
+  il criterio pratico per stabilire quando $P(A)$ è "grande".
+
+  #+begin_quote
+  Ad esempio, per $k = 40$: $\frac{k(k-1)}{2} = 780$:
+
+  $$P(A) \geq 1 - e^{-\frac{780}{365}} \approx 1 - e^{-2.14} \approx 88\%$$
+
+  #+end_quote
+
+  Alcuni valori notevoli:
+
+  \begin{table}[h]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|c|}
+  \hline
+  $k$    & $3$    & $10$ & $15$ & $23$  & $40$ & $50$ \\
+  \hline
+  $P(A)$ & $0.8\%$ & $12\%$ & $25\%$ & $50\%$ & $88\%$ & $99\%$ \\
+  \hline
+  \end{tabular}
+  \end{table}

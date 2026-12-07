@@ -1,0 +1,57 @@
+:PROPERTIES:
+:ID: 1ce55229-1e20-48e8-89fc-2a8fb22b96c9
+:CREATED: [2025-09-29 Tue 01:00]
+:END:
+#+title: local-referencing-environment
+#+author: melt
+#+filetags: :uni:
+
+* Local variables
+
+  [[id:e2391620-0c60-49dc-8edf-643aa9131011][Subprograms]] can *define their own variables*, thereby defining *local referencing*
+  *environments*. Variables that are defined inside subprograms are called *local*
+  *variables*, because their scope is usually the body of the subprogram in which
+  they are defined. Local variables can be either [[id:b8997932-9ab9-4d25-bfc4-e3bd2ff6ac48][static or stack dynamic]].
+
+** Advantages of Stack-Dynamic Local Variables
+
+  + They are *essential for recursive subprograms*, since each recursive call needs
+    its own independent copy of the local variables to avoid overwriting the data
+    of the previous calls.
+
+  + Their *storage* can be *shared* with the local variables of *inactive subprograms*,
+    since when a subprogram is not running its stack frame does not occupy memory.
+
+** Disadvantages of Stack-Dynamic Local Variables
+
+  + Each call to the subprogram introduces *runtime overhead* for *allocating*,
+    possibly initializing and then deallocating the local variables on the stack.
+
+  + Access to such variables must be *indirect*, since their exact location on the
+    stack can only be determined at runtime.
+
+  + Subprograms cannot be history-sensitive, meaning they have no way to retain
+    local variable values between calls, each invocation starts from a clean
+    slate.
+
+** Advantages of Static Local Variables
+
+  + They are *slightly more efficient* than stack-dynamic ones, since they require
+    no runtime overhead for allocation and deallocation, having been allocated
+    once at program startup.
+
+  + When accessed directly, they are *faster to reach* than stack-dynamic
+    variables, which require indirect addressing.
+
+  + They naturally allow subprograms to be *history-sensitive*, since their value
+    persists across calls a classic example being a pseudorandom number
+    generator that must remember the last value it produced.
+
+** Disadvantages of Static Local Variables
+
+  + They *cannot support recursion*, since there is only one instance of each
+    static variable shared across all calls, making it impossible for concurrent
+    recursive invocations to maintain independent state.
+
+  + Their *storage cannot be shared* with the local variables of other inactive
+    subprograms, permanently occupying memory for the entire program lifetime.

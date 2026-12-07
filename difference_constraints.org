@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: b3772434-393b-402c-9168-030ee0fb342e
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: difference-constraints
+#+author: melt
+#+filetags: :uni:

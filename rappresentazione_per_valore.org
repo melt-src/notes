@@ -1,0 +1,270 @@
+:PROPERTIES:
+:ID: 739709fe-aa48-4fe6-b1a0-ca3a6b524f0b
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: rappresentazione-per-valore
+#+author: melt
+#+filetags: :uni:
+
+* Il modello relazionale è basato sui valori
+
+  Una [[id:e55047f1-c43f-4ecf-b16c-5e8c3b905dfa][relazione]] può essere utilizzata per *organizzare dati* rilevanti nell'ambito
+  di un'applicazione di interesse. Peraltro, di solito *non è sufficiente* allo
+  scopo *una singola relazione*: una base di dati è in generale costituita da più
+  relazioni, le cui tuple contengono *valori comuni*, ove necessario per stabilire
+  *corrispondenze*. Ad esempio, una base di dati relazionale che conserva le
+  informazioni relative *all'esito di esami* universitari potrebbe essere
+  costituita da una relazione per i dati relativi agli *studenti* (/che svolgono
+  gli esami/)
+
+  \begin{table}[h]
+  \centering
+  \textsc{Studenti}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  Matricola & Cognome & Nome & Data di nascita \\
+  \hline
+  276545 & Rossi & Maria & 25/11/1991 \\
+  485745 & Neri  & Anna  & 23/04/1992 \\
+  200768 & Verdi & Fabio & 12/02/1992 \\
+  587614 & Rossi & Luca  & 10/10/1991 \\
+  937653 & Bruni & Mario & 01/12/1991 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  una relazione per i dati relativi ai *corsi* (/i cui insegnamenti sono oggetto
+  degli esami/):
+
+  \begin{table}[h]
+  \centering
+  \textsc{Corsi}
+  \begin{tabular}{|c|c|c|}
+  \hline
+  Codice & Titolo  & Docente \\
+  \hline
+  01 & Analisi  & Giani \\
+  03 & Chimica  & Melli \\
+  04 & Chimica  & Belli \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  e una relazione che contiene i dati relativi agli *esiti* degli esami stessi:
+
+  \begin{table}[h]
+  \centering
+  \textsc{Esami}
+  \begin{tabular}{|c|c|c|}
+  \hline
+  Studente & Voto & Corso \\
+  \hline
+  276545 & 28 & 01 \\
+  276545 & 27 & 04 \\
+  937653 & 25 & 01 \\
+  200768 & 24 & 04 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  Si dice dunque che *il modello relazionale* sia *"basato su valori*" poiché i
+  *riferimenti tra dati* in relazioni diverse sono *rappresentati* per mezzo di
+  *valori dei domini* che *compaiono nelle tuple*.
+
+  #+begin_center
+  Va notato che *altri modelli logici*, per esempio quelli *reticolare* e *gerarchico*
+  (/ormai superati, ma molto usati prima dell'introduzione del relazionale/),
+  realizzano le corrispondenze in modo *esplicito* tramite l'uso di
+  *puntatori*. Questo tipo di modelli sono anche detti "*basati su record e
+
+  [[~/zk/pics/database/modello-puntatori.png]]
+
+  #+end_center
+
+
+** Vantaggi della rappresentazione per valori
+
+  Il *modello relazionale* presenta diversi vantaggi rispetto ai modelli
+  alternativi:
+
+  + Richiede di rappresentare solo ciò che è *rilevante* dal punto
+    di vista *applicativo*, consentendo una maggiore *astrazione*.
+  + La *rappresentazione logica* non fa alcun riferimento a quella
+    *fisica*; garantendo quindi l'*indipendenza fisica* dei dati.
+  + Garantisce *portabilità*: essendo tutta l'informazione contenuta
+    nei *valori*, è relativamente semplice *trasferire* i dati da un
+    contesto all'altro.
+
+  A titolo di inciso, vale la pena notare che *anche in una base di dati
+  relazionale* a *livello fisico*, i dati possono essere *rappresentati* secondo
+  modalità che prevedono l'uso di *puntatori*. La *differenza* rispetto ai modelli
+  basati su puntatori, è nel fatto che qui i puntatori *non* sono *visibili* a
+  *livello logico*.
+
+** Rappresentare strutture nidificate
+
+  A partire dalla discussione di un esempio di relazione *più complesso*, è
+  possibile mostrare come (/seppur indirettamente/) il modello relazionale
+  permetta di *rappresentare informazione strutturata* in modo articolato. In
+  questo esempio si vogliono rappresentare le informazioni relative a tre
+  ricevute di un ristorante, schematizzate di seguito:
+
+  \begin{table}[h]
+  \centering
+  \begin{tabular}{|c|l|r|}
+  \hline
+  \multicolumn{3}{|c|}{\textbf{``DA MARIO''}} \\
+  \multicolumn{3}{|c|}{Ricevuta n. 1357} \\
+  \multicolumn{3}{|c|}{\textbf{del} 5/5/2012} \\
+  \hline
+  3 & coperti   & 6,00  \\
+  2 & antipasti & 12,00 \\
+  3 & primi     & 27,00 \\
+  2 & bistecche & 36,00 \\
+    &           &       \\
+    &           &       \\
+    &           &       \\
+  \hline
+  \multicolumn{2}{|r|}{\textbf{Totale}} & 81,00 \\
+  \hline
+  \end{tabular}
+  \qquad
+  \begin{tabular}{|c|l|r|}
+  \hline
+  \multicolumn{3}{|c|}{\textbf{``DA MARIO''}} \\
+  \multicolumn{3}{|c|}{Ricevuta n. 2334} \\
+  \multicolumn{3}{|c|}{\textbf{del} 4/7/2012} \\
+  \hline
+  2 & coperti   & 4,00  \\
+  1 & antipasti & 6,00  \\
+  2 & primi     & 15,00 \\
+  2 & orate     & 50,00 \\
+  2 & caffè     & 3,00  \\
+    &           &       \\
+    &           &       \\
+  \hline
+  \multicolumn{2}{|r|}{\textbf{Totale}} & 78,00 \\
+  \hline
+  \end{tabular}
+  \qquad
+  \begin{tabular}{|c|l|r|}
+  \hline
+  \multicolumn{3}{|c|}{\textbf{``DA MARIO''}} \\
+  \multicolumn{3}{|c|}{Ricevuta n. 3002} \\
+  \multicolumn{3}{|c|}{\textbf{del} 4/8/2012} \\
+  \hline
+  3 & coperti   & 6,00  \\
+  2 & antipasti & 14,00 \\
+  3 & primi     & 20,00 \\
+  1 & orate     & 25,00 \\
+  1 & caprese   & 8,00  \\
+  2 & caffè     & 3,00  \\
+    &           &       \\
+  \hline
+  \multicolumn{2}{|r|}{\textbf{Totale}} & 76,00 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  Esse hanno una struttura che prevede (/oltre alle parole prestampate/) alcune
+  informazioni fisse: il *numero* di ricevuta, la *data* di emissione e il *totale*
+  calcolato; inoltre riporta un numero di righe *variabile*, ognuna relativa a un
+  insieme di *portate ordinate*, complete di *quantità*, *descrizione* e *importo
+  complessivo*. Poiché le relazioni da progettare non hanno una struttura fissa,
+  non è possibile rappresentare l'insieme delle ricevute con un un'unica
+  relazione.
+
+  È possibile però rappresentare le relative informazioni per mezzo di due
+  relazioni. Una per le informazioni fisse:
+
+  \begin{table}[h]
+  \centering
+  \textsc{Ricevute}
+  \begin{tabular}{|c|c|c|}
+  \hline
+  Num  & Data      & Totale \\
+  \hline
+  1357 & 5/5/2012  & 81,00  \\
+  2334 & 4/7/2012  & 78,00  \\
+  3002 & 4/8/2012  & 76,00  \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  e una per le righe variabili:
+
+  \begin{table}[h]
+  \centering
+  \textsc{Dettaglio}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  Num  & Q.tà & Descr     & Costo \\
+  \hline
+  1357 & 3 & coperti   & 6,00  \\
+  1357 & 2 & antipasti & 12,00 \\
+  1357 & 3 & primi     & 27,00 \\
+  1357 & 2 & bistecche & 36,00 \\
+  2334 & 2 & coperti   & 4,00  \\
+  2334 & 1 & antipasti & 6,00  \\
+  2334 & 2 & primi     & 15,00 \\
+  2334 & 2 & orate     & 50,00 \\
+  2334 & 2 & caffè     & 3,00  \\
+  3002 & 3 & coperti   & 6,00  \\
+  3002 & 2 & antipasti & 14,00 \\
+  3002 & 3 & primi     & 20,00 \\
+  3002 & 1 & orate     & 25,00 \\
+  3002 & 1 & caprese   & 8,00  \\
+  3002 & 2 & caffè     & 3,00  \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+
+* Informazione incompleta e valori nulli
+
+  Nonostante sia molto flessibile, la *struttura* del modello relazionale però
+  impone un certo grado di *rigidità*, in quanto le informazioni devono essere
+  rappresentate per mezzo di *tuple* di dati *omogenee* (/e ogni relazione può
+  rappresentare solo tuple corrispondenti allo schema della relazione stessa/),
+  ad esempio, in una relazione sullo schema:
+
+  $$
+  \proc{Persone}(\text{Cognome},\text{Nome},\text{Indirizzo})
+  $$
+
+  il valore dell'attributo $\text{Telefono}$ potrebbe non essere disponibile per
+  tutte le tuple.
+
+  #+begin_center
+  Vale la pena osservare che *non è corretto* usare un valore del dominio
+  per rappresentare l'assenza di informazione. In primo luogo perché richiede
+  l'esistenza di un *valore del dominio* non più *disponibile* per l'utilizzo, e in
+  secondo luogo perché l'uso di un valore del dominio può introdurre *ambiguità*.
+  #+end_center
+
+  Per rappresentare in modo semplice la non disponibilità di valori, il concetto
+  di *dominio* all'interno di una relazione viene *esteso* per ammettere un *valore
+  nullo* rappresentato in genere dal simbolo $\const{nil}$. Ad esempio, le
+  istanze di uno schema di relazione:
+
+  $$
+  \proc{Città}(\text{Nome},\text{Regione},\text{Fiume})
+  $$
+
+  potrebbero avere un valore nullo dell'attributo $\text{Fiume}$:
+
+  \begin{table}[h]
+  \centering
+  \textsc{Città}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  Città & Regione & Abitanti & Fiume \\
+  \hline
+  Avellino & Campania  & 54827   & Sabato \\
+  Milano   & Lombardia & 1371498 & Lambro      \\
+  Foggia   & Puglia    & 145078  & \const{NIL} \\
+  Napoli   & Campania  & 909048  & \const{NIL} \\
+  Roma     & Lazio     & 2748270 & Tevere      \\
+  \hline
+  \end{tabular}
+  \end{table}

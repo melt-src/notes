@@ -1,0 +1,316 @@
+y:PROPERTIES:
+:ID: f9225f80-9974-44fa-98d5-149017f93193
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: va-introduzione
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è una variabile aleatoria?
+
+  Spesso quando si studia un esperimento aleatorio, rappresentato da uno [[id:64dc56ed-0624-4748-8b87-6f5f780dea82][spazio
+  di probabilità]] $\langle \Omega, P \rangle$, non si è interessati a descrivere
+  quali fenomeni del mondo reale si sta modellando matematicamente. Ad esempio,
+  che stia modellando il lancio di dadi, una partita a carte o il rischio di un
+  investimento finanziario, è indifferente rispetto agli [[id:64dc56ed-0624-4748-8b87-6f5f780dea82][assiomi della
+  probabilita]] o al [[id:a794f20b-e18c-43e6-bb3a-6701f9604337][calcolo combinatorio]]. Allo steso modo, al fine di studiare
+  statisticamente o probabilisticamente un esperimento aleatorio, spesso non è
+  interessante conoscere ogni dettaglio rappresentato da un esito di
+  quest'ultimo; spesso si è interessati solo ad una specifica informazione, una
+  quantità. Tale quantità è detta *variabile aleatoria*.
+
+* Definizione formale di variabile aleatoria, osservazioni
+
+  Una variabile aleatoria dunque è una /quantità che dipende dal caso/, o meglio,
+  è una /quantità calcolata in funzione dell'esito di un esperimento aleatorio/.
+  Formalmente, una variabile aleatoria $X$ è definita come:
+
+  #+begin_latex
+
+  $$
+  X:\Omega\rightarrow\mathbb{R}
+  $$
+
+  #+end_latex
+
+  questo fatto implica diverse considerazioni sulla natura di tali funzioni. Sia
+  $X$ una variabile aleatoria, e $x$ un valore assunto da essa, allora si dice
+  che l'[[id:8a7e6b26-9789-44c3-b1c5-2044c076224a][insieme]]:
+
+  #+begin_latex
+
+  $$
+  X^{-1}(\{x\}) = \{ \omega \in \Omega \mid X(\omega) = x \}
+  $$
+
+  #+end_latex
+
+  o con un abuso di notazione tipico della statistica (/che verrà adottato
+  d'ora in avanti per brevità/):
+
+  #+begin_latex
+
+  $$
+  \{X=x\}=\{ \omega \in \Omega \mid X(\omega) = x \}
+  $$
+
+  #+end_latex
+
+  è un *evento* e, in quanto tale, è possibile calcolarne la probabilità:
+
+  #+begin_latex
+
+  $$
+  P(X=x)=P(\{\omega \in \Omega \mid X(\omega) = x \})
+  $$
+
+  #+end_latex
+
+  quanto detto non si applica solo a valori singoli $x$, ma si può generalizzare
+  a insiemi di valori $B$:
+
+  #+begin_latex
+
+  $$
+  X^{-1}(B) = \{ \omega \in \Omega \mid X(\omega) \in B \}
+  $$
+
+  #+end_latex
+
+  con lo stesso abuso notazionale:
+
+  #+begin_latex
+
+  $$
+  \{X\in B\} = \{ \omega \in \Omega \mid X(\omega) \in B \}
+  $$
+
+  #+end_latex
+
+  anche questo insieme è un *evento* ed è possibile calcolarne la probabilità:
+
+  #+begin_latex
+
+  $$
+  P(X\in B)=P(\{\omega \in \Omega \mid X(\omega) \in B \})
+  $$
+
+  #+end_latex
+
+  Sebbene la definizione di $X$ come funzione e di $\{X \in B\}$ come evento sia
+  universale, il calcolo operativo di $P(X \in B)$ dipenderà dalla natura della
+  variabile: si utilizzeranno *somme e conteggi* per le variabili *discrete*, mentre
+  si ricorrerà al calcolo integrale per le variabili *continue*.
+
+** Densità e distribuzione di probabilità
+
+  La probabilità di tali eventi definisce la *distribuzione* (/di probabilità/)
+  della variabile aleatoria $X$:
+
+  #+begin_latex
+
+  $$
+  \mu_X:\mathbb{R}\rightarrow\mathbb{R}
+  $$
+
+  #+end_latex
+
+  come:
+
+  #+begin_latex
+
+  $$
+  \mu_X(A)=P(X\in A),\forall A\subseteq\mathbb{R}
+  $$
+
+  #+end_latex
+
+  per le [[id:6f4db9b1-37af-4e6a-b82f-89aee27eb6e5][variabili aleatorie discrete]], la distribuzioen di $X$ è determinta
+  dalla densità discreta $\rho_X$:
+
+  #+begin_latex
+
+  $$
+  P(X\in A)=\sum_{x_i\in A}\rho_X(x_i)=\sum_{x_i\in A}P(X=x_i)
+  $$
+
+  #+end_latex
+
+  per tale ragione, con un abuso di notazione, per una variabile aleatoria
+  discreta si può chiamare *distribuzione* (/discreta/) la *densità discreta*.
+
+** Funzione di ripartizione
+
+  L'intuizione alla base della *funzione di ripartizione* risiede nel concetto di
+  "accumulo" della probabilità lungo la retta reale. Se, da un lato, la densità
+  indica quanto il fenomeno sia "intenso" in un punto o intervallo, dall'altro,
+  la funzione di ripartizione misura la probabilità che il valore $x_i$ assunto
+  da una variabile aletoria $X$ sia minore o uguale di una certa soglia $x$. Sia
+  $X$ una variabile aleatoria generica, la funzione di ripartizione:
+
+  #+begin_latex
+
+  $$
+  F_X:
+  \mathbb{R} \to [0, 1]
+  $$
+
+  #+end_latex
+
+  si definisce come:
+
+  #+begin_latex
+
+  $$
+  F_X(x) = P(X \leq x) = P(\{\omega \in \Omega : X(\omega) \leq x\})
+  $$
+
+  #+end_latex
+
+*** Caratterizzazione delle funzioni di ripartizione
+
+  Ciascuna funzione di ripartizione è matematicamente caratterizzata da quattro
+  proprietà fondamentali, indipendentemente dalla natura della variabile. Una
+  funzione di ripartizione è *sempre*:
+
+**** *Monotonia*:
+
+  [[id:c39eb9f4-ae37-48c0-b8b9-5e92d569a0e6][Debolmente crescente]]:
+
+  #+begin_latex
+
+  $$
+  (s < t) \implies (F_X(s) \leq F_X(t))
+  $$
+
+  #+end_latex
+
+**** *Limite a destra*:
+
+  A destra [[id:d22867aa-9aab-4c0c-8f9c-efcf2da22d2e][tende]] a uno:
+
+  #+begin_latex
+
+  $$
+  \lim_{x \to +\infty} F_X(x) = 1
+  $$
+
+  #+end_latex
+
+**** *Limite a sinistra*:
+
+  A sinistra [[id:d22867aa-9aab-4c0c-8f9c-efcf2da22d2e][tende]] a zero:
+
+  #+begin_latex
+
+  $$
+  \lim_{x \to -\infty} F_X(x) = 0
+  $$
+
+  #+end_latex
+
+**** *Continuità a destra*:
+
+  A destra è [[id:1dd7142d-0c78-465f-ae26-c192c601a8c4][continua]]:
+
+  #+begin_latex
+
+  $$
+  \forall x \in \mathbb{R}(\lim_{t \to x^+} F_X(t) = F_X(x))
+  $$
+
+  #+end_latex
+
+  In virtù di tali proprietà, $F_X$ determina univocamente la distribuzione di
+  $X$ e consente di calcolare la probabilità di qualunque intervallo tramite una
+  semplice differenza:
+
+  #+begin_latex
+
+  $$
+  P(X \in (s, t]) = P(X \leq t) - P(X \leq s) = F_X(t) - F_X(s)
+  $$
+
+  #+end_latex
+
+** Esempi di variabili aleatorie: variabili aleatorie discrete
+
+  Ad esempio, nel caso del lancio di due dadi regolari a sei facce, con spazio
+  campionario:
+
+  #+begin_latex
+
+  $$
+  \Omega=\{\omega=\langle x,y \rangle : x,y \in [1,6] \}
+  $$
+
+  #+end_latex
+
+  Sono variabili aleatorie:
+
+  + $X=\text{"valore del primo dado"}$
+  + $Y=\text{"valore del secondo dado"}$
+  + $S=\text{"somma del risultato dei due dadi"}$
+
+  Le variabili aleatorie $X,Y,S$, in questo caso, definite come:
+
+  #+begin_latex
+
+  \begin{align*}
+  &X(\omega)=x \\
+  &Y(\omega)=y \\
+  &S(\omega)=x+y \\
+  \end{align*}
+
+  #+end_latex
+
+  possiamo calcolare la /probabilità dell'evento in cui il primo dado vale 5/:
+
+  #+begin_latex
+
+  $$
+  P(X = 5) = P(\{x\in\Omega:X(\omega)=5\})
+  $$
+
+  #+end_latex
+
+  che in questo caso è una probabilità uniforme; sia l'evento $E_x$ per brevità:
+
+  #+begin_latex
+
+  $$
+  P(X= 5)=P(E_x)=\frac{|E_x|}{|\Omega|}=\frac{6}{36}=\frac{1}{6}
+  $$
+
+  #+end_latex
+
+  possiamo calcolare la /probabilità dell'evento in cui il primo dado vale 5 o
+  più/:
+
+  #+begin_latex
+
+  $$
+  P(X\geq 5) = P(\{x\in\Omega:X(\omega)\geq5\})
+  $$
+
+  #+end_latex
+
+  o, alternativamente:
+
+  #+begin_latex
+
+  $$
+  P(X \in \{5, 6\}) = P(\{x\in\Omega:X(\omega)\in\{5, 6\}\})
+  $$
+
+  #+end_latex
+
+  anche in questo caso è una probabilità uniforme; sia l'evento $F_x$ per brevità:
+
+  #+begin_l`atex
+
+  $$
+  P(X\geq 5)=P(F_x)=\frac{|F_x|}{|\Omega|}=\frac{12}{36}=\frac{1}{3}
+  $$
+
+  #+end_latex

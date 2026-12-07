@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: c39eb9f4-ae37-48c0-b8b9-5e92d569a0e6
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: funzione-elementare
+#+author: melt
+#+filetags: :uni:

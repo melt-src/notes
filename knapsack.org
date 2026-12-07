@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 4a9b7868-df78-409f-867a-00b5644dcaac
+:CREATED: [2026-10-30 Fri 18:23]
+:END:
+#+title: knapsack
+#+author: melt
+#+filetags: :uni:

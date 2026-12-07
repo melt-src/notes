@@ -1,0 +1,40 @@
+:PROPERTIES:
+:ID: cbaa4935-d1c5-42e0-8122-ab6537eca3d9
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+TITLE: add-binary-integers
+#+AUTHOR: melt
+#+FILETAGS: :uni:
+
+  Consider the problem of adding two $n\text{-bit}$ binary integers $a$ and $b$, stored in two
+  $n\text{-elements}$ arrays $A[0:n-1]$ and $B[0:n-1]$, where each element is either
+  or $1$, $a=\sum_{i=0}^{n-1}A[i]\cdot2^i$, and $b=\sum_{i=0}^{n-1}B[i]\cdot2^i$. The sum $c=a+b$ of the
+  two integers should be stored in binary form in $(n+1)\text{-element}$ array $C[0:n]$,
+  where $c=\sum_{i=0}^{n}C[i]\cdot2^i$. Write a procedure $\proc{Add-Binary-Integers}$ that takes
+  as input arrays $A$ and $B$, along with the length $n$, and returns array $C$
+  holding the sum.
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{Add-Bin-Integers}(A, B, n)$}
+  \li $\id{carry} = 0$
+  \li \For $i = 1$ \To $n$
+  \li   \Do $C[i+1] = (A[i] + B[i] + \id{carry}) \mod 2$
+  \li     \If $\id{carry} \geq 2$ \Then
+  \li       $\id{carry} = 1$
+  \li     \Else
+  \li       $\id{carry} = 0$
+          \End
+      \End
+  \li $C[0] = carry$
+  \li \Return $C$
+  \end{codebox}
+
+  #+end_latex
+
+  Proof of correctness using the loop-invariant method:
+
+  + *Initialization*: before
+  + *Maintenance*:
+  + *Termination*:

@@ -1,0 +1,90 @@
+:PROPERTIES:
+:ID:  e524f38c-bce6-458f-9edf-e3511aac2aed
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: counting-sort
+#+author: melt
+#+filetags: :uni:
+
+* What's counting sort and why is it called like that?
+
+  *Counting sort* assumes that each of the $n$ input elements is an integer in the
+  range:
+
+  $$
+  [0,k]\text{ with }k\in\mathbb{N}
+  $$
+
+  It runs in $\Theta(n+k)$ time, so that when $k=O(n)$, counting sort runs in
+  $\Theta(n)$ time. Counting sort first determines, for each input element $x$,
+  the number of elements *less than or equal* to $x$. It then ses this information
+  to place $x$ *directly into its position8 in the output array (/e.g. if $17$/
+  /elements are less than or equal to $x$, then $x$ belongs in output position
+  /$17$/). This scheme is to be slightly modified to handle the situation in which
+  several elements have *the same value*.
+
+** How does it work?
+
+  The $\proc{Counting-Sort}$ procedure takes as input an array $A[1:n]$, the
+  size $n$ of this array, and the limit $k$. It returns its sorted output in the
+  array $B[1:n]$ and uses an array $C[0:k]$ for temporary working storage:
+
+  \begin{codebox}
+  \Procname{$\proc{Counting-Sort}(A, n, k)$}
+  \li let $B[1:n]$ and $C[0:k]$ be new arrays
+  \li \For $i = 0$ \To $k$
+  \li   \Do $C[i] = 0$
+        \End
+  \li \For $j = 1$ \To $n$
+  \li   \Do $C[A[j]] = C[A[j]] + 1$
+        \End
+  \li \For $i = 1$ \To $k$
+  \li   \Do $C[i] = C[i] + C[i-1]$
+        \End
+  \li \For $j = n$ \Downto $1$
+  \li   \Do $B[C[A[j]]] = A[j]$
+  \li       $C[A[j]] = C[A[j]] - 1$
+        \End
+  \li \Return $B$
+  \end{codebox}
+
+  After the *for* loop of lines 2-3 initializes the array $C$ to all zeros, the
+  *for* loop of lines 4-5 makes a pass over the array $A$ to inspect each input
+  element. Each time it finds an input element whose value is $i$, it increments
+  $C[i]$. Thus, after line 5, $C[i]$ holds the number of input elements equal to
+  $i$ for each integer $i = 0, 1, \ldots, k$. Lines 7-8 determine for each $i =
+  0, 1, \ldots, k$
+  how many input elements are less than or equal to $i$ by keeping a running sum
+  of the array $C$.
+
+  #+caption: The operation of counting sort on an input array of size 8.
+  #+name: fig:counting-sort
+  #+attr_org: :align center
+
+  [[~/zk/pics/clrs/counting-sort.png]]
+
+  Finally, the *for* loop of lines 11-13 makes another pass over $A$, but in
+  reverse, to place each element $A[j]$ into its correct sorted position in the
+  output array $B$. If all $n$ elements are distinct, then when line 11 is first
+  entered, for each $A[j]$, the value $C[A[j]]$ is the correct final position of
+  $A[j]$ in the output array, since there are $C[A[j]]$ elements less than or
+  equal to $A[j]$. Because the elements might not be distinct, the loop
+  decrements $C[A[j]]$ each time it places a value $A[j]$ into $B$. Decrementing
+  $C[A[j]]$ causes the previous element in $A$ with a value equal to $A[j]$, if
+  one exists, to go to the position immediately before $A[j]$ in the output
+  array $B$.
+
+** How much time does it require?
+
+  The *for* loop of lines 2-3 takes $\Theta(k)$ time, the *for* loop of lines
+  4-5 takes $\Theta(n)$ time, the *for* loop of lines 7-8 takes $\Theta(k)$
+  time, and the *for* loop of lines 11-13 takes $\Theta(n)$ time. Thus, the
+  overall time is $\Theta(k+n)$. In practice, we usually use counting sort when
+  we have $k = O(n)$, in which case the running time is $\Theta(n)$.
+
+  Counting sort can beat the lower bound of $\Omega(n \lg n)$ because it is not
+  a comparison sort. An *important property* of counting sort is that it is
+  *stable*: elements with the same value appear in the output array in the same
+  order as they do in the input array. Normally, the property of stability is
+  important only when satellite data are carried around with the element being
+  sorted.

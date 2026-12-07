@@ -1,0 +1,42 @@
+:PROPERTIES:
+:ID: c76621ad-7006-4be5-af9a-5225cffa32ba
+:CREATED: [2026-10-02 Fri 16:17]
+:BOOK_TITLE: Digital Image Processing - R. C. Gonzalez
+:END:
+#+title: image-processing
+#+author: melt
+#+filetags: :uni:index:
+
+* Digital Image Fundamentals
+
+  [[id:852ee527-147b-467a-92b7-7c01a9fb124d][Introduction to human vision]]
+
+* Enhancement: Intensity Transformations and Punctual Operators
+
+
+
+* Spacial Filtering: linear, non-linear
+
+
+
+* Color Spaces
+
+
+
+* Segmentation
+
+
+
+* Texture Processing
+
+
+
+* Description: Regions, Edges, Polygonal Approximation
+
+
+
+* Detection, Supervised and Unsupervised classification
+
+
+
+* CNN: Convolutional Neural Networks

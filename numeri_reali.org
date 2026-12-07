@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: f5c4abf4-9a21-4377-9dea-31b0f66a9eda
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: numeri-reali
+#+author: melt
+#+filetags: :uni:

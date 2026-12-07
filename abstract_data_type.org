@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 0ad047ae-54aa-41a2-af3c-5e73f72de92f
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+TITLE: adt
+#+AUTHOR: melt
+#+FILETAGS: :uni:
+
+* What ADT (Abstract Data Types) are

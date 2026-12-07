@@ -1,0 +1,264 @@
+% Created 2026-08-20 Thu 12:30
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+\usepackage{melt-setup}
+\author{melt}
+\date{\today}
+\title{sintesi-statistica}
+\hypersetup{
+ pdfauthor={melt},
+ pdftitle={sintesi-statistica},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.11)}, 
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\section{Indici di posizione}
+\label{sec:org70a3723}
+
+Un insieme \(D\) di \(n\) dati reali può essere "\textbf{riassunto}" mediante quantità
+numeriche, dette \textbf{statistiche campionarie}. Gli \textbf{indici di posizione}, ad esempio,
+indidicano proprietà dei dati in base alla loro "posizione" nella sequenza
+ordinata computata dall'insieme dei dati.
+\subsection{Media campionaria}
+\label{sec:org5d82ed5}
+
+Per \href{strumenti_descrittivi_fondamentali.org}{descrivere} il "centro" dell'insieme dei dati, si definisce la \textbf{media}
+\textbf{campionaria} come:
+
+\begin{latex}
+
+
+\[
+  \bar{x} = \frac{x_1 + x_2 + \ldots + x_n}{n} = \frac{1}{n} \sum_{i=1}^{n} x_i
+  \]
+\end{latex}
+
+data una tabella delle frequenze:
+
+\begin{latex}
+
+
+\begin{tikzpicture}
+\matrix (tab) [
+matrix of nodes,
+nodes in empty cells,
+column sep=0pt,
+row sep=0pt,
+nodes={
+  minimum height=0.7cm,
+  inner sep=6pt,
+  anchor=center,
+  font=\small
+},
+column 1/.style={nodes={minimum width=3cm, align=center}},
+column 2/.style={nodes={minimum width=3cm, align=center}},
+] {
+\textbf{Valori} & \textbf{Frequenze} \\
+$z_1$ & $f_1$ \\
+$z_2$ & $f_2$ \\
+$\vdots$ & $\vdots$ \\
+$z_m$ & $f_m$ \\
+};
+\draw (tab-1-1.north west) -- (tab-1-2.north east);
+\draw (tab-1-1.south west) -- (tab-1-2.south east);
+\draw (tab-5-1.south west) -- (tab-5-2.south east);
+\draw (tab-1-1.north west) -- (tab-5-1.south west);
+\draw (tab-1-2.north east) -- (tab-5-2.south east);
+\end{tikzpicture}
+\end{latex}
+
+la media campionaria è data da:
+
+\begin{latex}
+
+
+\[
+  \bar{x} = \frac{z_1 \cdot f_1 + z_2 \cdot f_2 + \ldots + z_m \cdot f_m}{n}
+  \]
+\end{latex}
+
+con:
+
+\begin{latex}
+
+
+$$
+  n = f_1 + f_2 + \ldots + f_m
+  $$
+\end{latex}
+\subsection{Mediana campionaria}
+\label{sec:org5a65cf4}
+
+Un'altra misura del "centro" dell'insieme dei dati, alternativa alla media, è
+la \textbf{mediana campionaria}. Per calcolarla, bisogna \textbf{trasformare l'insieme di dati}
+\(D\) in una \textbf{sequenza ordinata} \(D'\). Intuitivamente la \textbf{mediana} sarà il valore in
+posizione centrale.
+
+Per \(n\) \textbf{dispari}, la mediana è il dato di posto successivo a \(\frac{n}{2}\):
+
+\begin{latex}
+
+
+$$
+  m=\frac{n+1}{2}
+  $$
+\end{latex}
+
+Per \(n\) \textbf{pari}, la mediana è la media aritmetica tra il dato di posto
+\(\frac{n}{2}\) e il dato di posto \(\frac{n}{2}+1\):
+
+\begin{latex}
+
+
+$$
+  m=\frac{D'[\frac{n}{2}] + D'[\frac{n}{2}+1]}{2}
+  $$
+\end{latex}
+\subsubsection{Quartili campionari}
+\label{sec:orge8e94cc}
+
+La mediana può essere generalizzata in \textbf{quartili}:
+
+\begin{latex}
+
+
+$$
+  D'[1:q_1],D'[q_2],D'[q_3:n]
+  $$
+\end{latex}
+
+Dove \(q_1\) rappresenta la posizione del \textbf{primo quartile}, ciò vuol dire che la
+sottosequenza \(D'[1:q1]\) contiene circa \(\frac{1}{4}\) dei dati, \(q_2\) è la
+mediana, e \(q_3\) rappresenta la posizione del \textbf{terzo quartile}, dunque la
+sottosequenza \(D'[1:q_3]\) contiene circa \(\frac{3}{4}\) dei dati.
+\begin{enumerate}
+\item K-esimo percentile campionario
+\label{sec:org6331f79}
+
+Più in generale, dato un numero \(k \in [0,100]\), definiamo il \(k\text{-esimo}\)
+\textbf{percentile campionario}, come \(t\) tale che:
+
+\begin{itemize}
+\item almeno il \(k\%\) dei dati è \(\leq t\).
+\item almeno il \(100-k\%\) dei dati è \(\geq t\).
+\end{itemize}
+
+Si può osservare che i \textbf{quartili} possono essere \textbf{definiti} come percentili
+campionari con \(k=25,50,75\). Più in generale:
+
+\begin{latex}
+
+
+$$
+  p=\frac{k}{100}\in[0,1]
+  $$
+\end{latex}
+
+Il \(k\text{-esimo}\) percentile \(t\), in una sequenza ordinata di dati
+\(D'\) e dati \(p\) e \(k\) tali che:
+
+\begin{latex}
+
+
+\begin{cases}
+p=\frac{k}{100} \\
+k=100p
+\end{cases}
+\end{latex}
+
+e \(N=|D'|\), si ricava: nel caso di \(Np\) \textbf{non intero}, con:
+
+\begin{latex}
+
+
+$$t=D'[i]\text{ con }i=\lceil N\cdot p \rceil$$
+\end{latex}
+
+mentre per \(N\cdot p\in\mathbb{Z}\) (\emph{i.e. intero}):
+
+\begin{latex}
+
+
+$$t=\frac{D'[Np]+D'[Np+1]}{2}$$
+\end{latex}
+
+in questo caso \(t\) è la media aritmentica del dato in posizione \(Np\) e del
+dato successivo.
+\end{enumerate}
+\subsubsection{Box plot}
+\label{sec:org299f8c5}
+
+La mediana e i quartili possono essere rappresentati con un grafico chiamato
+\textbf{box plot}:
+
+\begin{latex}
+
+
+\begin{tikzpicture}
+\begin{axis}[
+xmin=0, xmax=12,
+ymin=0, ymax=4, % Aumentato il limite superiore per dare spazio
+width=13cm,
+height=6cm,
+axis lines=left,
+ytick=\empty,
+xtick={1, 3, 5.5, 8.5, 11},
+xticklabels={$\min$, $q_1$, $m=q_2$, $q_3$, $\max$},
+xticklabel style={font=\small},
+axis y line=none,
+]
+
+% --- LINEE DI PROIEZIONE (Dashed) ---
+% Partono dai punti del boxplot e scendono fino a y=0
+\addplot[color=gray!60, dashed, thin] coordinates {(1, 1.5) (1, 0)};
+\addplot[color=gray!60, dashed, thin] coordinates {(3, 0.7) (3, 0)};
+\addplot[color=gray!60, dashed, thin] coordinates {(5.5, 0.7) (5.5, 0)};
+\addplot[color=gray!60, dashed, thin] coordinates {(8.5, 0.7) (8.5, 0)};
+\addplot[color=gray!60, dashed, thin] coordinates {(11, 1.5) (11, 0)};
+
+% --- BOXPLOT (Spostato verso l'alto) ---
+% Baffo sinistro (ora centrato a y=1.5)
+\addplot[color=gray!40, thick] coordinates {(1,1.5) (3,1.5)};
+\addplot[color=gray!40, thick] coordinates {(1,1.1) (1,1.9)};
+
+% Scatola sinistra (q1 -> mediana, y da 0.7 a 2.3)
+\addplot[color=gray!40, thick] coordinates {(3,0.7) (5.5,0.7) (5.5,2.3) (3,2.3) (3,0.7)};
+
+% Scatola destra (mediana -> q3)
+\addplot[color=gray!40, thick] coordinates {(5.5,0.7) (8.5,0.7) (8.5,2.3) (5.5,2.3)};
+
+% Linea mediana
+\addplot[color=gray!40, thick] coordinates {(5.5,0.7) (5.5,2.3)};
+
+% Baffo destro (centrato a y=1.5)
+\addplot[color=gray!40, thick] coordinates {(8.5,1.5) (11,1.5)};
+\addplot[color=gray!40, thick] coordinates {(11,1.1) (11,1.9)};
+
+% --- ETICHETTE PERCENTUALI (Alzate a y=2.8) ---
+\node[font=\small] at (axis cs:2,   2.8) {$25\%$};
+\node[font=\small] at (axis cs:4.25, 2.8) {$25\%$};
+\node[font=\small] at (axis cs:7,   2.8) {$25\%$};
+\node[font=\small] at (axis cs:9.75, 2.8) {$25\%$};
+
+\end{axis}
+\end{tikzpicture}
+\end{latex}
+\end{document}

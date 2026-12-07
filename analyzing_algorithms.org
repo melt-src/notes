@@ -1,0 +1,52 @@
+:PROPERTIES:
+:ID: cec5881a-af1f-4c9d-9b1d-60c60cba33aa
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: analyzing-algorithms
+#+author: melt
+#+filetags: :uni:
+
+* Design and analize algorithms
+** Defining the problem
+** Efficiency
+
+  [[id:0b1d2970-7f7c-4ebc-a686-81854a040981][Big-O, omega and theta notation]]
+
+** Proving correntness through loop invariants
+
+  When designing an algorithm, the first concern should be its correctness,
+  rather than its efficiency; afterall an incredibly fast algorithm that
+  fails in either computing the right output or halting in finite amount of
+  time (or both) is useless.
+
+  Loop invariants help us understand why an algorithm is correct. When defining
+  a loop invariant, the designer needs to prove three properties:
+
+  #+begin_latex
+
+  \begin{array}{l}
+  \hline
+  \textbf{Initialization: } \\
+  \text{It is true prior to the first iteration of the loop} \\
+  \hline
+  \textbf{Maintenance: } \\
+  \text{If is true before an iteration of the loop, it} \\
+  \text{remains true before the next iteration} \\
+  \hline
+  \textbf{Termination: } \\
+  \text{The loop terminates, and when it terminates, the invariant} \\
+  \text{gives us a useful property that helps show the correctness.} \\
+  \hline
+  \end{array}
+
+  #+end_latex
+
+  When the first two properties hold, the loop invariant is true prior to every
+  iteration of the loop. A loop-invariant proof is a form of mathematical
+  induction: the *initialization* corresponds to the *base case* and the *maintenance*
+  corresponds to the *inductive step*.
+
+  The only thing that distinguishes a loop-invariant proof from a classic
+  inductive proof is that loop-invariants have a *termination property*; that's
+  because in order to be correct an algorithm must always *halts*. (/i.e it always/
+  /terminates/).

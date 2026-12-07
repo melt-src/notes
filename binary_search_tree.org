@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: af15ec18-99b9-4024-ad96-6186a0faaf30
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: binary-search-tree
+#+author: melt
+#+filetags: :uni:

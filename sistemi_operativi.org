@@ -1,0 +1,24 @@
+:PROPERTIES:
+:ID: 5a192c11-d414-46e6-a00b-9dc613ed7479
+:CREATED: [2025-09-29 Tue 01:00]
+:BOOK_TITLE: Sistemi operativi - A. Silberschatz
+:END:
+#+title: sistemi-operativi
+#+author: melt
+#+filetags: :uni:index:
+
+* Processi
+
+  [[id:74da898a-2bff-4de7-b1c0-f7a9df29a113][Scheduling dei processi]]
+
+* BONUS: Package managers
+
+  [[id:a94f22df-9e61-46f6-9e05-967a9b620b54][Introduction to package managers]]
+  [[id:170a16ac-f87b-4a9a-9abb-977c43077aa6][APT: Advanced Package Tool]]
+  [[id:170632ae-8bd5-4fa5-bd43-a1d4db014ef5][DNF: Dandified YUM]]
+  [[id:f1671026-1478-453d-befd-2cad270783f3][Portage]]
+
+* BONUS: Linux distributions documentation
+
+  [[id:fcb7bd20-a29e-4bf3-af01-c19e8f7626ec][Fedora]]
+  [[id:bedfc72b-8b40-476a-9784-261f3d399a3b][Gentoo]]

@@ -1,0 +1,120 @@
+% Created 2026-09-28 Mon 08:36
+% Intended LaTeX compiler: pdflatex
+\documentclass[a4paper, 10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+\usepackage{melt-setup}
+\geometry{margin=1.3cm}
+\DeclareMathSizes{10}{10}{7}{5}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\author{Mattia Opromolla}
+\date{}
+\title{Analisi statistica di Campagna Pubblicitaria}
+\hypersetup{
+ pdfauthor={Mattia Opromolla},
+ pdftitle={Analisi statistica di Campagna Pubblicitaria},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.11)}, 
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\section{Osservazione dei dati}
+\label{sec:org95c28d7}
+
+I dati raccolti sono coppie di numeri naturali:
+
+$$ \langle n,m \rangle : n,m\in\mathbb{N} $$
+
+; il primo componente \(n\) di ciascuna coppia rappresenta il numero di vendite
+durante la \textbf{settimana A}, mentre il secondo componente \(m\) rappresenta il
+numero di vendite durante la \textbf{settimana B}.
+\subsection{Sintesi statistica e rappresentazione dei dati}
+\label{sec:org8b8e1e7}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.45\textwidth]{/home/melt/programming/r/boxplot-vendite.pdf}
+\caption{\label{fig:orge1aa9a6}Confronto tra le distribuzioni delle vendite con boxplot}
+\end{figure}
+\section{La campagna pubblicitaria ha funzionato?}
+\label{sec:org11b78d5}
+
+Si definisce la variabile differenza per il generico punto vendita \(i\):
+
+$$ D_i = m_i - n_i \quad \text{con} \quad i = 1, \dots, 100 $$
+
+Dato che la numerosità campionaria è sufficientemente elevata (\(n = 100 >
+   30\)), (\emph{per il teorema centrale del limite}) la media campionaria \(\bar{D}\) ha
+distribuzione normale. Si imposta dunque un \textbf{test t per dati accoppiati
+unilatero destro,} con livello di significatività \(\alpha = 0.05\):
+
+$$ H_0: \mu_D \le 0 \quad \text{vs.} \quad H_1: \mu_D > 0 $$
+
+La statistica test adottata è:
+
+$$ T = \frac{\bar{D}}{\frac{S_D}{\sqrt{n}}} = \frac{3.88}{\frac{8.883}{\sqrt{100}}} = \frac{3.88}{0.888} \approx 4.368 $$
+
+, che ha distribuzione del tipo \(t\) di Student con \(n-1=99\) gradi di libertà:
+\(T\sim t(99)\). Il p-value calcolato in R assume valore:
+
+$$ \bar{\alpha} \approx 1.55 \times 10^{-5} $$
+
+essendo il p-value nettamente inferiore al livello di significatività
+scelto, si rifiuta l'ipotesi nulla \(H_0\). C'è dunque una forte evidenza
+statistica che le vendite siano aumentate dopo la campagna pubblicitaria.
+\subsection{Modello di regressione lineare}
+\label{sec:orgffb9461}
+
+Per capire se la campagna abbia favorito soprattutto i negozi in cui "gli
+affari andavano già bene" (favorendo chi vendeva già tanto) oppure se abbia
+dato una spinta uniforme a tutti, stimo un modello di regressione lineare
+semplice:
+
+$$ m_i = \alpha + \beta n_i + \varepsilon_i \quad \text{con} \quad \varepsilon_i \sim \mathcal{N}(0, \sigma^2) \quad \text{i.i.d.} $$
+
+La stima con i minimi quadrati ordinari restituisce la retta:
+
+$$ \hat{m}_i = -0.7211 + 1.0503 \, n_i $$
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.45\textwidth]{/home/melt/programming/r/regressione-vendite.pdf}
+\caption{\label{fig:orga123473}Dispersione delle vendite e retta di regressione stimata}
+\end{figure}
+
+L'adattamento ai dati è pari a \(R^2 = 0.6884\) (\(R^2_{\text{adj}} = 0.6853\)).
+A questo punto, la domanda chiave è se la pendenza sia diversa da 1: se
+\(\beta = 1\), l'incremento di vendite è identico per tutti i punti vendita, a
+prescindere dal loro punto di partenza. Impostiamo quindi il test:
+
+$$ H_0: \beta = 1 \quad \text{vs.} \quad H_1: \beta \neq 1 $$
+
+Dato \(\text{SE}(\hat{\beta}) = \frac{1.0503}{14.716} \approx 0.0714\), la
+statistica test osservata sotto \(H_0\) è:
+
+$$ T = \frac{\hat{\beta} - 1}{\text{SE}(\hat{\beta})} = \frac{1.0503 - 1}{0.0714} \approx 0.704 \sim t(98) $$
+
+con un p-value associato \(\bar{\alpha} \approx 0.483\). Non rifiutando
+l'ipotesi nulla \(H_0\), la pendenza è a tutti gli effetti pari a 1:
+l'aumento di vendite non è dipeso da quanto "andavano forti" i singoli
+negozi prima della pubblicità.
+
+Mettendo insieme i due risultati: il test \(t\) per dati accoppiati che ha
+dimostrato un aumento medio netto (\(\bar{D} = 3.88\)) e questa regressione che
+dimostra che tale aumento è stato uniforme su tutta la linea, i dati
+confermano in modo chiaro che la campagna pubblicitaria è stata un vero
+successo.
+\end{document}

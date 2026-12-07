@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 8bc8e591-6db2-4bb1-aa12-88b64c86bb17
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: rooted-trees
+#+author: melt
+#+filetags: :uni:

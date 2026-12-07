@@ -1,0 +1,113 @@
+:PROPERTIES:
+:ID: 2ff51e7c-161d-41c0-9518-38aa114d1f15
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: problemi-variabili-ass-cont
+#+author: melt
+#+filetags: :uni:
+
+* Esercizio 1: Variabile Esponenziale
+
+  #+begin_quote
+
+  Sia $X \sim \text{Exp}(\lambda)$, con $\lambda \in (0, \infty)$ fissato.
+  Calcolare $F_X(x)$ e dedurre il valore di $P(\frac{1}{\lambda} \leq X \leq \frac{2}{\lambda})$.
+
+  #+end_quote
+
+  La funzione di ripartizione $F_X(x)$ si ottiene integrando la densità
+  nell'intervallo $[0, x]$ per $x \geq 0$:
+
+  #+begin_latex
+
+  $$
+  F_X(x) = \int_{0}^{x} \lambda e^{-\lambda t} \, dt = \left[ -e^{-\lambda t} \right]_{0}^{x} = 1 - e^{-\lambda x}
+  $$
+
+  #+end_latex
+
+  Sfruttando la funzione di ripartizione per il calcolo della probabilità
+  dell'intervallo richiesto:
+
+  #+begin_latex
+
+  \begin{align*}
+  P\left(\frac{1}{\lambda} \leq X \leq \frac{2}{\lambda}\right)
+  &= F_X\left(\frac{2}{\lambda}\right) - F_X\left(\frac{1}{\lambda}\right) \\
+  &= (1 - e^{-\lambda \frac{2}{\lambda}}) - (1 - e^{-\lambda \frac{1}{\lambda}}) \\
+  &= e^{-1} - e^{-2} \simeq 0{,}23 = 23\%
+  \end{align*}
+
+  #+end_latex
+
+* Esercizio 2: Trasformazioni di Variabili Uniformi
+
+  #+begin_quote
+
+  Sia $X \sim U(0, 1)$. Si considerino le trasformazioni $T = a + (b-a)X$,
+  $Y = X^2$ e $W = -\frac{1}{\lambda} \ln X$. Mostrare le distribuzioni risultanti.
+
+  #+end_quote
+
+** Caso b: Trasformazione lineare
+
+  Sia $T = a + (b-a)X$. Calcoliamo $F_T(t) = P(T \leq t)$:
+
+  #+begin_latex
+
+  $$
+  P(a + (b-a)X \leq t) = P\left(X \leq \frac{t-a}{b-a}\right) = F_X\left(\frac{t-a}{b-a}\right)
+  $$
+
+  #+end_latex
+
+  Poiché $X \sim U(0, 1)$, $F_X(u) = u$ per $u \in [0, 1]$. Sostituendo si ottiene
+  $F_T(t) = \frac{t-a}{b-a}$, che è la CDF di una $U(a, b)$. Derivando:
+
+  #+begin_latex
+
+  $$
+  f_T(t) = \frac{d}{dt} \left( \frac{t-a}{b-a} \right) = \frac{1}{b-a} \implies T \sim U(a, b)
+  $$
+
+  #+end_latex
+
+** Caso c: Trasformazione quadratica
+
+  Sia $Y = X^2$. Calcoliamo $F_Y(y)$ per $y \in [0, 1]$:
+
+  #+begin_latex
+
+  $$
+  F_Y(y) = P(X^2 \leq y) = P(X \leq \sqrt{y}) = F_X(\sqrt{y}) = \sqrt{y}
+  $$
+
+  #+end_latex
+
+  Derivando rispetto a $y$, si ottiene la funzione di densità:
+
+  #+begin_latex
+
+  $$
+  f_Y(y) = \frac{d}{dy} (\sqrt{y}) = \frac{1}{2\sqrt{y}} \quad \text{per } y \in (0, 1]
+  $$
+
+  #+end_latex
+
+** Caso d: Generazione di una Esponenziale
+
+  Sia $W = -\frac{1}{\lambda} \ln X$. Calcoliamo $F_W(w)$ per $w \geq 0$:
+
+  #+begin_latex
+
+  \begin{align*}
+  F_W(w) = P\left(-\frac{1}{\lambda} \ln X \leq w\right)
+  &= P(\ln X \geq -\lambda w) \\
+  &= P(X \geq e^{-\lambda w}) \\
+  &= 1 - P(X < e^{-\lambda w}) = 1 - e^{-\lambda w}
+  \end{align*}
+
+  #+end_latex
+
+  Il risultato $F_W(w) = 1 - e^{-\lambda w}$ identifica univocamente una
+  distribuzione esponenziale: $W \sim \text{Exp}(\lambda)$.

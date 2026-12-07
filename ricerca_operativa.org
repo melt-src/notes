@@ -1,0 +1,23 @@
+:PROPERTIES:
+:ID: 9f9db8a4-a54d-4592-a7a8-a95d6c1ed675
+:CREATED: [2026-09-28 Mon 13:52]
+:BOOK_TITLE: BOH
+:END:
+#+title: ricerca-operativa
+#+author: melt
+#+filetags: :uni:index:
+
+* Programmazione Lineare
+
+  * [[id:295e1c2b-d238-4412-adae-ae50bf0028f0][Cos'è la programmazione lineare?]]
+  * [[id:fa87369d-b502-4b9d-b883-82757de64c36][L'algoritmo del simplesso]]
+  * [[id:7ae5606b-da6c-44bd-bcf8-cfb473b93d89][La teoria della dualità]]
+
+** Intera
+
+  * [[id:e5d5e952-ed2d-43e4-997f-8dd9d56e3f8e][Cos'è la programmazione lineare intera]]
+  * [[id:8ea7a502-4680-43b6-a891-6516967cd17f][PLI binaria]]
+  * [[id:ee629ff4-7e1c-4894-b74c-ceb6df94964e][PLI mista]]
+  * [[id:5924d64d-515b-41a8-96e5-e2a84e593ec8][L'algoritmo branch & bound]]
+
+* Programmazione non-Lineare

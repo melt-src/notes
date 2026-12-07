@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 4e31ce0e-936c-422c-ae14-7069a127f08a
+:CREATED: [2026-11-20 Fri 19:05]
+:END:
+#+title: greedy-max
+#+author: melt
+#+filetags: :uni:
+
+* Risolvere problemi di massimo e minimo con il paradigma greedy

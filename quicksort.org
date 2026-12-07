@@ -1,0 +1,188 @@
+:PROPERTIES:
+:ID:       d602c01c-05a6-477b-8d7a-ff0480d1b0ec
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: quicksort
+#+author: melt
+#+filetags: :uni:
+
+* What's quicksort and why is it called like that?
+
+  The quicksort algorithm has a *worst-case* running time of $\Theta(n^2)$ on an
+  input array of $n$ numbers. Despite this slow worst-case runnning time,
+  quicksort is often the *best practical choice* for sorting because it is
+  *remarkably efficient on average*: its *expected running time* is $\Theta(n\lg n)$
+  when all numbers are distinct, and the hidden constant factors are small.
+
+  Unlike merge sort, it also has the advantage of sorting in place, and it works
+  well in virtual memory environments.
+
+* Description of quicksort
+
+  Quicksort, like [[id:7cafbe2e-0bd2-46e7-bad2-53684a55e64d][mergesort]], applies the [[id:c06cbd17-794f-4c1f-bb2d-7a7c6662a612][divide-et-impera]] method. Here is the
+  three-step process for sorting a subarray $A[l:r]$:
+
+  *DIVIDE*
+  by partitioning the array $A[l:r]$ into two subarrays $A[l:q-1]$ (the
+  *low side*) and $A[q+1:r]$ (the *high side*) such that each element in the low
+  side of the partition is *less than or equal* to the *pivot* A[q], which is, in
+  turn, *less* than each element in the high side. The index of the pivot $q$ is
+  computed as part of this procedure.
+
+  *IMPERA*
+  be calling quicksort recursively to sort each of the subarrays $A[l:q-1]$ and
+  $A[q+1:r]$.
+
+  *COMBINA*
+  by doing nothing: because the two subarrays are already sorted, no work is
+  needed to combine them.
+
+  The $\proc{Quicksort}$ procedure implements quicksort. To sort an entire
+  $n\text{-element}$ array $A[1:n]$, the initial call is $\proc{Quicksort}(A,1,n)$:
+
+  \begin{codebox}
+  \Procname{$\proc{Quicksort}(A, p, r)$}
+  \li \If $p < r$
+  \li   \Then $q \gets \proc{Partition}(A, p, r)$
+  \li         $\proc{Quicksort}(A, p, q-1)$
+  \li         $\proc{Quicksort}(A, q+1, r)$
+      \End
+  \end{codebox}
+
+** Partitioning the array (Lomuto's style)
+
+  The key to the algorithm is the $\proc{Partition}$ procedure, which rearranges
+  the subarray $A[l:r]$ in place, returning the index of the dividing point
+  (/i.e. the pivot/) between the two sides of the partition:
+
+  \begin{codebox}
+  \Procname{$\proc{Partition}(A, p, r)$}
+  \li $x = A[r]$
+  \li $i = p - 1$
+  \li \For $j = p$ \To $r - 1$
+  \li   \Do \If $A[j] \leq x$
+  \li         \Then $i = i + 1$
+  \li               exchange $A[i]$ with $A[j]$
+              \End
+        \End
+  \li exchange $A[i+1]$ with $A[r]$
+  \li \Return $i + 1$
+  \end{codebox}
+
+  $\proc{Partition}$ always selects the element $x=A[r]$ as the pivot. As the
+  procedure runs, each element falls into exactly one of *four regions* (/some of
+  which may be empty/). At the start of each iteration of the /for/ loop in lines
+  3-6, the regions satify certain properties, which can be stated as a loop
+  invariant. At the beginning of each iteration of the loop, for any array
+  index $k$, the follwing conditions hold:
+
+  *Condition#1* (/low side, indicated by the tan region/):
+
+  $$
+  (p \leq k \leq i) \rightarrow (A[k] \leq x)
+  $$
+
+  *Condition#2* (/high side, indicated by the blue region/):
+
+  $$
+  (i+1 \leq k \leq j-1) \rightarrow (A[k] > x)
+  $$
+
+  *Condition#3* (/pivot, indicated by the yellow region/):
+
+  $$
+  (k=r) \rightarrow (A[k] = x)
+  $$
+
+  let's now use this conditions to state a [[id:cec5881a-af1f-4c9d-9b1d-60c60cba33aa][loop invariant proof]] of correctness
+  for the $\proc{Partition}$ procedure:
+
+  + *Initialization*: prior to the first iteration of the loop, we have $i=p-1$
+    and $j=p$. Because no values lie between $p$ and $i$ and no values liw
+    between $i+1$ and $j-1$, the first two conditions of the loop invariant are
+    trivially satisfied.
+
+  + *Maintenance*: we consider two cases, depending on the outcome of the test in
+    line 4. When $A[j] > x$ the only action in the loop is to increment
+    $j$. After $j$ has been incremented, the second condition holds for $A[j-1]$
+    and all other entries remain unchanged. When $A[j] \leq x$ the loop
+    increments $i$, swaps $A[i]$ and $A[j]$, and then increments $j$. Because of
+    the swap, we now have that $A[i] \leq x$, and *condition#1* is
+    satisfied. Similarly, we also have that $A[j - 1] > x$, since the item that
+    was swapped into $A[j - 1]$ is, by the loop invariant, greater than $x$.
+
+  + *Termination*: since the loop makes exactly $r-p$ iterations, it terminates,
+    whereupon $j=r$. At that point the unexamined subarray $A[j:r-1]$ is empty,
+    and every entry in the array belongs to one of the other three regions
+    described by the invariant. Hence, the *procedure is correct*. $\square$
+
+  A graphical simulation of the partition procedure is shown below, representing
+  not only the effect of each swap, but also the *regions* from the three
+  conditions:
+
+  #+caption: The operation of the partition procedure on a sample array.
+  #+name:   fig:partition-steps
+  #+attr_org: :align center
+
+  [[/home/melt/zk/pics/clrs/partition-steps.png]]
+
+  The two final lines of $\proc{Partition}$ finish up by swapping the pivot with
+  the leftmost element greater than $x$ (/i.e. the pivot/), thereby moving it into
+  its correct place in the partitioned array.
+
+  #+caption: The two cases for one iteration of the partition procedure.
+  #+name:   fig:partitioning-regions
+  #+attr_org: :align center
+
+  [[/home/melt/zk/pics/clrs/partitioning-regions.png]]
+
+
+** Hoare's partition
+
+  The version of $\proc{Partition}$ given in this chapter is not the original
+  partitioning algorithm, it is indeed a more "educational" version of it
+  implemented by *Nico Lomuto*. Here is the original partitioning algorithm, which
+  is due to [[https://en.wikipedia.org/wiki/Tony_Hoare][Tony Hoare:]]
+
+  \begin{codebox}
+  \Procname{$\proc{Hoare-Partition}(A, p, r)$}
+  \li $x = A[p]$
+  \li $i = p - 1$
+  \li $j = r + 1$
+  \li \While $\const{true}$
+  \li   \Do \Repeat
+  \li         $j = j - 1$
+  \li       \Until $A[j] \leq x$
+  \li       \Repeat
+  \li         $i = i + 1$
+  \li       \Until $A[i] \geq x$
+  \li       \If $i < j$
+  \li         \Then exchange $A[i]$ with $A[j]$
+  \li       \Else
+  \li         \Return $j$
+            \End
+        \End
+  \end{codebox}
+
+  Lomuto's $\proc{Partition}$ behavior differs from $\proc{Hoare-Partition}$'s
+  when all elements in $A[p:r]$ are equal. We know that at the beginning of the
+  loop, we have that $i < j$, because it is true initially as long as $|A| \geq
+  2$.
+  And if it were to be untrue at some iteration, then we would of left the loop
+  in the prior iteration. To show that we won't access outside of the array, we
+  need to show that at the beginning of every run of the loop, there is a $k >
+  i$ so
+  that $A[k] \geq x$, and a $k' < j$ so that $A[j'] \leq x$. This is
+  clearly true because initially $i$ and $j$ are outside the bounds of the
+  array, and so the element $x$ must be between the two. Since $i < j$, we can
+  pick $k = j$, and $k' = i$. The elements $k$ satisfies the desired relation to
+  $x$, because the element at position $j$ was the element at position $i$ in
+  the prior iteration of the loop, prior to doing the exchange on line 12.
+  Similarly, for $k'$.
+
+  As for a practical advantage: when all elements are equal, Lomuto's
+  $\proc{Partition}$ always places the pivot at the end of the subarray,
+  yielding a maximally unbalanced partition and causing quicksort to degrade
+\  to $\Theta(n^2)$. $\proc{Hoare-Partition}$, on the other hand, returns an
+  index near the middle of the subarray in this case, producing balanced
+  partitions and keeping quicksort closer to $O(n \log n)$ performance.

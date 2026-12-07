@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 5924d64d-515b-41a8-96e5-e2a84e593ec8
+:CREATED: [2026-11-20 Fri 19:18]
+:END:
+#+title: branch-bound
+#+author: melt
+#+filetags: :uni:
+g
+* L'algortimo branch and bound

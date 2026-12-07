@@ -1,0 +1,128 @@
+:PROPERTIES:
+:ID: 02c30cd2-ca2b-427d-848e-84efd466479b
+:CREATED: [2025-09-29 Tue 01:00]
+:END:
+#+title: procedure-function-method
+#+author: melt
+#+filetags: :uni:
+
+* Kinds of subprograms
+
+  There two distinct kinds of [[id:e2391620-0c60-49dc-8edf-643aa9131011][subprograms]]: *procedures* and *functions*, both of
+  which can be viewed as approaches to extending the language. The fundamental
+  *distinction* between a procedure and a function is that *functions return values*
+  , while *procedures do not*. In most *languages that do not include procedures* as
+  a separate form of subprogram, functions can be defined not to return values
+  and they can be used as procedures (/e.g. using the 'void' keyword in a c-like/
+  /language to define the return type of a subprogram/).
+
+** Procedures
+
+  *Procedures* in imperative programming languages (/or languages that support/
+  /imperative programming/) enact computations by single call statements.
+
+  In effect, procedures *define new statements*. For example, if a particular
+  language does *not have a sort statement*, a user can *build a procedure to*
+  *sort* arrays of data and use a call to that procedure in place of the
+  unavailable sort statement.
+
+  Only some *older languages* (/e.g. Fortran and Ada/) *support procedures*.
+  Procedures can produce results in the calling program unit by *two methods*:
+
+    1. If there are variables that are *not formal parameters* but are *still*
+       *visible* in both the procedure and the calling program unit, the procedure
+       can *change them*.
+
+    2. If the procedure has [[id:e37668b4-4179-480b-8b94-fe4e86fa5b87][formal parameters]] that allow the transfer of
+       data to the caller, those parameters *can be changed*.
+
+  For example, the method (1) is used in a *Fortran* procedure for doubling the
+  value stored in a non-local variable:
+
+  #+begin_src fortran
+    MODULE m
+      INTEGER :: x = 10   ! visible to both main and the procedure
+
+    CONTAINS
+      SUBROUTINE double_x()
+        x = x * 2         ! modifies x directly, no formal parameter
+      END SUBROUTINE
+    END MODULE m
+
+    PROGRAM main
+      USE m
+      CALL double_x()
+      PRINT *, x          ! prints 20
+    END PROGRAM main
+  #+end_src
+
+  And an example of the method (2), used in Ada to perform the same computation:
+
+  #+begin_src ada
+   procedure Main is
+
+     procedure Double (X : IN OUT Integer) is
+     begin
+       X := X * 2;     -- modifies X through the formal parameter
+     end Double;
+
+     N : Integer := 10;
+
+     begin
+       Double (N);
+       Put_Line (Integer'Image (N));   -- prints 20
+     end Main;
+  #+end_src
+
+** Functions
+
+  *Functions* in functional programming languages (/or languages that support/
+  /functional programming/) structurally *resemble procedures* but are *semantically*
+  *modeled* on mathematical functions. If a function is a faithful model, it
+  *produces no side effects* (/i.e. it modifies neither its parameters nor any/
+  /variables defined outside the function/).
+  Such a function returns a value that is its only desired effect. The *functions*
+  in *most languages* have *side effects*.
+
+  Functions are called by *appearances of their names in expressions*, along with
+  the required actual parameters. The  value produced by a function’s execution
+  is returned to the calling code, effectively replacing the call itself.
+
+  A *Common Lisp* function that does *not produce* side effects:
+
+  #+begin_src common-lisp
+    ; returns a new list with each element doubled,
+    ; does not modify the original list
+    (defun double-all (lst)
+      (mapcar #'(lambda (x) (* x 2)) lst))
+
+    ; define a list
+    (defparameter *my-list* '(1 2 3 4))
+
+    ; (double-all *my-list*) would return (2 4 6 8)
+    ; but *my-list8 is still bound (1 2 3 4)
+  #+end_src
+
+  A *C* function that produces side effects:
+
+  #+begin_src c
+    /* doubles each element of the array in place,
+       modifying the original array through the pointer */
+    void double_all(int *arr, int n) {
+      for (int i = 0; i < n; i++)
+        arr[i] *= 2;
+    }
+
+    int main() {
+      int arr[] = {1, 2, 3, 4};
+      double_all(arr, 4);
+      /* arr is now {2, 4, 6, 8} */
+    }
+  #+end_src
+
+** EXTRA Methods
+
+  The [[id:3f343243-2234-4330-8a96-d3bba09d14de][metods]] of object-oriented* languages are *closely related* to the
+  subprograms discussed in this chapter. The primary way methods *differ* from
+  subprograms is *the way they are called* and their *associations* with *classes* and
+  objects.

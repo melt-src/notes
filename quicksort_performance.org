@@ -1,0 +1,182 @@
+:PROPERTIES:
+:ID: a6676f4f-35a1-4d92-89ba-a16b74da8583
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: quicksort-performance
+#+author: melt
+#+filetags: :uni:
+
+* How partitioning balance influences quicksort's performance
+
+  The running time of [[id:d602c01c-05a6-477b-8d7a-ff0480d1b0ec][quicksort]] depends on how *balanced* (/i.e. the two sides of a
+  partition are about the same size/) each partitioning is, which in turn depends
+  on *which elements* are *used as pivots*. If the two sides of a partition are
+  balanced then the algorithm runs asymptotically as fast as [[id:60ea7151-79b7-47e7-ab3d-a49139c4c7bf][mergesort]]. If the
+  partitioning is unbalanced, however, it can run asymptotically as slowly as
+  [[id:a1cb875d-44cd-47c1-baf1-5fcf965e07e2][insertion sort]]. About the memory consuption concern: although quicksort sorts
+  *in place*, the amount of *memory it uses* (/aside from the array being sorted/) is
+  *not constant*. Since each recursive call requires a constant amount of space on
+  the [[id:97ba5775-6187-4bc5-8e49-ab8062485bab][runtime activation record]] proportional to the maximum depth of the
+  recursion (/it could be as bad as $\Theta(n)$/).
+
+** Worst-case partitioning
+
+  The worst case behavior for quicksort occurs when the partitioning produces
+  one subproblem with $n-1$ elements and one with $0$ elements. The partitioning
+  costs $\Theta(n)$ time. Let's assume that this unbalanced partitioning arises
+  in each recursive call. Since the recursive call on an array of size $0$ just
+  returns without doing anything, $T(0)=\Theta(1)$, and the recurrence for the
+  running time is:
+
+  $$
+  T(n)=T(n-1)+T(0)+\Theta(n)=T(n-1)+\Theta(n)
+  $$
+
+  By summing the costs incurred at each level of the recursion, we obtain an
+  [[id:af17d470-01a1-42b6-9077-0d2ced3b0d76][arithmetic series]]. This is done by expanding the recurrence using
+  [[id:27fc3d17-89af-44e9-a534-7ac11d320e9b][substitution]]:
+
+  \begin{align*}
+    T(n) &= T(n-1)+\Theta(n) \\
+         &= T(n-2)+\Theta(n-1)+\Theta(n) \\
+         &= T(n-3)+\Theta(n-2)+\Theta(n-1)+\Theta(n) \\
+         &= \ldots \\
+         &= T(0)+\ldots+\Theta(n-1)+\Theta(n) \\
+  \end{align*}
+
+  that is:
+
+  $$
+  \Theta\left(\sum_{k=1}^nk\right)=
+  \Theta\left(\sum_{k=1}^{n}\frac{n(n+1)}{2}\right)=\Theta(n^2)
+  $$
+
+  Thus, if the partitioning is *maximally unbalanced* at *every recursive level* of
+  the algorithm, the running time is $\Theta(n^2)$. Such worst-case occurs when
+  the input array is already sorted.
+
+** Best-case partitioning
+
+  In the most even possible split, $\proc{Partition}$ produces two subinstances,
+  each of size no more than $\frac{n}{2}$, since one is of size:
+
+  $$
+  \lfloor\frac{n-1}{2}\rfloor\leq\frac{n}{2}
+  $$
+
+  and one of size:
+
+  $$
+  \lceil\frac{n-1}{2}\rceil-1\leq\frac{n}{2}
+  $$
+
+  In this case, quicksort runs much faster. An upper bound on the running time
+  can then be described by the recurrence:
+
+  $$
+  2T\left(\frac{n}{2}\right)+\Theta(n)
+  $$
+
+  which by *case#2* of the [[id:542ada63-07f3-4d9c-82e0-fb47d9f51c1b][master theorem]] has solution $\Theta(n\lg n)$. Thus, if
+  the partitioning is equally balanced at every level of recursion, an
+  asymptotically faster algorithm results.
+
+** But what is really an unbalanced partitioning?
+
+  The average-case running time of quicksort is *much closer to the best case*
+  than to the worst case. By appreciating how the balance of the partitioning
+  affects the recurrence describing the running time, it can be understood why.
+
+  Suppose, for example, that the partitioning algorithm always produces a 9-to-1
+  proportional split, which at first blush *seems quite unbalanced*. The following
+  recurrence is then obtained:
+
+  $$
+  T(n)=T\left(\frac{9}{10}n\right)+T\left(\frac{n}{10}\right)+\Theta(n)
+  $$
+
+  on the running time of quicksort. The recursion tree for this recurrence is
+  shown below:
+
+  #+caption: Recursion tree for quicksort with a 9-to-1 split partition.
+  #+name fig:9-to-1-recursion-tree
+  #+attr_org :align center
+
+  [[/home/fuck/zk/pics/clrs/9-to-1-recursion-tree.png]]
+
+  Every level of the tree has cost $n$, until the recursion *bottoms out* in a
+  base case at depth $\log_{10}n=\Theta(\lg n)$, and then the levels have cost
+  at most $n$. The recursion terminates at depth
+  $\log_{\frac{10}{9}}n=\Theta(\lg n)$. Thus with a 9-to-1 proportional split at
+  every level of recursion, which *intuitively seems highly unbalanced*, quicksort
+  runs in $O(n\lg n)$ time (/i.e. asymptotically the same as if the split were
+  right in the middle/). Indeed, even a 99-to-1 split yields an $O(\lg n)$
+  running time.
+
+  The running time is therefore $O(n\lg n)$ whenever the split has *constant
+  proportionality*. The ratio of the split affects only the constant hidden in
+  the $O\text{-notation}$.
+
+** The average case
+
+  To develop a clear notion of the *expected behavior* of quicksort, we must
+  assume something about *how its inputs are distributed*. Because quicksort
+  determines the sorted order using only *comparisons between input elements*, its
+  behavior depends on the relative ordering of the values in the array elements
+  given as the input.
+
+  When quicksort runs on a random input array, the partitioning is highly
+  unlikely to happen in the same way at every level:
+
+  #+caption: (a) A "bad" (root level) and a "good" (level one) partitioning.
+  #+caption: (b) A "good" partitioning.
+  #+name: fig:bad-good-splits
+  #+attr_org :align center
+
+  [[/home/fuck/zk/pics/clrs/bad-goog-splits.png]]
+
+  it is expected that some of the splits will be reasonably well balanced and
+  that some will be fairly unbalanced. In the average case, $\proc{Partition}$
+  produces a *mix of "good" and "bad" splits*. In a recursion tree for an average
+  case execution, the good and bad splits are distributed randomly throughout
+  the tree. Suppose for the sake of intuition that the good and the bad splits
+  *alternate levels* in the tree, and that the good splits are *best-case* splits
+  and that the bad splits are *worst-case* splits, like in the figure showed
+  before.
+
+  The *combination of bad and good splits* has a combined cost of $\Theta(n)$,
+  thus, the running time of quicksort, when levels alternate between good and
+  bad splits, is *like the running time for good splits* alone: still $O(n\lg n)$,
+  but with a slightly larger constant hidden by the $O\text{-notation}$!
+
+** Granting the best performace with pivot randomization
+
+  In exploring the average-case behavior of quicksort, we have assumed that all
+  *permutations* of the input numbers are *equally likely*. This assumption does *not
+  always* hold, however, judicious *randomization* can sometimes be *added to an
+  algorithm* to obtain *good expected running time*. Instead of always using $A[r]$
+  as the pivot, a randomized version *randomly* chooses the pivot from the
+  subarray $A[p:r]$, where each element in $A[p:r]$ has an equal [[id:64dc56ed-0624-4748-8b87-6f5f780dea82][probability]] of
+  being chosen. It then exchanges that element with $A[r]$ before partitioning.
+
+  Because the pivot is chosen randomly, we expect the split of the input array
+  to be *reasonably well balanced* on *average*. The randomized version of
+  $\proc{Partition}$ would be:
+
+  \begin{codebox}
+  \Procname{$\proc{Randomized-Partition}(A, p, r)$}
+  \li $i = \proc{Random}(p, r)$
+  \li exchange $A[r]$ with $A[i]$
+  \li \Return $\proc{Partition}(A, p, r)$
+  \end{codebox}
+
+  and the randomized version of $\proc{Quicksort}$ would be:
+
+  \begin{codebox}
+  \Procname{$\proc{Randomized-Quicksort}(A, p, r)$}
+  \li \If $p < r$
+  \li   \Then $q = \proc{Randomized-Partition}(A, p, r)$
+  \li         $\proc{Randomized-Quicksort}(A, p, q-1)$
+  \li         $\proc{Randomized-Quicksort}(A, q+1, r)$
+        \End
+  \end{codebox}

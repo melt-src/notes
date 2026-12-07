@@ -1,0 +1,112 @@
+:PROPERTIES:
+:ID: c91550bd-55cd-4037-8339-c491e97275d3
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: problema-torte-sacher
+#+author: melt
+#+filetags: :uni:
+
+*** Il problema delle torte Sacher
+
+  Si immagini una pasticceria che prepara ogni giorno 3 torte Sacher. In base
+  all'analisi delle vendite passate, è noto che:
+
+  + il 20% dei giorni nessun cliente richiede una Sacher;
+  + il 30% dei giorni un solo cliente richiede una Sacher;
+  + il 35% dei giorni due clienti richiedono una Sacher;
+  + nei restanti giorni, tre o più clienti richiedono una Sacher.
+
+  Sia $X$ la variabile aleatoria discreta che rappresenta il /numero di torte
+  Sacher invendute/ a fine giornata. Per costruzione, l'insieme dei valori
+  assunti dalla variabile aleatoria è:
+
+  #+begin_latex
+
+  $$
+  X(\Omega) = \{0, 1, 2, 3\}
+  $$
+
+  #+end_latex
+
+  Si noti che il numero di torte invendute è funzione della richiesta dei
+  clienti.  Se la richiesta è superiore o uguale al numero di torte prodotte, il
+  numero di torte invendute sarà nullo:
+
+  #+begin_latex
+
+  \begin{align*}
+  &\rho_X(3) = P(X=3) = P(\text{0 clienti}) = 0,2 \\
+  &\rho_X(2) = P(X=2) = P(\text{1 cliente}) = 0,3 \\
+  &\rho_X(1) = P(X=1) = P(\text{2 clienti}) = 0,35 \\
+  \end{align*}
+
+ #+end_latex
+
+  Resta da determinare $\rho_X(0)$, ovvero la probabilità che non rimangano torte
+  invendute. Sfruttando la proprietà fondamentale per cui la somma delle densità
+  su tutto lo spazio dei valori deve essere unitaria:
+
+  #+begin_latex
+
+  $$
+  \rho_X(0) + \rho_X(1) + \rho_X(2) + \rho_X(3) = 1
+  $$
+
+  #+end_latex
+
+  da cui si ricava:
+
+  #+begin_latex
+
+  $$
+  \rho_X(0) = 1 - 0,35 - 0,3 - 0,2 = 0,15 = 15\%
+  $$
+
+  #+end_latex
+
+  Una volta nota la densità discreta $\rho_X$, è possibile calcolare la
+  probabilità di eventi più complessi. Ci si chieda, ad esempio, quale sia la
+  probabilità $q$ che il /numero di torte invendute sia pari/. Sia:
+
+  #+begin_latex
+
+  $$
+  B = \{x \in X(\Omega) : x \text{ è pari}\} = \{0, 2\}
+  $$
+
+  #+end_latex
+
+  l'insieme dei valori di interesse. L'evento desiderato è $\{X \in B\}$,
+  ovvero:
+
+  #+begin_latex
+
+  $$
+  \{X=0\} \cup \{X=2\}
+  $$
+
+  #+end_latex
+
+  Poiché gli eventi sono disgiunti, si ha:
+
+  #+begin_latex
+
+  $$
+  q = P(X \in \{0, 2\}) = \sum_{x_i \in \{0, 2\}} \rho_X(x_i)
+  $$
+
+  #+end_latex
+
+  Sostituendo i valori precedentemente calcolati:
+
+  #+begin_latex
+
+  $$
+  q = \rho_X(0) + \rho_X(2) = 0,15 + 0,3 = 0,45 = 45\%
+  $$
+
+  #+end_latex
+
+  Si osservi come la conoscenza della densità discreta sia sufficiente
+  a caratterizzare l'esperimento, permettendo di ignorare la natura fisica degli
+  esiti (i clienti o le torte) per operare esclusivamente su basi numeriche.

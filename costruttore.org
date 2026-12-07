@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 1bd473c6-11cc-4e73-8252-5bd42aebbf21
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: costruttori
+#+author: melt
+#+filetags: :uni:

@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: b75f7c53-cc59-4d80-8807-d3e509d3fa95
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: recursione-tree-method
+#+author: melt
+#+filetags: :uni:

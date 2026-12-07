@@ -1,0 +1,110 @@
+:PROPERTIES:
+:ID: 0b1d2970-7f7c-4ebc-a686-81854a040981
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: asymptotic-notation
+#+author: melt
+#+filetags: :uni:
+
+* What's asymptotic notation
+
+  The *order of growth* of the *running time* of an algorithm gives a simple way to
+  characterize the algorithm's *efficiency* and also allows to *compare it* with
+  alternative algorithms. Once the input size $n$ becomes large enough, [[id:7cafbe2e-0bd2-46e7-bad2-53684a55e64d][merge
+  sort]], with its $\Theta(n\lg n)$ *worst-case* running time, beats [[id:a1cb875d-44cd-47c1-baf1-5fcf965e07e2][insertion sort]],
+  whose worst-case running time is $\Theta(n^2)$. Although it is sometimes
+  possible to determine the exact running time of an algorithm, the *extra
+  precision* is rarely worth the effort for computing it.
+
+  For large enough inputs, the *multiplicatve* constants and *lower-order* terms of
+  an exact running time are *dominated* by the effects of the *input size*
+  itself. In fact, when looking at input sizes large enogh to make *relevant* only
+  the *order of growth* of the running time, it is the *asymptotic efficiency* of an
+  algorithm that is being studied. That means the *concern* is *how* the *running
+  time increases* with the input *in the limit*, as the size of the input *increases
+  without bound*. Usually, an algorithm that is *asymptotically more efficient* is
+  the *best choice* for all but *very small* inputs.
+
+* $O$ notation
+
+  $O\text{-notation}$ characterizes an *upper bound* on the asymptotic behavior of
+  a function. In other words, it says that a function grows *no faster* than a
+  certain *rate*, based on the *highest-order* term. For example, given the
+  function (precisely the [[id:6be13deb-fa54-47d7-a88e-571659deb097][succession]]):
+
+  $$
+  f(n)=7n^3+100n^2+20n^6
+  $$
+
+  its higher-order term is:
+
+  $$
+  7n^3
+  $$
+
+  and so it can be said that this function's *grow rate* is:
+
+  $$
+  n^3
+  $$
+
+  Because this function grows *no faster* than $n^3$ it can be said it is:
+
+  $$
+  O(n^3)
+  $$
+
+  But also $O(n^4)$ and, more generally, it is:
+
+  $$
+  O(n^c)\text{, }\forall c\geq3
+  $$
+
+** $o$ notation
+
+
+
+* $\Omega$ notation
+
+  $\Omega\text{-notation}$ characterizes a *lower bound* on the asymptotic
+  behavior of a function. In other words, it says that a function grows *at least
+  as fast* as a certain *rate*, based on the *highest-order* term. For example, given
+  the function (precisely the [[id:6be13deb-fa54-47d7-a88e-571659deb097][succession]]):
+
+  $$
+  f(n)=7n^3+100n^2+20n^6
+  $$
+
+  Because this function grows *at least as fast* as $n^3$ it can be said it is:
+
+  $$
+  \Omega(n^3)
+  $$
+
+  But also $\Omega(n^2)$ and, more generally, it is:
+
+  $$
+  \Omega(n^c)\text{, }\forall c\leq3
+  $$
+
+** $\omega$ notation
+
+
+
+* $\Theta$ notation
+
+  $\Theta\text{-notation}$ characterizes a *tight bound* on the asymptotic
+  behavior of a function. It says that a function grows *precisely* at a certain
+  rate, based on the *highest-order* term. Put it another way,
+  $\Theta\text{-notation}$ characterizes the rate of growth of the function to
+  within a constant factor from
+
+* Asymptotic notation and running times
+
+
+
+* Asymptotic notation in equations and inequalities
+
+
+
+** Comparing functions

@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: 59669036-2abc-4a85-86de-0f9bfb24b5e8
+:CREATED: [2025-09-29 Tue 01:00]
+:BOOK_TITLE: Reti di Calcolatori e Internet - J. Kurose, K. Ross
+:END:
+#+title: reti
+#+author: melt
+#+filetags: :uni:index:

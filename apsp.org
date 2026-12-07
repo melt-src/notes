@@ -1,0 +1,41 @@
+:PROPERTIES:
+:ID: c046fe27-c17f-494a-8aab-d71b328124d7
+:CREATED: [2026-12-07 Mon 18:43]
+:END:
+#+title: apsp
+#+author: melt
+#+filetags: :uni:
+
+* Il problema All-pairs Shortest Path
+
+  *All-pairs Shortest Path* (/i.e. il cammino più breve per ogni coppia/) è un
+  problema che ha per *input* un [[id:362c7203-1fca-400a-800b-97a7fed3ef82][DAG]] (/i.e. Directed Acyclic Graph/)
+  pesato da una funzione $w:E\rightarrow \mathbb{R}^+$:
+
+  #+begin_latex
+
+  $$
+  G=\langle V,E,w \rangle
+  $$
+
+  #+end_latex
+
+  L'output del problema APSP è il *costo* del cammino minimo che
+  collega ciascuna coppia di vertici calcolabile nel grafo. Sia:
+
+  #+begin_latex
+
+  $$\pi_{ij}=\langle v_1,\ldots,v_k \rangle$$
+
+  #+end_latex
+
+  , un cammino che collega il vertice $i=v_1$ al vertice $j=v_k$, il suo costo è
+  la somma dei pesi di ciascuno dei $k-1$ archi che ne fanno parte:
+
+  #+begin_latex
+
+  $$
+  C(\pi_{ij})=\sum_{1\leq t<k} w(v_t,v_{t+1})
+  $$
+
+  #+end_latex

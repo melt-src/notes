@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 782381c3-e1df-404b-9d80-8b35c957b959
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: heapsort
+#+author: melt
+#+filetags: :uni:

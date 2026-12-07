@@ -1,0 +1,185 @@
+:PROPERTIES:
+:ID: 2954b2ba-e8a2-472f-9123-52756ac5474a
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: algebra-relazionale
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è l'algebra relazionale
+
+  I linguaggi per la specifica delle operazioni di [[id:64fc029d-af96-4220-8236-7b6ecc66084d][interrogazione]] e
+  [[id:9eadf45f-42fe-4082-9259-21ec4d2eaf13][aggiornamento]] dei dati sono un componente essenziale delle basi di dati; e in
+  quanto tali meritano una trattazione formale dedicata. Un *aggiornamento*, ad
+  esempio, può essere visto come una [[id:8a7e6b26-9789-44c3-b1c5-2044c076224a][funzione]] che, data un'*istanza* di base di
+  dati, restituisce un'altra istanza di base di dati, sullo *stesso
+  schema*. Un'*interrogazione* (/i.e. query/) è anch'essa una funzione che riceve
+  un'istanza di basi di dati in input, e restituisce, invece, una [[id:e55047f1-c43f-4ecf-b16c-5e8c3b905dfa][relazione]] su
+  un dato schema. Esistono quindi aspetti *comuni* a interrogazioni e
+  aggiornamenti, che consistono nell'esigenza di esprimere funzioni definite sul
+  dominio delle istanze di una base di dati.
+
+  L'algebra relazionale è dunque un linguaggio procedurale, basato su concetti
+  di tipo algebrico. Pur essendo sintatticamente distante dai linguaggi
+  implementati dai [[id:57485b19-4626-4cd3-8649-5f59c74a086a][DBMS]], l'algebra relazionale permette di esprimere complesse
+  operazioni di aggiornamento e di interrogazione in maniera formale.
+
+* Gli operatori dell'algebra relazionale
+
+** Unione, intersezione, differenza
+
+  Le relazioni sono *insiemi*, dunque ha senso definire su di esse gli operatori
+  insiemistici di *unione*, *differenza* e *intersezione*; bisogna però prestare
+  attenzione al fatto che una relazione non è genericamente un *insieme di tuple*,
+  ma un insieme di *tuple omogenee* (/i.e. definite sugli stessi
+  attributi/). Perciò, pur potendosi definire gli operatori in questione su
+  qualunque coppia di relazioni, *non ha senso* (/dal punto di vista del modello
+  relazionale/) definirli con riferimento a insiemi di *tuple eterogenee*, e quindi
+  a relazioni con *schemi diversi*; in effetti un insieme di tuple eterogenee non
+  è nemmeno considerabile una relazione.
+
+  Pertanto, in algebra relazionale, sono considerate *ammissibili* solo
+  applicazioni degli operatori di unione, differenza e intersezione a operandi
+  con gli *stessi attributi*. Per il resto, gli operatori in questione si
+  comportano come le loro controparti generiche. Ad esempio, date le relazioni:
+
+  #+begin_latex
+
+  \begin{table}[h]
+  \centering
+  \textsc{Laureati}\\[4pt]
+  \begin{tabular}{|c|c|c|}
+  \hline
+  \text{Matricola} & \text{Cognome} & \text{Età} \\
+  \hline
+  7274 & \text{Rossi} & 37 \\
+  7432 & \text{Neri}  & 39 \\
+  9824 & \text{Verdi} & 38 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  #+end_latex
+
+  #+begin_latex
+
+  \begin{table}[h]
+  \centering
+  \textsc{Dirigenti}\\[4pt]
+  \begin{tabular}{|c|c|c|}
+  \hline
+  \text{Matricola} & \text{Cognome} & \text{Età} \\
+  \hline
+  9297 & \text{Neri}  & 56 \\
+  7432 & \text{Neri}  & 39 \\
+  9824 & \text{Verdi} & 38 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  #+end_latex
+
+  Alcune tra le possibili operazioni insiemistiche sono:
+
+  #+begin_latex
+
+  \begin{table}[h]
+  \centering
+  \textsc{Laureati} $\cup$ \textsc{Dirigenti}\\[4pt]
+  \begin{tabular}{|c|c|c|}
+  \hline
+  \text{Matricola} & \text{Cognome} & \text{Età} \\
+  \hline
+  7274 & \text{Rossi} & 37 \\
+  7432 & \text{Neri}  & 39 \\
+  9824 & \text{Verdi} & 38 \\
+  9297 & \text{Neri}  & 56 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  #+end_latex
+
+  #+begin_latex
+
+  \begin{table}[h]
+  \centering
+  \textsc{Laureati} $\cap$ \textsc{Dirigenti}\\[4pt]
+  \begin{tabular}{|c|c|c|}
+  \hline
+  \text{Matricola} & \text{Cognome} & \text{Età} \\
+  \hline
+  7432 & \text{Neri}  & 39 \\
+  9824 & \text{Verdi} & 38 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  #+end_latex
+
+  #+begin_latex
+
+  \begin{table}[h]
+  \centering
+  \textsc{Laureati} $-$ \textsc{Dirigenti}\\[4pt]
+  \begin{tabular}{|c|c|c|}
+  \hline
+  \text{Matricola} & \text{Cognome} & \text{Età} \\
+  \hline
+  7274 & \text{Rossi} & 37 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  #+end_latex
+
+** Ridenominazione
+
+  La limitazione apportata agli operatori insiemistici introduce una notevole
+  rigidità concettuale; ad esempio, potrebbe sembrare sensato eseguire sulle
+  seguenti relazioni una sorta di unione, al fine di ottenere tutte le coppie
+  "genitore-figlio" note alla base di datim ma ciò non è possibile, perché
+  l'attributo che intuitivamente corrispone a =genitore=, si chiama =padre= in una
+  relazione e =madre= nell'altra:
+
+  #+begin_latex
+
+  \begin{table}[h]
+  \centering
+  \textsc{Paternità}\\[4pt]
+  \begin{tabular}{|c|c|}
+  \hline
+  \text{Padre} & \text{Figlio} \\
+  \hline
+  \text{Adamo}  & \text{Caino}   \\
+  \text{Adamo}  & \text{Abele}   \\
+  \text{Abramo} & \text{Isacco}  \\
+  \text{Abramo} & \text{Ismaele} \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  #+end_latex
+
+  #+begin_latex
+
+  \begin{table}[h]
+  \centering
+  \textsc{Maternità}\\[4pt]
+  \begin{tabular}{|c|c|}
+  \hline
+  \text{Madre} & \text{Figlio} \\
+  \hline
+  \text{Eva}  & \text{Caino}   \\
+  \text{Eva}  & \text{Set}     \\
+  \text{Sara} & \text{Isacco}  \\
+  \text{Agar} & \text{Ismaele} \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  #+end_latex
+
+  Per risolvere questo problema di nomenclatura, è possibile ricorrere
+  all'operatore di *ridenominazione*, che ha come unico obiettivo proprio quello
+  di rinominare gli attributi, adattandoli alle necessità.

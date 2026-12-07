@@ -1,0 +1,116 @@
+:PROPERTIES:
+:ID: e2391620-0c60-49dc-8edf-643aa9131011
+:CREATED: [2025-09-29 Tue 01:00]
+:END:
+#+title: subprograms
+#+author: melt
+#+filetags: :uni:
+
+* What's a subprogram
+
+  There are *two fundamental abstractions* facilities that can be included in a
+  programming language: *process abstraction* and [[id:0ad047ae-54aa-41a2-af3c-5e73f72de92f][data abstraction]]. Since *data*
+  *abstraction* needs its own discussion, we introduce only the concept of
+  *process abstraction implementation*, or *subprogram* in this node.
+
+  Subprograms are the fundamental building blocks of programs and are therefore
+  among the most important concepts in programming language design. A subprogram
+  is an /explicitly-reusable collection of instructions/. The reusability feature
+  of subprograms allows savings in memory usage and coding time, along with
+  program robustness and correctness (*DRY - Don't Repeat Yourself*
+  principle).
+
+  Such *reuse is an abstraction* itself, for the details of the subprogram's
+  computation are replaced in a program by a statement that *calls the
+  subprogram*.
+
+  A subprogram can be also formally defined as a *parameterized computation*.
+
+* General subprogram characteristics
+
+  All kinds of subprograms, except coroutines, have the following
+  characteristics:
+
+    + Each subprogram has a *single entry point*.
+
+    + The *calling* program unit is *suspendend* during the execution
+      of the called subprogram.
+
+    + Control always *returns to the caller*.
+
+** Basic definitions
+
+  A *subprogram definition* describes the *interface* to and the *actions* of the
+  subprogram. A subprogram *call* is the explicit request that a specific
+  subprogram be executed. A subprogram is said to be *active* if, after having
+  been called, it has begun execution but has not yet completed that execution.
+  *Functions* and *procedures* are two distinct kinds of subprogram.
+
+*** Header
+
+  A subprogram *header*, which is the first part of the definition, serves several
+  purposes. First it specifies that the following syntactic unit is a subprogram
+  definition of some particular kind (/e.g. some languages allow for both/
+  /functions and procedures/). If the header is not anonimous, the header *provides*
+  *a name* for the subprogram, and it may specify a *list of parameters*. Few
+  subprogram header example follow:
+
+  #+begin_src c
+    int adder(int a, int b);
+  #+end_src
+
+  #+begin_src java
+    public int adder(int a, int b)
+  #+end_src
+
+  #+begin_src ruby
+    def adder(a, b)
+  #+end_src
+
+  #+begin_src python
+    def adder(a: int, b: int) -> int:
+  #+end_src
+
+  #+begin_src common-lisp
+    (defun adder (a b)
+  #+end_src
+
+*** Body
+
+  A subprogram's *body* defines its *actions*. In the C-based languages the body of
+  a subprogram is delimited by braces, in someother (/e.g like Python/) a
+  subprogram's body is delimited by indentation, in some other (/e.g like Ruby/)
+  and *end* statement terminates the *body*.
+
+  Python subprogram headers are *executable*. When a *def statement* is executed, it
+  assigns the given name to the given function body. Until a function’s def has
+  been executed, the function *cannot be called*. Few subprogram body examples
+  follow:
+
+  #+begin_src c
+    int adder(int a, int b) {
+        return a + b;
+    }
+  #+end_src
+
+  #+begin_src ruby
+    def adder(a, b)
+        a + b
+    end
+  #+end_src
+
+  #+begin_src python
+    def adder(a: int, b: int) -> int:
+        return a + b
+  #+end_src
+
+*** Profile or Signature
+
+  A subprogram's *parameter profile* (/or signature/) contains the *number*, *order*,
+  and *types* of its [[id:e37668b4-4179-480b-8b94-fe4e86fa5b87][formal parameters]].
+
+*** Protocol
+
+  A subprogram's *protocol* is its *signature* along with (/if its a function/) its
+  *return type* In languages in which subprograms have types, those types are
+  defined by the subprogram’s protocol.

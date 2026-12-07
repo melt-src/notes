@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: ac1cc59b-bb01-4dbd-9462-a915bd5605f2
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: arrays
+#+author: melt
+#+filetags: :uni:

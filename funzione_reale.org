@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 8b806f38-9ef2-415a-90a0-6a3f67c3ea57
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: funzione-reale
+#+author: melt
+#+filetags: :uni:

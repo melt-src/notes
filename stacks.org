@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: b98aafa0-15f8-419c-92e0-4894cc6138a8
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: stacks
+#+author: melt
+#+filetags: :uni:

@@ -1,0 +1,401 @@
+:PROPERTIES:
+:ID: 4a6bf656-3b49-441a-8277-a572e40f59c6
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: va-binomiale
+#+author: melt
+#+filetags: :uni:
+
+* Variabili aleatorie Binomiali
+
+  Si immagini di condurre un esperimento aleatorio costituito da *prove ripetute
+  e indipendenti*, dove ciascuna prova può avere due soli esiti: *successo*,
+  *insuccesso*, con una probabilità di successo fissata. Siano dunque:
+
+  * $n\in\mathbb{N}$: il numero di prove
+  * $p\in[0,1]$ la probabilità di successo
+
+  allora la [[id:6f4db9b1-37af-4e6a-b82f-89aee27eb6e5][variabile aleatoria discreta]] $X$ che restituisce il numero di
+  *successi* che si verificano nelle $n$ prove è detta variabile *binomiale* di
+  parametri $n$ e $p$, e si indica:
+
+  #+begin_latex
+
+  $$
+  X\sim\text{Bin}(n,p)
+  $$
+
+  #+end_latex
+
+  si noti che per $n=1$ si tratta di una variabile di [[id:909efed7-41c1-482d-a2de-90b39043db83][Bernoulli]]; in effetti si
+  può immaginare una variabile binomiale come un esperimento di Bernoulli
+  ripetuto $n$ volte (/tali esperimenti aleatori sono noti come processi di
+  Bernoulli/). Una variabile binomiale $X$ è rappresentabile come la somma:
+
+  #+begin_latex
+
+  $$
+  X\sim\text{Bin}(n,p)=\sum_{i=1}^nX_i
+  $$
+
+  #+end_latex
+
+  dove:
+
+  #+begin_latex
+
+\[X_i\sim\text{Be}(p)=\begin{cases}1&\text{se l'i-esima prova ha successo}\\0&\text{altrimenti}\]
+
+  #+end_latex
+
+** Densità discreta
+
+  La densità discreta di una variabile binomiale si calcola:
+
+  #+begin_latex
+
+  $$
+  \rho_X(k)=P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}
+  $$
+
+  #+end_latex
+
+  graficamente, questa mostra come la massa di probabilità si distribuisca sui
+  valori discreti $k \in \{0, 1, \ldots, n\}$:
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar, axis lines=left,
+      ymin=0, ymax=0.35,
+      width=8cm, height=5cm,
+      bar width=2pt,
+      title={$X \sim \text{Bin}(6, 0.5)$},
+      xlabel={$k$}, ylabel={$\rho_X(k)$},
+      xtick={0,1,2,3,4,5,6}
+    ]
+      \addplot[color=red, fill=red] coordinates {
+        (0,0.016) (1,0.094) (2,0.234) (3,0.312) (4,0.234) (5,0.094) (6,0.016)
+      };
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex
+
+*** Natura algebrica della densità discreta binomiale
+
+  Nella funzione che descrive la densità discreta di una variabile binomiale, il
+  fattore:
+
+  #+begin_latex
+
+  $$
+  p^k (1-p)^{n-k}
+  $$
+
+  #+end_latex
+
+  rappresenta la probabilità che *una specifica sequenza* di $n$ risultati
+  contenga esattamente $k$ successi. È possibile mostrare la natura del termine
+  in questione con un esempio simile alla rappresentazione, illustrata prima, di
+  una variabile binomiale come sommatoria di variabili di Bernoulli. In questo
+  caso però, si immagini una sequenza di variabili di Bernoulli che
+  rappresentano istante diverse della stessa prova (/nel contesto di un
+  esperimento aleatorio/):
+
+  #+begin_latex
+
+  $$
+  \langle X_1,\ldots,X_n \rangle
+  $$
+
+  #+end_latex
+
+  ora, si immagini di calcolare la probabilità che una specifica sequenza di $n$
+  prove e $k$ successi si verifichi, si prenda in esempio la sequenza:
+
+  #+begin_latex
+
+  $$
+  E=\{ \{X_1=0\}\cap\{X_2=1\}\cap\{X_3=0\}\cap\{X_4=1\}\cap\{X_5=1\}\cap\{X_6=1\} \}
+  $$
+
+  #+end_latex
+
+  si ha, trattandosi di [[id:07cef27f-3aae-481f-9fbe-2397acee8ea6][eventi indipendenti]]:
+
+  #+begin_latex
+
+  \begin{align*}
+  &P(E)= \\
+  &=P(\{X_1=0\}\cap\{X_2=1\}\cap\{X_3=0\}\cap\{X_4=1\}\cap\{X_5=1\}\cap\{X_6=0\}) \\
+  &=P(X_1=0)\cdot P(X_2=1)\cdot P(X_3=0)\cdot P(X_4=1)\cdot P(X_5=1)\cdot P(X_6=0) \\
+  &=(1-p)\cdot p \cdot (1-p) \cdot p \cdot p \cdot p \\
+  &=p^4(1 - p)^2 \\
+  \end{align*}
+
+  #+end_latex
+
+  il termine risultante, per le $n=6$ prove, e i $k=4$ successi, $(n-k)=2$
+  insuccessi, di questo esempio è esattamente generalizzabile al termine
+  presente nella formula della distribuzione. Nonostante questa non sia una
+  dimostrazione informale (/che si rivelerrebbe assai più impegnativa/), consente
+  di illustrare efficacemente la natura algebrica di questo termine della
+  formula. Si può motivare in maniera simile la natura degli altri due termini:
+
+  Il termine $\binom{n}{k}$, ovvero il *coefficiente binomiale*, rappresenta il
+  numero di tutte le possibili [[id:a794f20b-e18c-43e6-bb3a-6701f9604337][combinazioni]] di lunghezza $n$ che contengono
+  esattamente $k$ successi. Riprendendo l'esempio in esame (/con $n=6$ e $k=4$/),
+  la sequenza $E$ analizzata era solo *una* delle tante possibili. Esistono
+  infatti molte altre sequenze che soddisfano la condizione "4 successi su 6
+  prove", come ad esempio:
+
+  #+begin_latex
+
+  $$
+  E' = \{ \{X_1=1\}\cap\{X_2=1\}\cap\{X_3=1\}\cap\{X_4=1\}\cap\{X_5=0\}\cap\{X_6=0\} \}
+  $$
+
+  #+end_latex
+
+  È immediato verificare che $P(E) = P(E')$, poiché il prodotto delle
+  probabilità non cambia al variare dell'ordine dei fattori.  Allora, per
+  l'[[id:64dc56ed-0624-4748-8b87-6f5f780dea82][assioma dell'additività]], la probabilità totale dell'evento $\{X=k\}$ è la
+  somma delle probabilità di tutte le sequenze favorevoli. Trattandosi di
+  probabilità tutte identiche, la somma si semplifica in un prodotto:
+
+  #+begin_latex
+
+  $$
+  P(X=k) = \underbrace{\binom{n}{k}}_{\text{numero di sequenze}} \cdot \underbrace{p^k(1-p)^{n-k}}_{\text{probabilità di ogni sequenza}}
+  $$
+
+  #+end_latex
+
+  Questo spiega come la distribuzione binomiale non sia altro che la
+  generalizzazione della probabilità di una sequenza di Bernoulli, "liberata"
+  dal vincolo dell'ordine dei risultati.>
+
+** Valore atteso
+
+  Il valore atteso di una variabile Binomiale, per quanto detto sopra, non è
+  altro che la somma del valore atteso di ciascuna delle variabili di Bernoulli
+  di cui è costituita:
+
+  #+begin_latex
+
+  $$
+  E[X]=np
+  $$
+
+  #+end_latex
+
+  si mostra facilmente:
+
+  #+begin_latex
+
+  $$
+  E[X]=\sum_{i=1}^n E[X_i]
+  $$
+
+  #+end_latex
+
+** Varianza
+
+  Anche in questo caso, per la natura di una Binomiale e le proprietà della
+  varianza, si ha varianza:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X]=np(1-p)
+  $$
+
+  #+end_latex
+
+  poiché:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X]=\sum_{i=1}^n \text{Var}[X_i]
+  $$
+
+  #+end_latex
+
+** Funzione di ripartizione
+
+  La funzione di ripartizione di una variabile binomiale misura la probabilità
+  accumulata di ottenere al più $x$ successi nelle $n$ prove:
+
+  #+begin_latex
+
+  $$
+  F_X(x) = P(X \leq x) = \sum_{k=0}^{\lfloor x \rfloor} \binom{n}{k} p^k (1-p)^{n-k}
+  $$
+
+  #+end_latex
+
+  più precisamente, la funzione è definita a tratti su tutto l'asse reale $\mathbb{R}$:
+
+  #+begin_latex
+
+  \[
+  F_X(x) = \begin{cases}
+  0 & \text{se } x < 0 \\
+  \displaystyle \sum_{k=0}^{\lfloor x \rfloor} \binom{n}{k} p^k (1-p)^{n-k} & \text{se } 0 \le x < n \\
+  1 & \text{se } x \ge n
+  \end{cases}
+  \]
+
+  #+end_latex
+
+** Esempio applicativo: composizione di una famiglia
+
+  Si consideri una coppia con due figli e si definisca la variabile aleatoria $X$
+  come il /numero di figli maschi/. Si ha spazio campionario:
+
+  #+begin_latex
+
+  $$
+  \Omega = \{FF, FM, MF, MM\}
+  $$
+
+  #+end_latex
+
+  , assumendo che la nascita di un maschio o di una femmina sia equiprobabile,
+  con probabilità fissata $p = 1/2$, si ha [[id:6f4db9b1-37af-4e6a-b82f-89aee27eb6e5][densità discreta]]:
+
+  #+begin_latex
+
+  \begin{align*}
+  &\rho_X(0) = \frac{1}{4} \\
+  &\rho_X(1) = \frac{1}{2} \\
+  &\rho_X(2) = \frac{1}{4}
+  \end{align*}
+
+  #+end_latex
+
+  Non è sorprendente osservare che $X$ segua una legge binomiale di parametri
+  $n=2$ e $p=1/2$, indicata come:
+
+  #+begin_latex
+
+  $$
+  X \sim \text{Bin}\left(2,\frac{1}{2}\right)
+  $$
+
+  #+end_latex
+
+  Infatti, si può interpretare $X$ come il numero di "successi" (/i.e. nella
+  ricerca di un figlio maschio/) in $n=2$ prove ripetute e Scomponendo $X$ in
+  variabili di Bernoulli componenti $X = X_1 + X_2$:
+
+  #+begin_latex
+
+  \[
+  X_i = \begin{cases} 1 & \text{se l'} i\text{-esimo figlio è maschio} \\ 0 & \text{altrimenti} \end{cases}
+  \]
+
+  #+end_latex
+
+  Dove $X_1, X_2 \sim \text{Be}\left(\frac{1}{2}\right)$ sono indipendenti. La
+  distribuzione si calcola:
+
+  #+begin_latex
+
+  $$
+  \rho_X(k) = \binom{2}{k} \left(\frac{1}{2}\right)^k \left(\frac{1}{2}\right)^{2-k} = \frac{2}{k!(2-k)!} \cdot \frac{1}{2^2} = \frac{1}{2} \cdot \frac{1}{k!(2-k)!}
+  $$
+
+  #+end_latex
+
+  I valori ottenuti combaciano esattamente con quelli calcolati empiricamente:
+
+  * Per $k=0$ e $k=2$: $\rho_X(0) = \rho_X(2) = \frac{1}{2} \cdot \frac{1}{2} = 1/4$
+  * Per $k=1$: $\rho_X(1) = \frac{1}{2} \cdot \frac{1}{1} = 1/2$
+
+  Sfruttando le proprietà note per la distribuzione binomiale, il calcolo dei
+  momenti risulta immediato:
+
+  + *Valore atteso*: $E[X] = n \cdot p = 2 \cdot \frac{1}{2} = 1$
+  + *Varianza*: $\text{Var}[X] = n \cdot p(1-p) = 2 \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{2}$
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar,
+      ymin=0, ymax=0.6,
+      xmin=-0.5, xmax=2.5,
+      xtick={0,1,2},
+      ylabel={$\rho_X(k)$},
+      xlabel={$k$},
+      width=7cm, height=5cm,
+      bar width=2pt,
+      axis lines=left
+    ]
+      \addplot[color=red, fill=red, thick] coordinates {(0,0.25) (1,0.5) (2,0.25)};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex
+
+  La "forma" della distribuzione binomiale dipende fortemente dai suoi
+  parametri.  Al variare di $p$, la distribuzione può mostrare simmetria o una
+  marcata asimmetria. Quando la probabilità di successo è equilibrata, la
+  distribuzione risulta centrata sul valore atteso $E[X] = n/2$.
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar, axis lines=left,
+      ymin=0, ymax=0.35,
+      width=8cm, height=5cm,
+      bar width=2pt,
+      title={$X \sim \text{Bin}(10, 0.5)$},
+      xlabel={$k$}, ylabel={$\rho_X(k)$},
+      xtick={0,1,2,3,4,5,6,7,8,9,10}
+    ]
+      \addplot[color=red, fill=red] coordinates {
+        (0,0.001) (1,0.010) (2,0.044) (3,0.117) (4,0.205) (5,0.246)
+        (6,0.205) (7,0.117) (8,0.044) (9,0.010) (10,0.001)
+      };
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex
+
+  Con una probabilità di successo elevata, la massa di probabilità si "accumula"
+  verso l'estremo destro del supporto (valori di $k$ elevati).
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar, axis lines=left,
+      ymin=0, ymax=0.35,
+      width=8cm, height=5cm,
+      bar width=2pt,
+      title={$Y \sim \text{Bin}(10, 0.8)$},
+      xlabel={$k$}, ylabel={$\rho_Y(k)$},
+      xtick={0,1,2,3,4,5,6,7,8,9,10}
+    ]
+      \addplot[color=red, fill=red] coordinates {
+        (0,0.000) (1,0.000) (2,0.000) (3,0.001) (4,0.006) (5,0.026)
+        (6,0.088) (7,0.201) (8,0.302) (9,0.268) (10,0.107)
+      };
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex

@@ -1,0 +1,239 @@
+:PROPERTIES:
+:ID: ca3dba31-a9e7-489b-848d-30749ad4d500
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: sintesi-probabilistica
+#+author: melt
+#+filetags: :uni:
+
+* Valore atteso
+
+  Sia $X$ una [[id:f9225f80-9974-44fa-98d5-149017f93193][variabile aleatoria]], $E[X]$ si defisce *valore atteso*:
+
+** Variabili aleatorie discrete
+
+  Nel caso di una [[id:6f4db9b1-37af-4e6a-b82f-89aee27eb6e5][variabili aleatorie discrete]] che *assume una quantità finita
+  di valori*:
+
+  #+begin_latex
+
+  $$
+  E[X]=\sum_{i=1}^nx_i\cdot\rho_X(x_i)
+  $$
+
+  #+end_latex
+
+  il valore atteso rappresenta la *somma dei valori* assunti da $X$
+  "*pesati*" con le rispettive probabilità. Nel caso in cui $X$ assuma valori
+  infiniti ma numerabili, il valore atteso è definito come la [[id:af17d470-01a1-42b6-9077-0d2ced3b0d76][serie]]:
+
+  #+begin_latex
+
+  $$
+  E[X]=\sum_{i=1}^{\infty} x_i\cdot\rho_X(x_i)
+  $$
+
+  #+end_latex
+
+  , purché questa *converga assolutamente*:
+
+  #+begin_latex
+
+  $$
+  \sum_{i=1}^{\infty} |x_i|\cdot\rho_X(x_i)<\infty
+  $$
+
+  #+end_latex
+
+** Variabili aleatorie assolutamente continue
+
+  Nel caso di una [[id:da10820e-0eb7-4d64-9d8e-20795a7128cc][variabile aleatoria assolutamente continua]], data la sua
+  funzione di densità $f_X(x)$, il valore atteso è definito tramite l'operatore
+  [[id:2037aab7-284b-46e2-b4b6-5dd90ac031e7][integrale]]:
+
+  #+begin_latex
+
+  $$
+  E[X] = \int_{-\infty}^{+\infty} x \cdot f_X(x) \, dx
+  $$
+
+  #+end_latex
+
+  Si noti che la struttura logica ricalca esattamente quella del caso discreto,
+  sostituendo la densità discreta $\rho_X$ con la densità continua $f_X$ e la
+  sommatoria con l'integrale.
+
+** Interpretazione frequentista e geometrica del valore atteso
+
+  Il valore atteso non è necessariamente un valore $x_i$ assunto da una
+  variabile aleatoria $X$. Un interpretazione (/frequentista/) del valore
+  medio può essere avanzata a partire da una supposizione. Si supponga dunque di
+  condurre un'esperimento aleatorio, il cui spazio campionario è rappresentato
+  da $\Omega$, inoltre:
+
+  + si supponga di condurre tale esperimento un numero elevato di volte
+    $N\gg1$.
+  + sia $X:\Omega\rightarrow\mathbb{R}$ una variabile aleatoria sull'esperimento.
+  + siano $X_1,\ldots,X_N$ le istanze di $X$ per ciascun istanza
+    dell'esperimento.
+
+  Allora, con grande probabilità, per la [[id:68184c91-3619-472f-9164-31da12b82245][legge dei grandi numeri]]:
+
+  #+begin_latex
+
+  $$
+  \frac{X_1+\ldots+X_N}{N}\eqsim E[X]
+  $$
+
+  #+end_latex
+
+  Ad esempio, ripetendo un numero elevato di volte il lancio di un dado regoalre
+  a sei facce, definendo $X$ l'esito del lancio e indicando con $X_1,\ldots,X_N$
+  le istanze di $X$ per ciascun istanza del lancio, si ottiene circa:
+
+  #+begin_latex
+
+  $$
+  \frac{X_1+\ldots+X_N}{N}\eqsim 3.5
+  $$
+
+  #+end_latex
+
+  Secondo un'interpretazione più "*geometrica*" l valore atteso $E[X]$ rappresenta
+  il *baricentro* dei valori $x_i$ assunti dalla variabile aleatoria $X$, pesati
+  con le rispettive probabilità.
+
+** Proprietà del valore atteso
+
+  Per ogni variabile aleatoria $X$, valgono le proprietà algebriche, per ogni
+  *costante* $c$:
+
+  #+begin_latex
+
+  \begin{align*}
+  &E[X+c]=E[X]+c\\
+  &E[cX]=c\cdot E[X]\\
+  \end{align*}
+
+  #+end_latex
+
+  Se $X$ e $Y$ sono due variabili aleatorie (/che dipendono entrambe dallo
+  stesso esperimento aleatorio/), allora:
+
+  #+begin_latex
+
+  $$
+  E[X+Y]=E[X]+E[Y]
+  $$
+
+  #+end_latex
+
+  Si dice che il *valore atteso* è un *operatore lineare*. Inoltre, ogni costante
+  $c\in\mathbb{R}$ può essere vista come una variabile aleatoria "*degenere*"
+  $X=c$. In tal caso:
+
+  #+begin_latex
+
+  $$
+  (X=c)\rightarrow (E[X]=c)
+  $$
+
+  #+end_latex
+
+  ancora, si ha:
+
+  #+begin_latex
+
+  $$
+  (X\geq0)\rightarrow(E[X]\geq0)
+  $$
+
+  #+end_latex
+
+  e infine, la *formula di trasferimento*:
+
+*** Formula di trasferimento
+
+  Sia $f:\mathbb{R}\rightarrow \mathbb{R}$ una funzione reale, e sia:
+
+  #+begin_latex
+
+   $$
+   f(X)=f\circ X
+   $$
+
+  #+end_latex
+
+  una funzione composta di una variabile aleatoria, il valore atteso si
+  definisce:
+
+  #+begin_latex
+
+  $$
+  E[f(X)]=\sum_{i=1}^n f(x_i)\cdot \rho_X(x_i)
+  $$
+
+  #+end_latex
+
+  in particolare si nota:
+
+  #+begin_latex
+
+  $$
+  E[X^2]=\sum_{i=1}^n x_i^2\cdot\rho_X(x_i)
+  $$
+
+  #+end_latex
+
+  queste proprietà fanno si che il valore atteso possa essere calcolato *senza
+  conoscere la distribuzione di probabilità*.
+
+  Si consideri, ad esempio, il calcolo del valore atteso della somma dei
+  punteggi ottenuti lanciando 10 dadi regolari a sei facce. Determinare la
+  densità discreta della somma $S$ risulterebbe un compito estremamente oneroso,
+  poiché richiederebbe di calcolare la probabilità per ogni possibile punteggio
+  (/da 10 a 60/) analizzando oltre 60 milioni di [[id:a794f20b-e18c-43e6-bb3a-6701f9604337][combinazioni]] ($6^{10}$).
+
+  Tuttavia, sfruttando la *linearità del valore atteso*, è possibile scomporre il
+  problema definendo 10 variabili aleatorie $X_1, \dots, X_{10}$, dove ogni
+  $X_i$ rappresenta l'esito del singolo lancio dell'i-esimo dado. Definendo la
+  variabile somma come:
+
+  #+begin_latex
+
+  $$
+  S = X_1 + X_2 + \dots + X_{10}
+  $$
+
+  #+end_latex
+
+  , il suo valore atteso può essere calcolato semplicemente sommando i singoli
+  valori medi (/già noti/):
+
+  #+begin_latex
+
+  $$
+  E[S] = E[X_1 + \cdots + X_{10}] = E[X_1] + \cdots + E[X_{10}] = 10\cdot3.5=35
+  $$
+
+  #+end_latex
+
+  Nel caso di variabili assolutamente continue, la formula si esprime come:
+
+  #+begin_latex
+
+  $$
+  E[g(X)] = \int_{-\infty}^{+\infty} g(x) \cdot f_X(x) \, dx
+  $$
+
+  #+end_latex
+
+  In particolare, il *momento secondo* $E[X^2]$ si calcola come:
+
+  #+begin_latex
+
+  $$
+  E[X^2] = \int_{-\infty}^{+\infty} x^2 \cdot f_X(x) \, dx
+  $$
+
+  #+end_latex

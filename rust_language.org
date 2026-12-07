@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: 8d7d526d-478f-4845-9897-c09ecb6c4928
+:CREATED: [2026-07-25 Sat 01:16]
+:BOOK_TITLE: The Rust Programming Language - S. Klabnik, C. Nichols
+:END:
+#+title: rust-language
+#+author: melt
+#+filetags: :uni:index:

@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: 1b0942cf-09c7-4854-9569-d61ccb336e1c
+:CREATED: [2026-03-01 Tue 02:00]
+:BOOK_TITLE: Distributed Systems - Tanenbaum
+:END:
+#+title: distributed-systems
+#+author: melt
+#+filetags: :uni:index:

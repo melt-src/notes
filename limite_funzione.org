@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: d22867aa-9aab-4c0c-8f9c-efcf2da22d2e
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: limite
+#+author: melt
+#+filetags: :uni:

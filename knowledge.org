@@ -1,0 +1,125 @@
+:PROPERTIES:
+:ID: 31f610a2-477f-4464-a262-cfe2404756b0
+:CREATED: [2026-07-25 Sat 01:08]
+:END:
+#+title: knowledge
+#+author: melt
+#+filetags: :uni:source:
+
+* Dreams
+
+  [[id:947ffe5d-e75f-4f99-8c17-82fe190ca665][Dream reports.]]
+
+* Uni
+
+  Notes from computer science courses and textbooks.
+
+** Research works and papers
+
+  [[id:ea52b8a5-e1df-4ed0-a826-7bc08ba51f60][The good meal problem]]
+  [[id:87077940-f736-4490-953d-0f5b3acea1d7][The good meal problem (draft)]]
+
+** Math
+
+*** Calculus
+
+  [[id:d1a94811-ba63-4efd-a9d4-257c13efd224][Basic calculus]]
+  [[id:294ed5ff-4c41-4641-9a3c-70f77b794aae][Multivariable calculus]]
+  [[id:3ff0aa35-d3bb-4693-ad7c-a6c0b6dd8aff][Statistic analysis, probabilistic calculus]]
+
+*** Algebra
+
+  [[id:61f1b7d3-f7d2-44cf-8181-1b972f592f1a][Linear algebra]]
+  [[id:2954b2ba-e8a2-472f-9123-52756ac5474a][Relational algebra]]
+  [[id:dad62964-0c98-488f-9eb1-b5b98710e920][Boolean algebra]]
+
+*** Phisycs
+
+  [[id:77e4f2b5-de11-4359-90d3-669ad40f6ab2][Basic phisycs]]
+
+*** Geometry
+
+  [[id:061584ec-ed82-47a5-a648-7dceeaa8130f][Analytic geometry]]
+  [[id:20805098-9ad2-44a8-9b7f-e706743cceb1][Euclidean geometry]]
+
+** Programming
+
+*** Theory of programming languages
+
+  [[id:6a62eca4-8ef5-4601-8b0d-8a57edd04a6f][Concept of programming languages]]
+  [[id:f7784742-8e87-4970-b55c-334a9acc04a5][Structure and interpretation of computer programs]]
+
+*** Imperative programming
+
+  [[id:31fe378e-900f-4003-8a10-55ab170cae9d][The C programming language]]
+  [[id:b0513efe-7ba3-4aa1-b66a-4defff1e2332][The Java programming language]]
+  [[id:8d7d526d-478f-4845-9897-c09ecb6c4928][The Rust programming language]]
+
+*** Functional programming
+
+  [[id:0fa4652a-7ea8-4e44-a4cf-e34afcb4759d][The Lisp programming language(s)]]
+
+*** Logic programming
+
+  [[id:cce11f77-02c8-4662-b61b-be84977c450d][The Prolog programming language]]
+
+** Theory of computation
+
+  [[id:29abe22d-6241-46c9-a18c-bcb3b4a8dd83][Introduction to computer science]]
+  [[id:34a1eb51-539b-4cfd-9f3a-3c75e0f8440d][Algorithms and Data Structures]]
+  [[id:311f8e92-6c0d-4bfb-9393-d5bd291aaf57][Automata, languages and computation]]
+  [[id:9f9db8a4-a54d-4592-a7a8-a95d6c1ed675][Ricerca Operativa]]
+
+** Image processing
+
+  [[id:c76621ad-7006-4be5-af9a-5225cffa32ba][Image Processing]]
+
+** Computer engeneering, operative systems
+
+  [[id:3a5a030c-160f-490b-bb20-9fdaad6325b7][Computer architecture]]
+  [[id:59669036-2abc-4a85-86de-0f9bfb24b5e8][Computer networks]]
+  [[id:5a192c11-d414-46e6-a00b-9dc613ed7479][Operative systems]]
+  [[id:1b0942cf-09c7-4854-9569-d61ccb336e1c][Distributed systems]]
+
+** Software engeneering
+
+  [[id:0edabbe3-40bf-4b72-859e-e3b04c98190a][Object Oriented analysis and design]]
+
+** Artificial Intelligence and Data Science
+
+  [[id:297ca49a-4375-4401-99a2-0fac85ee5171][Introduzione all'Intelligenza Artificiale]]
+  [[id:438a7da5-2dff-4c0d-b57d-d71661d25677][Introduction to databases]]
+  [[id:45afb9d5-2d38-4ce3-b658-4866727d84d0][The R programming language]]
+
+
+* Scraps
+
+  Random annotations about anything, like scraps of paper lying around on a
+  desk:
+
+  [[id:4a3aa59a-6f74-43c8-bfe4-008b24d58561][Lista della spesa]]
+  [[id:6b2a3c2c-225d-4db8-93c5-67271014995a][Posti da vedere a Cefalonia con Dru]]
+  [[id:97237091-183c-4078-82ff-86052fcbded6][Soldi che devo]]
+  [[id:bafd4764-7cfe-403d-b1a4-96ceba3e1dd2][Specifiche di hardware da riciclare]]
+  [[id:758db44d-8786-4b71-acbf-ee63276867e8][Miglioramenti da apportare al sistema]]
+  [[id:22b33f9c-f006-4554-8942-d380b7d55add][Report sui tempi di avvio del sistema]]
+  [[id:55346806-ce9b-4819-8e3f-43d8c8e359c7][Test sulla banda del WiFi di casa di Avellino]]
+
+** Manuals
+
+  Simplified and verbose manuals for software, libraries and other things:
+
+  [[id:eb94e591-dee9-43ba-990b-6c3d2a2fc5e9][bluetoothctl]]
+  [[id:0abde85d-37b7-4558-b293-9a4e3686a601][Cambiare macchinetta Dru]]
+  [[id:0627d634-fe7d-4794-9654-37bb56f20b98][Configurazione di Emacs per Termux]]
+  [[id:9412453b-8460-45f3-9d08-23535238bde1][Configurazione mbsync e mu4e]]
+  [[id:9202da8e-c2fc-4276-b42a-4306c62c84db][Cose per la montagna]]
+  [[id:5ff39984-4213-4e2c-ab0b-67a1e02ec6b1][nmcli]]
+  [[id:e489534a-edd1-4782-92ca-1a954e847a40][pass]]
+  [[id:eee8d04e-fb66-4cdc-91e3-368038df797c][systemctl]]
+
+** Recipes
+
+  Recipes and meal preparation:
+
+  [[id:8903884b-5260-4664-90f3-deb9db78bac8][Orata al forno]]

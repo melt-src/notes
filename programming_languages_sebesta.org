@@ -1,0 +1,77 @@
+:PROPERTIES:
+:ID: 6a62eca4-8ef5-4601-8b0d-8a57edd04a6f
+:CREATED: [2025-09-29 Tue 01:00]
+:BOOK_TITLE: Concepts of Programming Languages - Robert W. Sebesta
+:END:
+#+title: programming-languages-sebesta
+#+author: melt
+#+filetags: :uni:
+
+* Preliminaries
+
+
+
+* Evolution of the Major Programming Languages
+
+  [[id:a3cb7062-1e4a-4347-a358-2b516e21da3a][computers-evolution]]
+
+* Describing Syntax and Semantics
+
+
+
+* Lexical and Syntax Analysis
+
+
+
+* Names, Bindings, Scopes
+
+  [[id:0593bcf9-6965-42b6-a01e-eca6d90af083][variables]]
+  [[id:b8997932-9ab9-4d25-bfc4-e3bd2ff6ac48][binding]]
+  [[id:b5a51a3f-e294-41fc-81be-501c8617cc9d][scope]]
+
+* Data Types
+
+  [[id:b9066a32-7759-4b97-a976-0d7cd458636d][data-types]]
+  [[id:d034b2b7-71fc-472d-b02c-d23652417f62][record-and-tuple-types]]
+
+* Expressions and Assignment Statements
+
+
+
+* Statement-Level Control Structures
+
+
+
+* Subprograms
+
+  [[id:e2391620-0c60-49dc-8edf-643aa9131011][subprograms]]
+  [[id:02c30cd2-ca2b-427d-848e-84efd466479b][procedures-functions-methods]]
+  [[id:1ce55229-1e20-48e8-89fc-2a8fb22b96c9][local-referencing-environment]]
+
+* Implementing Subprograms
+
+  [[id:e37668b4-4179-480b-8b94-fe4e86fa5b87][how-subprograms-access-data]]
+  [[id:52bbdc8b-1a82-4930-8ae1-0a1470ac8d52][parameter-passing]]
+  [[id:97ba5775-6187-4bc5-8e49-ab8062485bab][activation-records]]
+
+* Abstract Data Types and Encapsulation Constructs
+
+  [[id:0ad047ae-54aa-41a2-af3c-5e73f72de92f][abstract-data-types]]
+
+* Support for Object-Oriented Programming
+
+
+
+* Concurrency
+
+
+
+* Exception Handling and Event Handling
+
+
+
+* Functional Programming Languages
+
+
+
+* Logic Programming Languages

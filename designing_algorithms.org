@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 339498c8-d6e9-44ba-8644-123ae6d1ae62
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: designing-algorithms
+#+author: melt
+#+filetags: :uni:

@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 79a650e4-1647-43dc-99ee-f227efa88d57
+:CREATED: [2026-10-09 Fri 19:14]
+:END:
+#+title: sistema-lineare
+#+author: melt
+#+filetags: :uni:

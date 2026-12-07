@@ -1,0 +1,122 @@
+:PROPERTIES:
+:ID: 542ada63-07f3-4d9c-82e0-fb47d9f51c1b
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: master-method
+#+author: melt
+#+filetags: :uni:
+
+* The master method for solving recurrences
+
+  The master method provides a "*cookbook*" method for solving algorithmic
+  recurrences of the form:
+
+  $$
+  T(n)=aT(n/b)+f(n)
+  $$
+
+  where $a$ and $b$ are constants. This form models [[id:c06cbd17-794f-4c1f-bb2d-7a7c6662a612][divide-et-impera]]
+  algorithms. We call $f(n)$ a *driving function*, and we call a recurrence of
+  this general form a *master recurrence*. A master recurrence *describes the*
+  *running time* of a divide-et-impera algorithm divides a problem of size $n$
+  into $a$ subproblems, each of size $\frac{n}{b}<n$ . The algorithm solves the
+  $a$ subproblems recursively, each in $T(n/b)$ time. The driving function
+  $f(n)$ *encompasses* the *cost of dividing the problem* before the recursion, as
+  well as the *cost of combining* the results of the recursive solutions to
+  subproblems. No matter *how the arguments are rounded up or down* to the nearest
+  integer, the [[id:0b1d2970-7f7c-4ebc-a686-81854a040981][asymptotic]] bounds that it provides remain the same.
+
+** The master theorem
+
+  The master method depends upon the following theorem, structured in three
+  cases:
+
+  #+caption: Master Theorem
+  #+begin_quote
+  Let $a>0$ and $b>1$ be constants, and let $f(n)$ be a *driving function* that is
+  defined and nonnegative on all sufficiently large reals. Define the recurrence
+  $T(n)$ on $n\in\mathbb{N}$ by:
+
+$$
+  T(n)=aT(n/b)+f(n)
+  $$
+
+  where $aT(\frac{n}{b})$ actually means:
+
+  $$
+  a'T(\lfloor\frac{n}{b}\rfloor) +a''T(\lceil\frac{n}{b}\rceil)
+  $$
+
+  for some constants $a',a''\geq0$ satifying $a=a'+a''$. Then the asymptotic
+  behavior of $T(n)$ can be characterized as follows:
+
+  *Case#1*:
+
+  $$
+  \exists\varepsilon.(\varepsilon > 0 \land f(n) = O(n^{\log_ba-\varepsilon}))
+  \rightarrow (T(n)=\Theta(n^{\log_ba}))
+  $$
+
+  *Case#2*:
+
+  $$
+  \exists k.(k\geq0 \land f(n) = \Theta(n^{\log_ba}\lg^kn))
+  \rightarrow
+  (T(n)=\Theta(n^{\log_ba}\lg^{k+1}n))
+  $$
+
+  *Case#3*:
+
+  If there exists a constant $\varepsilon>0$ such that:
+
+  $$
+  f(n)=\Omega(n^{\log_ba+\varepsilon})
+  $$
+
+  and if $f(n)$ additionally satifies the *regularity condition*:
+
+  $$
+  a \cdot f(\frac{n}{b}) \leq c \cdot f(n)
+  $$
+
+  for some constant $c<1$ and all sufficiently large $n$, then:
+
+  $$
+  T(n)=\Theta(f(n))
+  $$
+  #+end_quote
+
+*** Informally interpreting the master theorem
+
+  The function $n^{\log_ba}$ is called the *watershed function* because its
+  asymptotic influence on computational cost's growth "branches" the theorem in
+  the three cases. In each of said cases, we compare the *driving function* $f(n)$
+  to the *watershed function*.
+
+  Intuitively, if the *watershed function grows *asymptotically faster* than the
+  driving function, then *Case#1* applies. If the two functions grow at nearly the
+  *same asymptotic rate*, then *Case#2* applies. If the *watershed function* grows
+  *asymptotically slower* than the driving function, then the *Case#3* applies.
+
+  In *Case#1*, not only must the watershed function grow asymptotically faster
+  than the driving function, it must grow *polynomially* faster (/i.e. by at least/
+  /a factor of $\Theta(n^{\varepsilon})$ for some constant $\varepsilon>0$/).
+
+  In *Case#2*, the watershed and driving functions grow at nearly the same
+  asymptotic rate. More specifically, the driving function grows faster than the
+  watershed by a factor of $\Theta(\lg^kn)$, where $k\geq0$. The master theorem
+  says that we tack on an extra $\lg n$ factor to $f(n)$, yielding the solution
+  $T(n)=\Theta(n^{\log_ba}\lg^{k+1}n)$. In practice, the most common situation
+  for this case occurs when $k=0$, in which case the watershed and driving
+  functions have the exact same asymptotic growth, and the solution is
+  $T(n)=\Theta(n^{\log_ba}\lg n)$.
+
+  *Case#3* mirrors Case#1. Not only must the driving function grow asymptotically
+  faster than the watershed function, it must grow *polynomially* faster (/i.e. by
+  at least/ /a factor of $\Theta(n^{\varepsilon})$ for some constant $\varepsilon>0$/).
+
+  Moreover, the driving function must satisfy the *regularity
+  condition*. This condition is is *satisfied by most* of the polynomially bounded
+  functions that *you’re likely to encounter* when applying this case. The
+  regularity condition *might not be satisfied* if the driving function *grows*
+  *slowly in local areas*, yet relatively *quickly overall*.

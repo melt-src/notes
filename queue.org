@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: ed9f2acd-c5d6-4fef-8580-5b3e3a481c72
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: queues
+#+author: melt
+#+filetags: :uni:

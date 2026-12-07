@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: 45afb9d5-2d38-4ce3-b658-4866727d84d0
+:CREATED: [2026-07-25 Sat 01:24]
+:BOOK_TITLE: R Tutorial - C. Yau
+:END:
+#+title: r-language
+#+author: melt
+#+filetags: :uni:index:

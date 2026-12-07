@@ -1,0 +1,226 @@
+:PROPERTIES:
+:ID: c0bf687b-0657-46c4-8283-8d73ae73e27f
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: va-poisson
+#+author: melt
+#+filetags: :uni:
+
+* Variabili aleatorie di Poisson
+
+  Si immagini di condurre un esperimento aleatorio in un intervallo *continuo* di
+  tempo o di spazio, e di voler quantificare il numero di *successi*
+  nell'intervallo data una *frequenza* fissata. Ad esempio:
+
+  * il numero di accessi a una pagina web in un'ora.
+  * il numero di nati in un ospedale in una giornata.
+  * il numero di clienti in un ufficio postale in una mattina.
+
+  allora la [[id:6f4db9b1-37af-4e6a-b82f-89aee27eb6e5][variabile aleatoria discreta]] $X$ che restituisce il numero di
+  successi in un intervallo continuo, con frequenza $\lambda$, è detta variabile
+  di *Poisson* di parametro $\lambda \in (0, \infty)$ assume i valori in:
+
+  #+begin_latex
+
+  $$
+  X(\Omega) = \mathbb{N}_0 = \{0, 1, 2, \ldots\}
+  $$
+
+  #+end_latex
+
+  e si indica con la notazione:
+
+  #+begin_latex
+
+  $$
+  X \sim \text{Pois}(\lambda)
+  $$
+
+  #+end_latex
+
+** Densità discreta
+
+  La densità discreta si calcola, per $k\in\mathbb{N}_0$, come:
+
+  #+begin_latex
+
+  $$
+  \rho_X(k) = P(X=k) = e^{-\lambda} \frac{\lambda^k}{k!}
+  $$
+
+  #+end_latex
+
+  Dal punto di vista grafico, la forma della distribuzione cambia in modo molto
+  evidente al variare di $\lambda$ (/i.e. la frequenza/). Se lambda è "*piccolo*",
+  la probabilità si concentra vicino allo zero. Se lambda è "*grande*", la
+  probabilità tende ad accumularsi più lontana dallo zero: il grafico perde la
+  sua asimmetria e assume una forma progressivamente sempre più simmetrica,
+  simile alla classica forma a [[id:d81906da-d0b6-4229-b7e3-8a54dd87bfe8][campana]].
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar, axis lines=left,
+      ymin=0, ymax=0.25,
+      xmin=-0.5, xmax=8.5,
+      width=8.5cm, height=5cm,
+      bar width=2pt,
+      title={$X \sim \text{Pois}(3)$},
+      xlabel={$k$}, ylabel={$\rho_X(k)$},
+      xtick={0,1,2,3,4,5,6,7,8}
+    ]
+      \addplot[color=red, fill=red] coordinates {
+        (0,0.050) (1,0.149) (2,0.224) (3,0.224) (4,0.168) (5,0.101) (6,0.050) (7,0.022) (8,0.008)
+      };
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex
+
+*** Natura algebrica della densità discreta di poisson
+
+  È possibile motivare algebricamente la coerenza di tale distribuzione tramite
+  lo sviluppo [[id:68b84198-5111-4eb2-aa12-b095eb5ed5d6][di Taylor]] della funzione esponenziale:
+
+  #+begin_latex
+
+  $$
+  e^x = \sum_{k=0}^{\infty} \frac{x^k}{k!} \implies \sum_{k=0}^{\infty} \rho_X(k) = e^{-\lambda} \sum_{k=0}^{\infty} \frac{\lambda^k}{k!} = e^{-\lambda} \cdot e^{\lambda} = 1
+  $$
+
+  #+end_latex
+
+  Inoltre, la distribuzione di Poisson può essere vista come un opportuno *limite
+  di una variabile binomiale* $Y \sim \text{Bin}(n, p)$ quando $n \to \infty$ e
+  $p \to 0$, mantenendo costante il prodotto $np = \lambda$:
+
+  #+begin_latex
+
+  $$
+  P(Y=k) = \binom{n}{k} p^k (1-p)^{n-k} \simeq e^{-np} \frac{(np)^k}{k!} = P(X=k)
+  $$
+
+  #+end_latex
+
+** Valore atteso
+
+  Il [[id:ca3dba31-a9e7-489b-848d-30749ad4d500][valore atteso]] di una variabile di Poisson coincide con il suo parametro
+  $\lambda$:
+
+  #+begin_latex
+
+  $$
+  E[X] = \lambda
+  $$
+
+  #+end_latex
+
+  Coerentemente con quanto osservato nel limite della [[id:4a6bf656-3b49-441a-8277-a572e40f59c6][Binomiale]], dove
+  $E[Y] = np$, per la Poisson si ha $E[X] = \lambda = np$.
+
+** Varianza
+
+  Analogamente, la [[id:c78b2a1e-6ba6-497e-8c0b-bff2aacddcc7][varianza]] di una variabile di Poisson è pari a:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X] = \lambda
+  $$
+
+  #+end_latex
+
+  Si noti che nel limite per $p \to 0$ della varianza binomiale $np(1-p)$, il
+  termine $(1-p)$ tende a $1$, rendendo $\text{Var}[X] \simeq np = \lambda$.
+
+** Funzione di ripartizione
+
+  La [[id:26be83d7-9779-45db-8f3d-58790f54ac78][funzione di ripartizione]] $F_X(x)$ di una variabile di Poisson rappresenta
+  la probabilità accumulata che si verifichino al più $x$ eventi nell'intervallo
+  considerato:
+
+  #+begin_latex
+
+  $$
+  F_X(x) = P(X \leq x) = \sum_{k=0}^{\lfloor x \rfloor} e^{-\lambda} \frac{\lambda^k}{k!}
+  $$
+
+  #+end_latex
+
+  più precisamente, la funzione è definita a tratti per ogni valore reale $x \in
+  \mathbb{R}$:
+
+  #+begin_latex
+
+  \[
+  F_X(x) = \begin{cases}
+  0 & \text{se } x < 0 \\
+  \displaystyle \sum_{k=0}^{\lfloor x \rfloor} e^{-\lambda} \frac{\lambda^k}{k!} & \text{se } x \ge 0
+  \end{cases}
+  \]
+
+  #+end_latex
+
+** Esempio applicativo: nascite in un ospedale
+
+  In un ospedale nascono mediamente 2,2 bambini ogni giorno. Assumendo una
+  distribuzione di Poisson, ci si propone di calcolare la probabilità che in un
+  dato giorno non nasca nessuno e la probabilità che ne nascano più di 3.
+
+  Sia $X$ il /numero di nascite nel giorno in esame/. Assumiamo $X \sim \text{Pois}(\lambda)$.
+  Dato che $E[X] = \lambda$, per ipotesi abbiamo $\lambda = 2,2$.
+
+  Calcoliamo la probabilità che non nasca nessuno ($k=0$):
+
+  #+begin_latex
+
+  $$
+  P(X=0) = e^{-\lambda} \frac{\lambda^0}{0!} = e^{-2,2} \simeq 0,11 = 11\%
+  $$
+
+  #+end_latex
+
+  Calcoliamo ora la probabilità che nascano più di 3 bambini ($P(X>3)$). Per la
+  proprietà del complemento:
+
+  #+begin_latex
+
+  \begin{align*}
+  P(X>3) &= 1 - P(X \leq 3) \\
+  &= 1 - \left( \rho_X(0) + \rho_X(1) + \rho_X(2) + \rho_X(3) \right) \\
+  &= 1 - e^{-\lambda} \left( 1 + \lambda + \frac{\lambda^2}{2} + \frac{\lambda^3}{6} \right) \Big|_{\lambda=2,2} \simeq 0,18 = 18\%
+  \end{align*}
+
+  #+end_latex
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar,
+      axis lines=left,
+      ymin=0, ymax=0.3,
+      xmin=-0.5, xmax=8.5,
+      xtick={0,1,2,3,4,5,6,7,8},
+      ylabel={$\rho_X(k)$},
+      xlabel={$k$ (numero nascite)},
+      title={Distribuzione di Poisson con $\lambda=2,2$},
+      width=9cm, height=6cm,
+      bar width=2pt,
+    ]
+      \addplot[color=red, fill=red, thick] coordinates {
+        (0,0.1108) (1,0.2438) (2,0.2681) (3,0.1966) (4,0.1081)
+        (5,0.0476) (6,0.0174) (7,0.0055) (8,0.0015)
+      };
+      % Evidenziamo la zona P(X > 3)
+      \draw[dashed, blue, thick] (axis cs:3.5,0) -- (axis cs:3.5,0.3)
+        node[above, font=\tiny] {Soglia $P(X>3)$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex

@@ -1,0 +1,62 @@
+:PROPERTIES:
+:ID: 72f43b42-2eca-4d13-a026-f61184456c90
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: problems
+#+author: melt
+#+filetags: :uni:
+
+* Characterizing Running Times
+
+
+
+* Divide-et-Impera
+
+  [[id:ee762c06-88cc-408a-b199-18aa460baa80][has-triple]]
+
+* Heapsort
+
+
+
+* Quicksort and Mergesort
+
+
+
+* Sorting in Linear Time
+
+
+
+* Medians and Order Statistics
+
+
+
+* Data Structures
+
+** Arrays
+
+  [[id:5b3127ea-8a14-4397-8954-ced8d13833e5][linear-search]]
+  [[id:bb7a1fc6-49a4-454a-9d14-c8ead8c4ec66][sum-array]]
+  [[id:cbaa4935-d1c5-42e0-8122-ab6537eca3d9][add-binary-integers]]
+
+** Matrices
+
+
+
+** Lists
+
+  [[id:0c11eafd-c206-401d-8806-02ea90fec7d4][filter-evens]]
+
+** Stacks
+
+  [[id:351a2bbe-9145-46a2-8dea-979c9810139f][crush-four]]
+  [[id:693ba0b0-bacc-4d9e-83db-efe772813ecb][crush-duplicates]]
+
+** Queues
+
+
+
+** Trees
+
+
+
+* Graph Algorithms

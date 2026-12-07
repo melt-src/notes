@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 68184c91-3619-472f-9164-31da12b82245
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: teorema-limite-centrale
+#+author: melt
+#+filetags: :uni:
+
+* Il teorema del limite centrale

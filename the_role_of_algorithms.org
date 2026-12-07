@@ -1,0 +1,26 @@
+:PROPERTIES:
+:ID: efb501fe-1e0c-42ed-a671-0c01d53c41b5
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: the-role-of-algorithms
+#+author: melt
+#+filetags: :uni:
+
+* What's an algorithm, and why is it worth studying algoritms?
+
+  Informally, an algorithm is any well-defined *computational procedure* that
+  takes some value, or a set of values, as *input* and produces some value, or set
+  of values, as *output*, in a /finite amount of time/.
+
+  An algorithm is thus a /sequence of computational steps/ that /transform/ an
+  /input/ into an /output/.
+
+  #+begin_latex
+
+  \[
+  \text{Input} \rightarrow \boxed{\text{Algorithm}} \rightarrow \text{Output}
+  \]
+
+  #+end_latex
+
+* Algorithms as technologies

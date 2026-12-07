@@ -1,0 +1,293 @@
+% Created 2026-07-15 Wed 21:12
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+\usepackage{melt-setup}
+\author{melt}
+\date{\today}
+\title{distribuzioni-notevoli-discrete}
+\hypersetup{
+ pdfauthor={melt},
+ pdftitle={distribuzioni-notevoli-discrete},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.11)}, 
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\section{Distribuzione di probabilità}
+\label{sec:orgbd8a3e8}
+
+Si supponga, data una \href{variabili_aleatorie_introduzione.org}{variabile aleatoria}:
+
+\begin{latex}
+
+
+$$
+  X:\Omega\rightarrow\mathbb{R}
+  $$  
+\end{latex}
+
+
+definita sullo spazio di probabilità \(\langle \Omega, P\rangle\) di un
+certo esperimento aleatorio, di voler calcolare la probabilità:
+
+\begin{latex}
+
+
+$$
+  P(X\in A),\forall A\subseteq\mathbb{R}
+  $$
+\end{latex}
+
+, l'insieme di tali probabilità definisce la \textbf{distribuzione} (\emph{di probabilità})
+della variabile aleatoria \(X\):
+
+\begin{latex}
+
+
+$$
+  \mu_X:\mathbb{R}\rightarrow\mathbb{R}
+  $$
+\end{latex}
+
+come:
+
+\begin{latex}
+
+
+$$
+  \mu_X(A)=P(X\in A),\forall A\subseteq\mathbb{R}
+  $$
+\end{latex}
+
+per le \href{variabili_aleatorie_discrete.org}{variabili aleatorie discrete}, la distribuzioen di \(X\) è determinta
+dalla densità discreta \(\rho_X\):
+
+\begin{latex}
+
+
+$$
+  P(X\in A)=\sum_{x_i\in A}\rho_X(x_i)=\sum_{x_i\in A}P(X=x_i)
+  $$
+\end{latex}
+
+per tale ragione, con un abuso di notazione, per una variabile aleatoria
+discreta si può chiamare \textbf{distribuzione} (\emph{discreta}) la \textbf{densità discreta}.
+\section{Distribuzioni notevoli discrete}
+\label{sec:orgf0d6201}
+
+Esistono diverse \textbf{classi} di distribuzione discreta. Seguono alcune tra le più
+importanti.
+\subsection{Bernoulli}
+\label{sec:org85b0249}
+
+Si dice di \textbf{Bernoulli} una variabile aleatoria \(X\) che \textbf{può assumere soltanto due
+valori: 0 e 1}, ovvero:
+
+\begin{latex}
+
+
+$$
+  X\sim\text{Be}(\Omega)=\{0,1\}
+  $$
+\end{latex}
+\subsubsection{Distribuzione}
+\label{sec:org4d15c83}
+
+Sia \(p=P(X=1)\), dato che:
+
+\begin{latex}
+
+
+$$
+  \sum_{i=1}^n\rho_X(x_i)=\rho_X(0)+\rho_X(1)=1
+  $$
+\end{latex}
+
+si ottiene:
+
+\begin{latex}
+  
+\[
+\rho_X(x) = P(X=x) = \left\{ \begin{array}{ll} p & \mbox{se } x=1 \\ 1-p & \mbox{se } x=0 \end{array} \right.
+\]
+\end{latex}
+
+dunque, una variabile aleatoria discretta è una variabile di Bernoulli \textbf{se e
+solo se} la sua densità discreta è di questa forma, per \(p\in[0,1]\).
+\subsubsection{Valore atteso}
+\label{sec:org076c7ff}
+
+Il \href{sintesi_probabilistica.org}{valore atteso} di una variabile di Bernoulli è:
+
+\begin{latex}
+
+
+$$
+  E[X]=p
+  $$
+\end{latex}
+
+questo si dimostra facilmente:
+
+\begin{latex}
+
+
+$$
+  E[X]=0\cdot\rho_X(0)+1\cdot\rho_X(1)=p
+  $$
+\end{latex}
+
+inoltre:
+
+\begin{latex}
+
+
+$$
+  (X:\Omega\rightarrow\{0,1\})\rightarrow(X=X^2)\rightarrow(E[X^2]=E[X])
+  $$
+\end{latex}
+\subsubsection{Varianza}
+\label{sec:org6696791}
+
+La \href{dispersione_probabilistica.org}{varianza} di una Bernoulli è:
+
+\begin{latex}
+
+
+$$
+  \text{Var}[X]=p(1-p)
+  $$
+\end{latex}
+
+questo si dimostra facilmente:
+
+\begin{latex}
+
+
+$$
+  \text{Var}[X]=E[X^2]-E[X]^2=p-p^2
+  $$
+\end{latex}
+\subsubsection{Algebre di Boole e variabili di Bernoulli}
+\label{sec:orgd5ff448}
+
+Esiste un isomorfismo tra le operazioni \href{algebra_di_boole.org}{logiche booleane} e le operazioni
+aritmetiche sulle variabili di Bernoulli:
+
+\begin{itemize}
+\item Lo stato \(\top\) corrisponde a \(1\).
+\item Lo stato \(\bot\) corrisponde a \(0\).
+\end{itemize}
+
+Le variabili di Bernoulli permettono di "aritmetizzare" la logica:
+l'operatore \(\land\) diventa un prodotto (\(X \cdot Y\)) e l'operatore \(\neg\) diventa
+un complemento all'unità (\(1 - X\)).
+
+In questo senso, una variabile di Bernoulli non è altro che un \textbf{bit 
+probabilistico}.
+\subsection{Binomiali}
+\label{sec:org085e0ff}
+
+Si immagini di condurre un esperimento aleatorio costituito da \textbf{prove ripetute
+e indipendenti}, dove ciascuna prova può avere due soli esiti: \textbf{successo},
+\textbf{insuccesso}, con una probabilità di successo fissata. Siano:
+
+\begin{itemize}
+\item \(n\in\mathbb{N}\): il numero di prove
+\item \(p\in[0,1]\) la probabilità di successo
+\end{itemize}
+
+allora la variabile aleatoria \(X\) che restituisce il numero di \textbf{successi} che si
+verificano nelle \(n\) prove è detta variabile \textbf{binomiale} di parametri \(n\) e
+\(p\), e si indica:
+
+\begin{latex}
+
+
+$$
+  X\sim\text{Bin}(n,p)
+  $$
+\end{latex}
+
+si noti che per \(n=1\) si tratta di una variabile di Bernoulli. In effetti si
+può immaginare una variabile binomiale come un esperimento di Bernoulli
+ripetuto \(n\) volte. Di fatto una variabile binomiale \(X\) è rappresentabile
+come la somma:
+
+\begin{latex}
+
+
+$$
+  X\sim\text{Bin}(n,p)=\sum_{i=1}^nX_i
+  $$
+\end{latex}
+
+dove:
+
+\begin{latex}
+
+
+\[X_i\sim\text{Be}(p)=\begin{cases}1&\text{se l'i-esima prova ha successo}\\0&\text{altrimenti}\]
+\end{latex}
+\subsubsection{Distribuzione}
+\label{sec:org04d0e8b}
+
+La distribuzione di una variabile binomiale di calcola:
+
+\begin{latex}
+
+
+$$
+  \rho_X(k)=P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}
+  $$
+\end{latex}
+
+dove:
+
+\begin{latex}
+
+
+$$
+  p^k (1-p)^{n-k}
+  $$
+\end{latex}
+
+rappresenta la probabilità che \textbf{una specifica sequenza} di \(n\) risultati
+contenga esattamente \(k\) successi. Il termine si ricava
+
+il termine \(\binom{n}{k}\) è il \textbf{coefficiente binomiale} che conta in quanti 
+modi diversi tali successi possono combinarsi nelle \(n\) prove.
+Il prodotto rappresenta dunque la probabilità accumulata di tutte le
+sequenze che soddisfano la condizione "esattamente \(k\) successi".
+\subsubsection{Valore atteso}
+\label{sec:orga60e42b}
+
+
+
+\subsubsection{Varianza}
+\label{sec:orgfe25819}
+\subsection{Poisson}
+\label{sec:org2bbca31}
+
+
+
+\subsection{Geometriche}
+\label{sec:orgbba129a}
+\end{document}

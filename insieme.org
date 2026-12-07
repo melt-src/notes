@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 505ce295-1497-4459-a3ff-0fb6b0dcc7d0
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: insieme
+#+author: melt
+#+filetags: :uni:

@@ -1,0 +1,139 @@
+:PROPERTIES:
+:ID: c07caba1-8ad0-408b-a55d-62625fd494da
+:CREATED: [2026-10-14 Wed 08:57]
+:END:
+#+title: palindromize
+#+author: melt
+#+filetags: :uni:
+
+* Il problema Palindromize
+
+  *Palindromize* è un problema didattico definito su una [[id:a716f422-0b0c-410c-b9ae-c33c66812f15][stringa]]
+  $S_{1,n}=a_1\cdots a_n$ sull'alfabeto $\Sigma$, e consiste nel calcolare il
+  numero minimo di terminali da concatenare a $S_{1,n}$ per renderla
+  palindroma. Si ricorda che una stringa è palindroma se è generata dalla
+  [[id:6de97bec-9381-4d65-86c3-86d030d26fbd][grammatica]] $G_{\text{pal}}$:
+
+    #+begin_latex
+
+  \[G_{\text{pal}}=\begin{cases}\Sigma=\{\texttt{a},\ldots,\text{z}\}\cup\{\texttt{A},\ldots,\texttt{Z}\}\\\mathcal{V}=\{P,a\}\\\mathcal{P}=\begin{cases}P\rightarrow{\varepsilon\mid
+  a}\\P\rightarrow{aPa}\\a\rightarrow\texttt{a}\mid\ldots\mid\texttt{z}\mid\texttt{A}\mid\ldots\mid\texttt{Z}\\\end{cases}\\\mathcal{S}=P\\\end{cases}\]
+
+    #+end_latex
+
+  ad esempio, la stringa =CASA= con n = 4 può essere resa palindroma con tutte le
+  seguenti concatenazioni:
+
+  * =CASAASAC=: concatenando n = 4 terminali (/la stringa stessa al contrario/),
+  * =ACASACA=: concatenando 3 terminali,
+  * =CASAC=: concatenando 1 solo terminale.
+
+  In questo caso, la soluzione al problema è 1, per la stringa =CASAC=.
+
+** Definire la struttura della soluzione
+
+  Data una stringa $S_{1,n}$, siano $aS'b$ la sua rappresentazione in forma di
+  terminale-sottostringa-terminale, $T_{i,j}$ la stringa ottenuta rendendo S palindroma,
+  e $c_{i,j}$ la sua lunghezza.
+
+  * se $aS'b=\varepsilon$ oppure $aS'b=\sigma\in\Sigma$, la stringa è vuota oppure
+    composta da un solo terminale, per cui è già palindroma e T = S;
+
+  Se la stringa S è composta da più di un simbolo invece, questa è già
+  palindroma se e solo se si ha $a=b$ e $S'$ è palindroma. In tutti gli altri
+  casi, T si ottiene:
+
+  * concatenando: $T = S\mid a = aS'b\mid a$ e rendendo palindroma S';
+  * concatenando: $T = b\mid S = b \mid aS'b$ e rendendo palindroma S';
+
+  Approcciando in questo modo il problema, per ciascuna sottostringa S' generata
+  si genera anche un sottoproblema. La soluzione sarà quindi ottenuta costruendo
+  T, e calcolando la sua lunghezza.
+
+** Rendere ricorsivamente una stringa palindroma
+
+  Per rendere rircorsivamente una stringa palindroma, è necessario definire un
+  caso base e un passo ricorsivo:
+
+*** Caso base
+
+  I casi in cui la trasformazione di una stringa $S_{i,j}$ non richiede di
+  ricorrere ad alcun sottoproblema si verificano quando la stringa è vuota
+  $S_{i,j}=\varepsilon$ o composta da un solo simbolo $S_{i,j}=\sigma\in\Sigma$,
+  dunque quando $i\geq j$.
+
+*** Passo ricorsivo
+
+  Il passo ricorsivo si verifica per tutti gli $i>1$. In tal caso gli scenari
+  possibili sono due:
+
+  a) se $a_i=a_j$, allora:
+
+  #+begin_latex
+
+  $$
+  T_{i,j}=S_{i+1,j-1}\text{, con }c_{i,j}=S_{i+1,j-1}
+  $$
+
+  #+end_latex
+
+  perché rendere palindroma $a_iS'a_j$ è uguale a rendere palindroma S'.
+
+  b) se $a_i\neq a_j$, allora:
+
+  #+begin_latex
+
+  \[T_{(i,j)}=\begin{cases}S_{(i+1,j)}\mid a_i&\text{se } c_{i+1,j}+1\leq
+  c_{i,j-1} +1 \\ a_j\mid S_{(i,j-1)}&\text{se } c_{i,j-1} + 1\leq c_{i-1,j} + 1\end{cases}\]
+
+  #+end_latex
+
+  e quindi:
+
+  #+begin_latex
+
+  $$c_{i,j}=\min\{c_{i+1,j}, c_{i,j+1}\}+1$$
+
+  #+end_latex
+
+  Il calcolo ricorsivo richiederebbe di calcolare combinatoriamente ogni
+  possibile soluzione, scegliendo quella con la lunghezza inferiore. Con un
+  approccio bottom-up, è possibile ottimizzare notevolmente il calcolo (/che
+  altrimenti avrebbe complessità esponenziale/).
+
+** Rendere una stringa palindroma con un approccio bottom-up
+
+   #+begin_latex
+
+   \begin{codebox}
+   \Procname{\proc{Palindromize}(S,n)}
+   \li let c[0..n, 0..n] be a new matrix
+   \li
+   \li \For i \gets 0 \To n \Do
+   \li     \For j \gets 0 \To n \Do
+   \li        \If i > j \Then
+   \li            c[i,j] = 0
+              \End
+   \li        \If i = j \Then
+   \li            c[i,j] = 1
+              \End
+           \End
+   \li \End
+   \li \For i \gets 2 \To n \Do
+   \li     \For j \gets n \To 2 \Do
+   \li         \If S[i] = S[j] \Then
+   \li             c[i,j] = c[i + 1, j - 1]
+   \li         \Else
+   \li             c[i,j] = \min\{c[i + 1, j], c[i, j - 1]\}+1
+               \End
+           \End
+   \li \End
+   \li \Return c
+   \end{codebox}
+
+   #+end_latex
+
+** (Ri)costruire la soluzione
+
+  Per calcolare anche la struttura della soluzione, è sufficiente "percorrere a
+  ritroso" il calcolo dei coeffienti grazie alla matrice c:

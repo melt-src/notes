@@ -1,0 +1,143 @@
+:PROPERTIES:
+:ID: b5a51a3f-e294-41fc-81be-501c8617cc9d
+:CREATED: [2025-09-29 Tue 01:00]
+:END:
+#+title: scope
+#+author: melt
+#+filetags: :uni:
+
+* Scope
+
+  The *scope* of a variable defines the range of statements where it is visible
+  and can be accessed by its name. The rules governing scope are crucial to
+  understanding how names are resolved in a program.
+
+** Static Scope
+
+   *Static scope*, first introduced in *ALGOL 60*, is a method where the scope
+   of a variable is determined by the *physical structure* of the program's
+   text. To resolve a reference to a variable, the compiler first searches for
+   a *declaration in the current block* or subprogram. If one is not found, the
+   search *proceeds to the enclosing (or parent) scope*, and so on, until a
+   declaration is found or the outermost scope is reached. This process allows
+   a programmer to determine the scope of a variable simply by reading the
+   source code.
+
+   This nesting of scopes can lead to variables being hidden. If an inner scope
+   declares a variable with the same name as one in an outer scope, the outer
+   variable is hidden from the inner scope. Many languages, including the
+   C-based family, allow the creation of new static scopes within subprograms
+   through the use of *blocks*—compound statements that can contain their own
+   declarations.
+
+   #+begin_src c
+   void sub() {
+       int count;
+       . . .
+       while (. . .) {
+           int count;  // This declares a new 'count'
+           count++;    // This reference is to the inner 'count'
+           . . .
+       } // The inner 'count' is destroyed here
+       // Here, any reference to 'count' is to the outer one
+   }
+   #+end_src
+
+   At the broadest level is the *global scope*, which contains variables
+   visible throughout the program. The rules for global variables vary. In C, a
+   variable defined outside any function is global. In Python, globals can be
+   accessed within a function, but assigning to a name creates a local variable
+   unless the name is explicitly declared =global=.
+
+** Dynamic Scope
+
+   In contrast, *dynamic scope* is based on the *calling sequence of
+   subprograms* rather than their spatial relationship in the code. When a
+   reference to a variable is made, the search for its declaration begins in
+   the currently executing subprogram. If it's not found, the search continues
+   in the subprogram that called the current one, then its caller, and so on,
+   moving up the call stack. The main disadvantage of dynamic scoping is that
+   it makes programs far more difficult to read and reason about. The meaning
+   of a nonlocal variable reference can only be determined by tracing the
+   program's execution path. This also prevents any static (compile-time) type
+   checking for such variables. For these reasons, dynamic scoping is much less
+   common than static scoping today, though it was used in early versions of
+   Lisp.
+
+* Scope and Lifetime
+
+  It is important to understand that a variable's scope and its lifetime are
+  not the same concept, although they are often related. The lifetime of a
+  variable is a temporal concept—when it has memory allocated—while scope is a
+  spatial concept—where it can be seen in the code. A prime example of this
+  distinction is a =static= variable within a function in C or C++. This
+  variable has a lifetime that spans the entire execution of the program, but
+  its scope is limited to the function in which it is declared. It is invisible
+  to all other functions, yet its value is preserved between calls to its home
+  function.
+
+* Referencing Environments
+
+  The *referencing environment* of a statement is the complete set of all
+  variables that are visible to it. In a statically scoped language, this
+  includes the local variables plus all variables in its enclosing scopes. In a
+  dynamically scoped language, the referencing environment includes the local
+  variables plus the variables of all other subprograms that are currently on
+  the call stack.
+
+  #+begin_src c
+  void sub1() {
+      int a, b;
+      . . .   // <--- Point 1
+  }
+
+  void sub2() {
+      int b, c;
+      . . .   // <--- Point 2
+      sub1();
+  }
+
+  void main() {
+      int c, d;
+      . . .   // <--- Point 3
+      sub2();
+  }
+  #+end_src
+
+  Assuming =main= calls =sub2=, which then calls =sub1=:
+
+  - *Under Static Scoping (like C):* The referencing environment at Point 1
+    would include =a= and =b= from =sub1= and =c= and =d= from =main= (=main=
+    is the static ancestor). The variables of =sub2= would be invisible.
+
+  - *Under Dynamic Scoping:* The referencing environment at Point 1 would
+    include =a= and =b= from =sub1=, =b= and =c= from =sub2= (the caller), and
+    =c= and =d= from =main= (the caller's caller). In this case, the =b= in
+    =sub2= would hide the local =b from =sub1= for any further calls, and the
+    =c= in =sub2= hides the =c= in =main=.
+
+* Named Constants
+
+  A *named constant* is a variable whose value is bound once and cannot be
+  changed thereafter. Using named constants dramatically improves program
+  readability and modifiability by replacing "magic numbers" with a descriptive
+  name. If the value needs to be updated, only the constant's declaration needs
+  to be changed.
+
+  Languages provide different mechanisms for this, and the binding time can vary.
+
+  - In *C++*, =const= declares a named constant. The binding of its value is
+    static and happens at compile time.
+
+    #+begin_src cpp
+    const int result = 2 * width + 1;
+    #+end_src
+
+  - *Java* uses the =final= keyword. While the binding is permanent once it
+    occurs, it can be dynamic. The value of a =final= variable can be computed
+    at run time, but once assigned, it is fixed for the lifetime of the variable.
+
+  - *C#* provides two distinct options. A =const= variable is bound statically
+    at compile time to a literal value. A =readonly= variable, however, is
+    bound dynamically when its object is instantiated, allowing its value to be
+    determined at run time and potentially differ between executions.

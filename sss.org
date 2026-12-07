@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 4a219a5b-b6bf-4992-a061-8238e2b0501c
+:CREATED: [2026-11-20 Fri 19:03]
+:END:
+#+title: sss
+#+author: melt
+#+filetags: :uni:
+
+* Il problema Subset Sum

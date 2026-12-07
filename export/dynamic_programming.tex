@@ -1,0 +1,52 @@
+% Created 2026-10-11 Sun 19:26
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+\usepackage{melt-setup}
+\author{melt}
+\date{\today}
+\title{dynamic-programming}
+\hypersetup{
+ pdfauthor={melt},
+ pdftitle={dynamic-programming},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.11)}, 
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\section{Cos'è la programmazione dinamica?}
+\label{sec:org4442843}
+
+La programmazione dinamica (\emph{in maniera simile al paradigma \href{divide_et_impera.org}{divide-et-impera}}),
+risolve un problema suddividendolo in sottoproblemi e combinando le
+soluzioni. La differenza principale tra i due approcci appena citati sta nella
+natura dei sottoproblemi: i sottoproblemi computati con il paradigma
+divide-et-impera sono "disgiunti", mentre quelli computati dalla
+programmazione dinamica si "intersecamo" (\emph{in effetti, condividono
+sotto-sottoproblemi}). Un algoritmo progettato usando la programmazione
+dinamica calcola le soluzioni dei sotto-sottoproblemi una sola volta,
+conservandoli in una tabella, evitando così di doverle calcolare nuovamente
+quando richieste per risolvere i sottoproblemi.
+\subsection{Quando usare la programmazione dinamica?}
+\label{sec:org56a4641}
+
+La programmazione dinamica si usa solitamente per risolvere \textbf{problemi di
+ottimizzazione}. Tali problemi hanno spesso diverse soluzioni, e in genere se
+ne vuole scegliere una "migliore". La progettazione
+\end{document}

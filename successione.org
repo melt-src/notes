@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 6be13deb-fa54-47d7-a88e-571659deb097
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: successione
+#+author: melt
+#+filetags: :uni:

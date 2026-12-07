@@ -1,0 +1,16 @@
+:PROPERTIES:
+:ID: 294ed5ff-4c41-4641-9a3c-70f77b794aae
+:CREATED: [2026-03-01 Tue 02:00]
+:BOOK_TITLE: Analisi Matematica II - M. Bramanti, C. Pagani, S. Salsa
+:END:
+#+title: analisi-matematica-ii
+#+author: melt
+#+filetags: :uni:index:
+
+* [..]
+
+* Integrali multipli
+
+  [[id:339f3b5b-9556-4ead-a73c-facadfa76c46][Introduzione agli integrali multipli]]
+
+* [..]

@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 4c1075c6-47b3-46d7-af54-d96335d328d6
+:CREATED: [2026-11-22 Sun 15:18]
+:END:
+#+title: ai-story
+#+author: melt
+#+filetags: :uni:
+
+* Storia dell'Intelligenza Artificiale

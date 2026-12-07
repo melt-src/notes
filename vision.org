@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 852ee527-147b-467a-92b7-7c01a9fb124d
+:CREATED: [2026-10-04 Sun 19:04]
+:END:
+#+title: vision
+#+author: melt
+#+filetags: :uni:

@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: dad62964-0c98-488f-9eb1-b5b98710e920
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+TITLE: algebra-booleana
+#+AUTHOR: melt
+#+FILETAGS: :uni:

@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 825f6f19-ae1c-40e4-996e-b0bd4b9eb3a4
+:CREATED: [2026-10-10 Sat 21:22]
+:END:
+#+title: hcs
+#+author: melt
+#+filetags: :uni:
+
+* The Heaviest Common Subsequence problem

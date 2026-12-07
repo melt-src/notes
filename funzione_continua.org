@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 1dd7142d-0c78-465f-ae26-c192c601a8c4
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: continuita
+#+author: melt
+#+filetags: :uni:

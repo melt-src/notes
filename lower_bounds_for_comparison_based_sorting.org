@@ -1,0 +1,161 @@
+:PROPERTIES:
+:ID: 656d9258-f624-4c1e-83a8-bd10044ce9a5
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: lower-bounds-for-comparison-based-sorting
+#+author: melt
+#+filetags: :uni:
+
+* Is it possibile to sort in linear time?
+
+  Sorting algorithms like [[id:7cafbe2e-0bd2-46e7-bad2-53684a55e64d][mergesort]] and [[id:782381c3-e1df-404b-9d80-8b35c957b959][heapsort]] achieve the running-time upper
+  bound of $O(n\lg n)$ in the worst case, while [[id:d602c01c-05a6-477b-8d7a-ff0480d1b0ec][quicksort]] achieves it on
+  average. Moreover, for each of these algorithms, we can produce a sequence of
+  $n$ input numbers that causes the algorithm to run in $\Omega(n\lg n)$
+  time. But is it possible to achieve a better performance when sorting?
+
+  These algorithms share an interesting property: /the sorted order they
+  determine is based only on comparisons between the input elements/. Such
+  sorting algorithms are called *comparison sorts*. No *comparison-based sorting
+  algorithm* can ever achieve a *lower upper bound* than $O(n\lg n)$.
+
+  Despite this fact, algortihms which use operations *other than comparisons* to
+  determine the sorted order of an input sequence, like [[id:e524f38c-bce6-458f-9edf-e3511aac2aed][counting-sort]],
+  [[id:38134b36-9918-41ea-8a1c-9fa82ba4eea5][radix-sort]] and [[id:19262f29-30ce-4bc4-8c12-b90e91707b12][bucket-sort]] that sun in *linear time* on *certain inputs*.
+
+* Why the best comparison sorts can achieve is $O(n \lg n)$?
+
+  A comparison sort uses only comparisons between elements to gain order
+  information about an input sequence:
+
+  $$
+  \langle a_1, a_2, \ldots, a_n \rangle
+  $$
+
+  that is, given two elements $a_i$ and $a_j$, it performs one of the tests:
+
+  \begin{align*}
+    a_i < a_j \\
+    a_i \leq a_j \\
+    a_i = a_j \\
+    a_i \geq a_j \\
+    a_i > a_j \\
+  \end{align*}
+
+  to determine their relative order. It may not inspect the values of the
+  elements or gain order information about them in any other way. Assuming that
+  *all* the input *elements* are *distinct* (/after all, a lower bound for distinct
+  elements applies when elements may or may not be distinct/), consequently
+  comparisons of the form $a_i=a_j$ are *useless*, which means it can be assumed
+  that *no comparisons for exact equality occur*.
+
+  Moreover, the comparisons:
+
+  \begin{align*}
+    a_i < a_j \\
+    a_i \leq a_j \\
+    a_i \geq a_j \\
+    a_i > a_j \\
+  \end{align*}
+
+  are all equivalent in that they yield identical information about the relative
+  order of $a_i$ and $a_j$. It can therefore be assumed that *all comparisons
+  have the form*:
+
+  $$
+  a_i\leq a_j
+  $$
+
+** The decision-tree model
+
+  *Comparison sorts* can be abstractly seen in terms of *decision trees*. A decision
+  tree is a [[id:8bc8e591-6db2-4bb1-aa12-88b64c86bb17][full binary tree]] that represents the comparisons between elements
+  that are performed by a particular sorting algorithm. Control, data movement
+  and all other aspects of the algorithm are ignored. The decision tree to the
+  [[id:a1cb875d-44cd-47c1-baf1-5fcf965e07e2][insertion sort]] algorithm operating on an input of size three is shown below:
+
+  #+caption: The decision tree to insertion sort on a three elements array.
+  #+name: fig:decision-tree-insertion-sort
+  #+attr_org: :align center
+
+  [[~/zk/pics/clrs/decision-tree-ins-sort.png]]
+  A decision tree has each internal node annotated by:
+
+  $$
+  i:j\text{ with }1\leq i \leq j \leq n
+  $$
+
+  where $n$ is the number of elements in the input sequence. Each leaf is
+  annotated by a [[id:a794f20b-e18c-43e6-bb3a-6701f9604337][permutation]] of said input sequence:
+
+  $$
+  \langle \pi[1],\pi[2]\ldots,\pi[n] \rangle
+  $$
+
+  Indices in the internal nodes and the leaves always refer to the original
+  positions of the array elements at the *start of the algorithm*. The execution
+  of the comparison sorting algorithm corresponds to tracing a *simple path from
+  the root* of the decision tree *down a leaf*. Each internal node indicates a
+  comparison $a_i\leq a_j$. Arriving at a leaf, the sorting algorithm has
+  *established the ordering*:
+
+  $$
+  a_1\leq a_2 \leq \ldots \leq a_n
+  $$
+
+  Because any correct sorting algorithm must be able to produce each permutation
+  of its input, each of the $n!$ permutations on $n$ elements *must appear as at
+  least one of the leaves* of the decision tree. Furthermore, each of these
+  leaves must be *reachable* from the root by a *downward path* corresponding to an
+  *actual execution* of the comparison sort.
+
+** A lower bound for the worst case
+
+  The length of the *longest simple path* from the root of a decision tree to any
+  of its reachable leaves *represents the worst-case* number of comparisons that
+  the corresponding sorting algorithm performs. Consequently, the worst-case
+  number of comparisons for a given comparison sort algorithm equals the *height
+  of its decision tree*. A *lower bound* on the *heights* of all decision trees in
+  which each permutation appears as a reachable leaf is therefore a lower bound
+  on the *running time* of any comparison sort algorithm:
+
+  #+caption: Lower Bound of Comparison Sorts
+  #+begin_quote
+  Any comparison sort algorithm requires $\Omega(n\lg n)$ comparisons in the
+  worst case.
+  #+end_quote
+
+  This can be proven by determining the *height of a decision tree* in which each
+  [[id:a794f20b-e18c-43e6-bb3a-6701f9604337][permutation]] appears as a reachable leaf. Consider a decision tree of heigh
+  $h$, with $l$ reachable leabes. Because each of the $n!$ permutations of the input
+  appears as one or more leaves, it can be stated that:
+
+  $$
+  n!\leq l
+  $$
+
+  Since a binary tree of height $h$ has no more than $2^h$ leaves, we have:
+
+  $$
+  n!\leq l \leq 2^h
+  $$
+
+  that is:
+
+  \begin{align*}
+    &=n!\leq 2^h \\
+    &=\lg(n!)\leq\lg(2^h) \\
+    &=\lg(n!)\leq h \\
+    &=h \geq \lg(n!)\\
+  \end{align*}
+
+  by the [[id:f560e2e0-722b-4752-b62b-3e186010b7d5][stirling-approximation]], we have:
+
+  $$
+  h\geq\Omega(n\lg n)
+  $$
+
+  which informally translates to:
+
+  /"the height of a decision tree in which each permutation of a sequence
+  appears as a reachable leaf is asymptotically lower bounded by $n \lg n$"/

@@ -1,0 +1,18 @@
+:PROPERTIES:
+:ID: 71e46caa-a5f7-4727-8ef7-e923688f14c9
+:CREATED: [2026-12-07 Mon 18:32]
+:END:
+#+title: strutture-relazionali
+#+author: melt
+#+filetags: :uni:
+
+* Strutture relazionali e ordinamenti
+
+
+** Diagrammi di Hasse
+
+** Chiusura transitiva
+
+** Estremali
+
+** Funzioni monotone su insiemi ordinati

@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 27fc3d17-89af-44e9-a534-7ac11d320e9b
+:CREATED: [2025-09-29 Tue 01:00]
+:END:
+#+title: substitution-method
+#+author: melt
+#+filetags: :uni:

@@ -1,0 +1,72 @@
+:PROPERTIES:
+:ID: a1cb875d-44cd-47c1-baf1-5fcf965e07e2
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: insertion-sort
+#+author: melt
+#+filetags: :uni:
+
+* The Insertion Sort algorithm
+
+  *Insertion sort* is an efficient algorithm for sorting a *small number of*
+  *elements*. This algorithm works the way you might *sort a hand of playing*
+  *cards*. Start with an /empty left hand/ and the cards in a pile on the
+  table. Pick up the /first card/ in the pile and /hold it/ with your left
+  hand. Then, with your /right hand/, remove /one card at a time/ from the pile,
+  and *insert it into the correct position* in your left hand.
+
+  You find the correct position for a card by comparing it with each of the
+  cards already in your left hand, starting at the right and moving left. As
+  soon as you see a card in your left hand whose value is less than or equal to
+  the card you’re holding in your right hand, insert the card that you’re
+  holding in your right hand just to the right of this card in your left
+  hand. If all the cards in your left hand have values greater than the card in
+  your right hand, then place this card as the leftmost card in your left
+  hand. At all times, the cards held in your left hand are sorted, and these
+  cards were originally the top cards of the pile on the table.
+
+  #+caption: A hand of cards resembling insertion sort computation
+  #+name:   fig:hand-of-cards
+  #+attr_org: :align center
+
+  [[/home/fuck/zk/pics/clrs/hand-of-cards.png]]
+
+  The *pseudocode* for insertion sort is given as the procedure *INSERTION-SORT*:
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{Insertion-Sort}(A, n)$}
+  \li \For $j = 2$ \To $n$
+  \li     \Do $\id{key} = A[j]$
+  \li         $i = j - 1$
+  \li         \While $i > 0$ \And $A[i] > \id{key}$
+  \li             \Do $A[i + 1] = A[i]$
+  \li                 $i = i - 1$
+              \End
+  \li         $A[i + 1] = \id{key}$
+      \End
+  \end{codebox}
+
+  #+end_latex
+
+  The *correctness* of insertion sort can be proven with the [[id:cec5881a-af1f-4c9d-9b1d-60c60cba33aa][loop invariant method]]:
+
+    + *Initialization*: for $i=2$ the subarray $A[1:i-1]$ consists of just the
+      single element $A[1]$.  Moreover, this subarray is trivially sorted, which
+      shows that the loop invariant holds prior to the first iteration of the
+      loop.
+
+    + *Maintenance*: informally, the body of the for loop works by moving the
+      values in $A[i-1]$, $A[i-2]$, $A[i-3]$, and so on by one position to the
+      right until it finds the proper position for $A[i]$. The subarray $A[i:1]$
+      then consists of the elements originally in $A[i-1]$, but in sorted order.
+      Incrementing $i$ for the next iteration of the for loop then preserves the
+      loop invariant.
+
+    + *Termination*: the loop variable $i$ starts at $2$ and increases by $1$ in
+      each iteration. Once $i$’s value exceeds $n$ in line $1$, the loop
+      terminates. That is, the loop terminates once $i$ equals
+      $n+1$. Substituting $n+1$ for $i$ in the wording of the loop invariant
+      yields that the subarray $A[1:n]$ consists of the elements originally in
+      $A[1:n]$ but in sorted order. Hence, *the algorithm is correct*. $\square$

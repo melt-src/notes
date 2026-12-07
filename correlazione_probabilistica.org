@@ -1,0 +1,164 @@
+:PROPERTIES:
+:ID: 11c4486e-5ab1-4da2-8fff-cc0b38cd6ac2
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: correlazione-probabilistica
+#+author: melt
+#+filetags: :uni:
+
+* Indipendenza tra variabili aleatorie
+
+  Si considerino due variabili aleatorie $X$ e $Y$ relative al medesimo
+  esperimento. Si dice che esse sono *indipendenti* se la conoscenza del valore
+  assunto da una non altera in alcun modo la distribuzione dell'altra.
+  Formalmente, ciò richiede che la probabilità dell'evento congiunto sia pari al
+  prodotto delle probabilità marginali per ogni possibile intervallo reale:
+
+  #+begin_latex
+
+  $$
+  P(X \in [s, t], Y \in [u, v]) = P(X \in [s, t]) \cdot P(Y \in [u, v])
+  $$
+
+  #+end_latex
+
+  Tale proprietà si riflette direttamente sulle funzioni di densità. Per i
+  vettori discreti (/o assolutamente continui/), l'indipendenza è equivalente alla
+  condizione per cui la densità congiunta sia il prodotto delle densità
+  marginali:
+
+  #+begin_latex
+
+  $$
+  \rho_{(X, Y)}(x, y) = \rho_X(x) \cdot \rho_Y(y) \quad \text{oppure} \quad f_{(X, Y)}(x, y) = f_X(x) \cdot f_Y(y)
+  $$
+
+  #+end_latex
+
+  Una conseguenza fondamentale dell'indipendenza riguarda il valore atteso del
+  prodotto di due variabili, che risulta essere pari al prodotto dei rispettivi
+  valori attesi:
+
+  #+begin_latex
+
+  $$ E[X \cdot Y] = E[X] \cdot E[Y] $$
+
+  #+end_latex
+
+  Si presti attenzione al fatto che tale relazione non è invertibile:
+  l'uguaglianza dei valori attesi non garantisce l'indipendenza tra le
+  variabili.
+
+* Covarianza
+
+  Per quantificare la tendenza di due variabili a variare congiuntamente, ovvero
+  la loro [[id:457b5104-c8c6-4c03-9d97-0952e9371154][associazione lineare]] si introduce la *covarianza*. Siano $\mu_X$ e
+  $\mu_Y$ i valori medi delle due variabili, la covarianza è definita come il
+  valore atteso del prodotto degli scarti dalle rispettive medie:
+
+  #+begin_latex
+
+  $$
+  \text{Cov}[X, Y] = E[(X - \mu_X)(Y - \mu_Y)]
+  $$
+
+  #+end_latex
+
+  Operativamente, risulta spesso più agevole utilizzare la *formula alternativa*
+  che mette in relazione la covarianza con il valore atteso del prodotto e il
+  prodotto delle medie:
+
+  #+begin_latex
+
+  $$
+  \text{Cov}[X, Y] = E[X \cdot Y] - E[X] \cdot E[Y]
+  $$
+
+  #+end_latex
+
+** Proprietà della covarianza
+
+  Dalla definizione discendono diverse proprietà cruciali che ne regolano il
+  comportamento algebrico. Innanzitutto, si osserva che la covarianza di una
+  variabile con sé stessa coincide esattamente con la sua varianza:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X] = \text{Cov}[X, X] \implies \text{Var}[X] = E[X^2] - E[X]^2
+  $$
+
+  #+end_latex
+
+  L'operatore gode inoltre della proprietà di simmetria, rendendo irrilevante
+  l'ordine delle variabili, e risulta nullo qualora una delle due componenti sia
+  una costante reale $c$:
+
+  #+begin_latex
+
+  \begin{center}
+  \text{Cov}[X, Y] &= \text{Cov}[Y, X]\\
+  \forall c \in \mathbb{R}( \text{Cov}[X, c] &= 0)
+  \end{center}
+
+  #+end_latex
+
+  Di particolare rilievo è la proprietà di bilinearità, che permette di gestire
+  combinazioni lineari di variabili aleatorie estraendo i coefficienti
+  moltiplicativi o distribuendo la covarianza rispetto alla somma:
+
+  #+begin_latex
+
+  \begin{align*}
+  &\text{Cov}[aX, Y] = a \cdot \text{Cov}[X, Y], \forall a \in \mathbb{R} \\
+  &\text{Cov}[X+Z, Y] = \text{Cov}[X, Y] + \text{Cov}[Z, Y]
+  \end{align*}
+
+  #+end_latex
+
+  Tali relazioni portano alla definizione della formula della somma per la
+  varianza. Si noti che, in generale, la varianza della somma di due variabili
+  non è semplicemente la somma delle varianze, ma deve includere il termine di
+  correzione dovuto alla loro associazione lineare:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X + Y] = \text{Var}[X] + \text{Var}[Y] + 2\text{Cov}[X, Y]
+  $$
+
+  #+end_latex
+
+  Solo nel caso particolare in cui le variabili siano indipendenti (e dunque
+  scorrelate), il termine $2\text{Cov}[X, Y]$ svanisce, riconducendo il calcolo
+  alla somma delle varianze marginali:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X + Y] = \text{Var}[X] + \text{Var}[Y]
+  $$
+
+  #+end_latex
+
+* Coefficiente di correlazione lineare
+
+  Poiché la covarianza dipende dall'ordine di grandezza e dalle unità di misura
+  delle variabili, si definisce il *coefficiente di correlazione* $\rho$ come
+  una versione normalizzata della covarianza. Questo si ottiene dividendo la
+  covarianza per il prodotto degli scarti quadratici medi:
+
+  #+begin_latex
+
+  $$
+  \rho[X, Y] := \frac{\text{Cov}[X, Y]}{\text{SD}[X] \cdot \text{SD}[Y]}
+  $$
+
+  #+end_latex
+
+  Tale indice assume valori strettamente compresi nell'intervallo $[-1, +1]$. I
+  valori estremi indicano una perfetta dipendenza lineare (crescente o
+  decrescente), mentre un valore nullo indica che le variabili sono
+  *scorrelate*. Si ribadisce che, sebbene l'indipendenza implichi la
+  scorrelazione, non è vero il viceversa: due variabili possono avere
+  correlazione nulla pur essendo legate da una dipendenza di tipo non lineare.

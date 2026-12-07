@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: ee629ff4-7e1c-4894-b74c-ceb6df94964e
+:CREATED: [2026-11-20 Fri 19:17]
+:END:
+#+title: plim
+#+author: melt
+#+filetags: :uni:
+
+* Programmazione lineare intera mista

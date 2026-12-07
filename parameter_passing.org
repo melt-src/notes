@@ -1,0 +1,156 @@
+:PROPERTIES:
+:ID: 52bbdc8b-1a82-4930-8ae1-0a1470ac8d52
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: parameter-passing
+#+author: melt
+#+filetags: :uni:
+
+* Semantics models of parameter passing
+
+  *Parameter-passing* methods are the ways in which [[id:e37668b4-4179-480b-8b94-fe4e86fa5b87][parameters]] are transmitted to
+  and/or from called subprograms. Formal parameters are characterized by one of
+  distinct semantics models:
+
+    1. *in-mode*: they can receive data from the corresponding
+       actual parameter.
+
+    2. *out-mode*: they can transmit data to the actual parameter.
+
+    3. *in-out-mode*: they can do both.
+
+  There are two conceptual models of how data transfers take place in
+  parameter transmission: either an actual value is copied (/to the caller, to
+  the called, or both ways/) or an access path is transmitted. Most commonly, the
+  access path is a simple pointer or reference.
+
+** Implementation models
+
+  A variety of models have been developed by language designers to guide the
+  implementation of the three basic parameter transmission modes:
+
+  #+caption: The three semantics models of parameter passing
+  #+name:   fig:SED-HR4049
+  #+attr_org: :align center
+
+  [[/home/fuck/zk/pics/sebesta/passing-modes.png]]
+
+*** Pass-by-Value
+
+  In the *pass-by-value* model, the value of the actual parameter is used to
+  initialize the corresponding formal parameter, which then acts as a *local
+  variable* in the called subprogram, thus implementing *in-mode* semantics. It is
+  normally implemented by *copy*, since accesses are more efficient this way. The
+  main advantage is that it is *fast for scalar values*, both in linkage cost and
+  access time. The disadvantage is that it *requires additional storage* for the
+  formal parameter and a copy operation, which can be costly for large structures
+  such as arrays.
+
+  #+begin_src c
+    /* x receives a copy of a: changes to x do not affect a */
+    void double_it(int x) {
+      x *= 2;
+    }
+
+    int main() {
+      int a = 10;
+      double_it(a);
+      printf("%d\n", a);  /* prints 10 */
+    }
+  #+end_src
+
+*** Pass-by-Result
+
+  In the *pass-by-result* model, no value is transmitted to the subprogram
+  at call time. The formal parameter acts as a *local variable*, but just
+  before control is returned to the caller its value is *transmitted back*
+  to the actual parameter, thus implementing *out-mode* semantics. One
+  notable problem with this model is that of *actual parameter collision*:
+  if the same variable is passed twice, as in ~sub(p1, p1)~, the order in
+  which the two formal parameters are copied back to ~p1~ determines the
+  final value, making the result *implementation dependent*.
+
+  #+begin_src csharp
+    /* out specifier implements pass-by-result in C# */
+    void Init(out int x, out int y) {
+      x = 10;
+      y = 20;
+    }
+
+    int a, b;
+    Init(out a, out b);  /* a = 10, b = 20 */
+  #+end_src
+
+*** Pass-by-Value-Result
+
+  *Pass-by-value-result* is in effect a *combination of pass-by-value and
+  pass-by-result*, implementing *inout-mode* semantics. The value of the
+  actual parameter is copied to the formal parameter at subprogram entry,
+  and the final value of the formal parameter is copied back to the actual
+  parameter at subprogram termination. For this reason it is sometimes
+  called *pass-by-copy*. It shares with pass-by-value the disadvantage of
+  *requiring multiple storage and copy operations*, and with pass-by-result
+  the problems associated with the *order in which actual parameters are
+  assigned* on return.
+
+  #+begin_src csharp
+    /* the out specifier in C# can also model value-result
+       when the parameter is both read and written */
+    void Fixer(out int x, out int y) {
+      x = 17;
+      y = 35;
+    }
+
+    int a = 5;
+    f.Fixer(out a, out a);  /* result depends on assignment order */
+  #+end_src
+
+*** Pass-by-Reference
+
+  *Pass-by-reference* transmits an *access path* (/usually just an address/)
+  to the called subprogram, giving it direct access to the memory cell
+  of the actual parameter, which is effectively *shared* with the caller.
+  This implements *inout-mode* semantics. Its main advantage is
+  *efficiency*: no copying is required, neither in time nor in space. The
+  disadvantages are that access to formal parameters is *slightly slower*
+  due to the additional level of indirection, and that it makes it
+  possible to create *aliases*, which harm readability and reliability.
+  Aliases can arise from passing the same variable twice, from passing
+  array elements with coinciding subscripts, or from collisions between
+  formal parameters and nonlocal variables visible in the subprogram.
+
+  #+begin_src c
+    int *global;
+
+    void sub(int *param) {
+      /* param and global are aliases: modifying one
+         affects the other */
+    }
+
+    int main() { sub(global); }
+  #+end_src
+
+  #+begin_src cpp
+    /* C++ reference parameters: first and second are
+       aliases if called as fun(total, total) */
+    void fun(int &first, int &second) {
+      first = 10;
+      second = 20;  /* also modifies first */
+    }
+  #+end_src
+
+*** Pass-by-Name
+
+  *Pass-by-name* is an *inout-mode* parameter transmission method that does not
+  correspond to a single implementation model. Rather than passing a value or an
+  address, the actual parameter is *textually substituted* for the formal
+  parameter in all its occurrences in the subprogram body. The actual binding to
+  a value or address is *delayed until the formal parameter is assigned or
+  referenced*. Implementing pass-by-name requires passing a subprogram that the
+  called subprogram can invoke to evaluate the parameter in its original
+  referencing environment. Pass-by-name parameters are *complex to implement and
+  inefficient*, and add significant complexity to the program, lowering its
+  readability and reliability. Because of this, it is not part of any widely
+  used language, though it is used at compile time by *macros in assembly
+  languages* and for the *generic parameters* of generic subprograms in C++, Java
+  5.0, and C# 2005.

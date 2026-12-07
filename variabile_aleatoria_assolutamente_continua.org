@@ -1,0 +1,276 @@
+:PROPERTIES:
+:ID: da10820e-0eb7-4d64-9d8e-20795a7128cc
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: va-ass-cont
+#+author: melt
+#+filetags: :uni:
+
+* Variabili aleatorie assolutamente continue vs. discrete
+
+  Le variabili aleatorie assolutamente continue sono una classe di variabili
+  aleatorie la cui natura è simile a quella delle [[id:6f4db9b1-37af-4e6a-b82f-89aee27eb6e5][variabili aleatorie
+  discrete]]. La distinzione tra le due classi di variabili è sia *concettuale*
+  (/quali oggetti del mondo reale modellano/) sia *matematica*.
+
+** Distinzione concettuale
+
+  Dal punto di vista concettuale, mentre le variabili aleatorie discrete
+  modellano oggetti e *quantità atomiche*, numerabili (/i.e. discrete/), le
+  variabili aleatorie assolutamente continue modellano oggetti e *quantità dense*,
+  che "fluiscono" senza limiti (/i.e. continue/). Ad esempio, con variabili
+  aleatorie discrete solitamente si modellano quantità come il "*numero di
+  successi*" di un esperimento (/e.g. lancio di una moneta, quantità di figli
+  maschi/), mentre con variabili assolutamente continue si modellano quantità
+  per cui non è ben definita la nozione di "*prossimo valore*" come le unità di
+  misura del sistema internazionale (/e.g tempo, spazio, peso, temperatura/).
+
+** Distinzione formale
+*** Densità e distribuzione
+
+  Dal punto di vista matematico invece (/che è intrinseco al concetto/), mentre le
+  variabili aleatorie *discrete* assumono un insieme *finito* o *finito numerabile* di
+  valori, sia $X_D$ una variabile discreta:
+
+  #+begin_latex
+
+  $$
+  X_D(\Omega)=\{x_1,\ldots,x_n:n\in\mathbb{N}\}\subseteq\mathbb{R}
+  $$
+
+  #+end_latex
+
+  , le variabili aleatorie *assolutamente continue* assumono un insieme *infinito
+  più che numerabile* di valori, spesso intervalli dei numeri reali, sia $X$
+  una variabile assolutamente continua:
+
+  #+begin_latex
+
+  $$
+  X(\Omega)\subseteq(a,b),\text{ con }a,b\in\mathbb{R}
+  $$
+
+  #+end_latex
+
+  In una variabile assolutamente continua l'insieme dei *valori assunti* con
+  probabilità non nulla è definito come l'insieme dei punti in cui la densità
+  è strettamente positiva:
+
+  #+begin_latex
+
+  $$
+  X(\Omega) = \{x \in \mathbb{R} : f_X(x) > 0\}
+  $$
+
+  #+end_latex
+
+  Di conseguenza, la probabilità che la variabile cada nell'insieme dei propri
+  valori assunti è unitaria: $P(X \in X(\Omega)) = 1$. Inoltre, mentre la
+  distribuzione di una variabile discreta $X_D$ è determinata dalla sua *densità
+  discreta*, per determinare la distribuzione di una variabile assolutamente
+  continua è necessario prima definire una funzione positiva e integrabile detta
+  *densità*:
+
+  #+begin_latex
+
+  $$
+  f_X:\text{Img}(X)\rightarrow\mathbb{R}
+  $$
+
+  #+end_latex
+
+  data una *funzione di densità* $f_X$, è sempre vero che:
+
+  #+begin_latex
+
+  \begin{align*}
+  &\forall x\in\mathbb{R}(f_X(x)\geq0)\\
+  &\int_{-\infty}^{\infty} f_X(x)\,dx=1
+  \end{align*}
+
+  #+end_latex
+
+  la distribuzione della variabile $X$ nell'intervallo $[s,t]$ è definita come
+  l'area sotto il grafico di $f_X$, nell'intervallo $[s,t]$, ovvero l'[[id:2037aab7-284b-46e2-b4b6-5dd90ac031e7][integrale]]:
+
+  #+begin_latex
+
+  $$
+  P(X\in[s,t])=\int_s^t f_X(x)\,dx
+  $$
+
+  #+end_latex
+
+  graficamente:
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      axis lines=middle,
+      inner axis line style={=>},
+      xlabel={$x$},
+      ylabel={$f_X(x)$},
+      ticks=none,
+      ymin=0, ymax=1.2,
+      xmin=-1, xmax=6,
+      width=10cm, height=6cm,
+      samples=100
+    ]
+      \addplot [name path=A, red, thick, smooth]
+        coordinates {(-0.5, 0.1) (0.5, 0.3) (1.5, 0.8) (2.5, 0.4) (3.5, 0.6) (4.5, 0.2) (5.5, 0.1)};
+      \path [name path=B] (axis cs:-1,0) -- (axis cs:6,0);
+      \addplot [green!30!black] fill between [
+        of=A and B,
+        soft clip={domain=1.2:3.8}
+      ];
+      \def\s{1.2} \def\t{3.8}
+      \draw [dashed, gray] (axis cs:\s,0) -- (axis cs:\s,0.67);
+      \draw [dashed, gray] (axis cs:\t,0) -- (axis cs:\t,0.47);
+      \node at (axis cs:\s, -0.1) {$s$};
+      \node at (axis cs:\t, -0.1) {$t$};
+      \node [white, font=\small] at (axis cs:2.5, 0.3) {$P(X \in [s, t])$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex
+
+  Lo studio della funzione di densità rivela alcune proprietà peculiari:
+
+  * *Valori della densità*: Contrariamente alle probabilità, la densità può
+    assumere valori $f_X(x) > 1$ in un intervallo di punti. Ad esempio, per
+    $X \sim U(0, 1/2)$, si ha $f_X(x) = 2$ per ogni $x \in [0, 1/2]$.
+  * *Non univocità*: La funzione $f_X$ non è univocamente definita in senso
+    puntuale. Poiché l'integrale non cambia modificando il valore della
+    funzione in un numero finito di punti, è possibile alterare la densità
+    senza cambiare la distribuzione della variabile. Spesso si adotta una
+    versione "canonica" *continua a tratti*.
+
+*** Probabilità nulla
+
+  A differenza delle variabili aleatorie discrete inoltre, la probabilità che le
+  controparti assolutamente continue assumano esattamente un valore specifico è
+  sempre nulla.
+
+  #+begin_latex
+
+  $$
+  P(X = x) = 0 \quad \forall x \in \mathbb{R}
+  $$
+
+  #+end_latex
+
+  Tale fatto è facilmente verificabile applicando la definizione di integrale
+  su un intervallo degenere $[x, x]$ (ovvero un intervallo di ampiezza nulla):
+
+  #+begin_latex
+
+  $$
+  P(X = x) = P(X \in [x, x]) = \int_x^x f_X(t) \, dt = 0
+  $$
+
+  #+end_latex
+
+  Una conseguenza cruciale di questa proprietà è che la funzione di densità
+  $f_X(x)$ *non rappresenta* la probabilità puntuale dell'evento $\{X = x\}$
+  (/fatta eccezione per i punti in cui la densità è nulla/):
+
+  #+begin_latex
+
+  $$
+  f_X(x) \neq P(X = x)
+  $$
+
+  #+end_latex
+
+*** Funzione di ripartizione
+
+  Sebbene la definizione di funzione di ripartizione sia *universale*, la sua
+  analisi permette di distinguere immediatamente la natura della variabile
+  aleatoria studiata. Nel caso si tratti di una variabile *discreta*, $F_X$ si
+  presenta come una funzione *costante a tratti* (/i.e. una step-function/). In
+  questo caso, l'informazione sulla densità è racchiusa nelle discontinuità
+  della funzione: i punti in cui $F_X$ presenta un "salto" corrispondono ai
+  valori $x_i$ assunti dalla variabile, mentre l'ampiezza di tale salto
+  rappresenta esattamente la probabilità puntuale $P(X=x_i)$.
+
+  Nel caso si tratti di una variabile *assolutamente continua*, $F_X$ è una funzione
+  *continua* su tutto il dominio e derivabile a tratti. Qui non esistono
+  salti poiché la probabilità in ogni singolo punto è nulla; l'informazione
+  sulla densità $f_X$ non è data da una differenza di valori, ma dalla
+  *pendenza* della curva, ovvero dalla sua derivata.
+
+  Siano $X$ una variabile discreta e $Y$ una assolutamente continua, il
+  legame tra ripartizione e densità si formalizza come segue:
+
+  #+begin_latex
+
+  \begin{array}{c | c}
+  F_X(x) = \displaystyle \sum_{x_i \leq x} \rho_X(x_i) & F_Y(y) = \displaystyle \int_{-\infty}^{y} f_Y(t) \, dt \\
+  \rho_X(x_i) = F_X(x_i) - F_X(x_i^-) & f_Y(y) = \frac{d}{dy} F_Y(y) \\
+  \end{array}
+
+  #+end_latex
+
+** Analogia formale
+
+  Esistono forti analogie formali tra il calcolo della probabilità per variabili
+  assolutamente continue e variabili discrete. In entrambi i casi, la
+  probabilità di un intervallo è determinata dall'aggregazione dei "pesi"
+  locali definiti dalla densità. Siano $Y$ una variabile discreta e $X$ una
+  assolutamente continua:
+
+  #+begin_latex
+
+  \begin{array}{c | c}
+  P(X \in [s, t]) = \displaystyle \sum_{x_i \in [s, t]} \rho_X(x_i) & P(Y \in [s, t]) = \displaystyle \int_s^t f_Y(y) \, dy \\
+  \end{array}
+
+  #+end_latex
+
+*** Implicazioni sulla natura degli intervalli
+
+  L'annullamento della probabilità nei singoli punti implica che, nel caso
+  continuo, l'inclusione o l'esclusione degli estremi di un intervallo non
+  influisce sul valore della probabilità dell'evento:
+
+  #+begin_latex
+
+  $$
+  P(X \in [s, t]) = P(X \in (s, t)) = P(X \in [s, t)) = P(X \in (s, t])
+  $$
+
+  #+end_latex
+
+  In termini intuitivi, ciò si giustifica osservando che la probabilità dell'
+  intervallo chiuso può essere scomposta tramite l'additività:
+
+  #+begin_latex
+
+  $$
+  P(X \in [s, t]) = P(X = s) + P(X \in (s, t)) + P(X = t)
+  $$
+
+  #+end_latex
+
+  Poiché per le variabili assolutamente continue $P(X = s) = 0$ e $P(X = t) = 0$,
+  i contributi puntuali svaniscono, rendendo la misura dell'evento dipendente
+  esclusivamente dalla porzione "aperta" dell'intervallo.
+
+** Considerazioni sullo spazio campionario
+
+  Le variabili assolutamente continue richiedono necessariamente uno spazio
+  campionario $\Omega$ con *potenza del continuo* (infinito più che numerabile).
+  La costruzione rigorosa della probabilità $P$ su tali spazi è complessa e
+  richiede strumenti avanzati della Teoria della Misura.
+
+  Si osservi che, in contesti così vasti, $P(B)$ non è necessariamente definita
+  per ogni possibile sottoinsieme $B \subseteq \Omega$ (e analogamente
+  $P(X \in A)$ per ogni $A \subseteq \mathbb{R}$). Ciò introduce la necessità
+  di limitare lo studio a insiemi "ben comportati", detti *misurabili*.
+
+** Esempi
+
+  Alcuni [[id:2ff51e7c-161d-41c0-9518-38aa114d1f15][esempi]] di problemi con variabili assolutamente continue.

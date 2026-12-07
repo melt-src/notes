@@ -1,0 +1,311 @@
+:PROPERTIES:
+:ID: f48aea13-86a5-4886-83e1-f691a03e24e8
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: strumenti-descrittivi-fondamentali
+#+author: melt
+#+filetags: :uni:
+
+* Descrivere, rappresentare dati
+
+  Testate giornalistiche, istituti statistici, piattaforme di gioco d'azzardo,
+  aziende che producono beni di consumo e aziende che forniscono servizi,
+  l'industria del software, la finanza, la politica, molti aspetti della
+  medicina, della biologia, qualunque settore della ricerca: tutti questi attori
+  del mercato e della società si alimentano, tra le altre cose, di dati.
+
+  I dati, e le informazioni che si possono inferire analizzandoli, sono una
+  risorsa di grande valore. Per essere in grado di dedurre informazioni preziose
+  dai dati, tuttavia, bisogna essere in grado di rappresentarli, o meglio
+  *descriverli* correttamente.
+
+  Alcuni esempi triviali di cosa vuol dire inferire informazioni interessanti a
+  partire da dei dati possono essere:
+
+  /In occasione di un ballottaggio tra due candidati vengono intervistati 1000/
+  /elettori, di questi 550 dichiarano di votare A, i restanti 450/
+  /dichiarano di votare B. Chi vincerà le elezioni?/
+
+  La risposta è "quasi certamente $A$". Il "*quasi*" è determinato da un aspetto
+  fondamentale della statistica: per *trarre conclusioni dai dati*, occorre
+  *tenere il conto del ruolo che gioca il caso*. Nel caso delle elezioni ad
+  esempio, il caso entra nella scelta di un *campione* (/un sottoinsieme della/
+  /popolazione/). Tutto dipende da quanto *casulamente* sono scelti gli
+  intervistati, e da quanto questi sono *sinceri*.
+
+** Tabelle delle frequenze
+
+  Si misuri una certa variabile in un campione, ottenendo un *insieme di dati*:
+
+  #+begin_latex
+
+  $$ D = \{x_1,x_2,\ldots,x_n\} $$
+
+  #+end_latex
+
+  Se l'insieme contiene una *quantità abbastanza ridotta di valori*, i dati
+  possono essere distinti in tabelle di frequenza. Sia $D$ l'insieme dei giorni
+  di assenza per malattia di $n=50$ operai di un'azienda negli ultimi due mesi:
+
+  #+begin_latex
+
+  \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+  \node[align=left, font=\ttfamily] {
+    $2, 2, 0, 0, 5, 8, 3, 4, 1, 0, 0, 7, 1, 7, 1, 5,$\\
+    $4, 0, 4, 0, 1, 8, 9, 7, 0, 1, 7, 2, 5, 5, 4, 3,$\\
+    $3, 0, 0, 2, 5, 1, 3, 0, 1, 0, 2, 4, 5, 0, 5, 7, 5, 1$
+  };
+  \end{tikzpicture}
+  \caption{Insieme dei dati relativo ai giorni di assenza ($n=50$).}
+  \label{fig:dati_giorni_assenza}
+  \end{figure}
+
+  #+end_latex
+
+  la tabella di frequenza si rappresenta come segue:
+
+  #+begin_latex
+
+  \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+  \matrix (tab) [
+  matrix of nodes,
+  nodes in empty cells,
+  column sep=0pt,
+  row sep=0pt,
+  nodes={
+   minimum width=3.2cm,
+   minimum height=0.55cm,
+   inner sep=2pt,
+   anchor=center,
+   font=\small
+  },
+  column 1/.style={nodes={minimum width=2cm}},
+  column 2/.style={nodes={minimum width=2.5cm}},
+  column 3/.style={nodes={minimum width=5cm, align=left}},
+  ] {
+  \textbf{Valori} & \textbf{Freq.\ Ass.\ $f_i$}
+  & \textbf{Freq.\ Rel.\ $p_i = f_i/N$} \\
+  $0$ & $12$ & $12/50 = 0{,}24 = 24\%$ \\
+  $1$ & $8$  & $8/50  = 0{,}16 = 16\%$ \\
+  $2$ & $5$  & $5/50  = 0{,}1  = 10\%$ \\
+  $3$ & $4$  & $4/50  = 0{,}08 =  8\%$ \\
+  $4$ & $5$  & $5/50  = 0{,}1  = 10\%$ \\
+  $5$ & $8$  & $8/50  = 0{,}16 = 16\%$ \\
+  $6$ & $0$  & $0/50  = 0      =  0\%$ \\
+  $7$ & $5$  & $5/50  = 0{,}1  = 10\%$ \\
+  $8$ & $2$  & $2/50  = 0{,}04 =  4\%$ \\
+  $9$ & $1$  & $1/50  = 0{,}02 =  2\%$ \\
+  };
+
+  % horizontal line over the header
+  \draw (tab-1-1.north west) -- (tab-1-3.north east);
+  % Linea sotto header
+  \draw (tab-1-1.south west) -- (tab-1-3.south east);
+  % Linea sotto ultima riga
+  \draw (tab-11-1.south west) -- (tab-11-3.south east);
+
+  % vertical lines
+  \draw (tab-1-1.north west) -- (tab-11-1.south west);
+  \draw (tab-1-2.north west) -- (tab-11-2.south west);
+  \draw (tab-1-3.north west) -- (tab-11-3.south west);
+  \draw (tab-1-3.north east) -- (tab-11-3.south east);
+  \end{tikzpicture}
+  \caption{Tabella delle frequenze assolute e relative per giorni di assenza.}
+  \label{fig:tabella_freq_assenza}
+  \end{figure}
+
+  #+end_latex
+
+** Istogrammi
+
+  Un modo alternativo di rappresentare una quantità moderata di dati è tramite
+  un istogramma:
+
+  #+begin_latex
+
+  \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[
+  ybar,
+  bar width=0.7cm,
+  xlabel={Giorni di assenza},
+  ylabel={Frequenza assoluta $f_i$},
+  xtick={0,1,2,3,4,5,6,7,8,9},
+  ytick={0,2,4,6,8,10,12},
+  ymin=0, ymax=14,
+  xmin=-0.5, xmax=9.5,
+  width=10cm,
+  height=7cm,
+  axis lines=left,
+  enlarge x limits=0.08,
+  nodes near coords,
+  nodes near coords align={vertical},
+  every node near coord/.append style={font=\small},
+  tick label style={font=\small},
+  label style={font=\small},
+  grid=major,
+  grid style={dashed, gray!30},
+  ]
+  \addplot[
+    fill=gray!40,
+    draw=black,
+  ] coordinates {
+    (0,12)
+    (1,8)
+    (2,5)
+    (3,4)
+    (4,5)
+    (5,8)
+    (6,0)
+    (7,5)
+    (8,2)
+    (9,1)
+  };
+  \end{axis}
+  \end{tikzpicture}
+  \caption{Istogramma di distribuzione delle frequenze assolute.}
+  \label{fig:istogramma_giorni_assenza}
+  \end{figure}
+
+  #+end_latex
+
+  L'istogramma è una rappresentazione equivalente alla tabella delle frequenze.
+
+** Suddivisione in classi
+
+  Può capita di avere insiemi di dati con una cardinalità eccessivamente
+  grande per la rappresentazione grafica. In tal caso conviene suddividere i
+  valori assunti in intervalli, detti *classi*. Ad esempio, sia $D$ l'insieme dei
+  dati relativi alle misurazioni del livello di colesterolo nel
+  (in $\frac{\text{mg}}{\text{dl}}$) di un insieme di $n=40$ individui:
+
+  #+begin_latex
+
+  \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+  \node[align=left, font=\ttfamily] {
+    $213, 174, 193, 196, 220, 183, 194, 200, 192, 200,$\\
+    $200, 199, 178, 183, 188, 193, 187, 181, 193, 205,$\\
+    $196, 211, 202, 213, 216, 206, 195, 191, 171, 194,$\\
+    $184, 191, 221, 212, 221, 204, 204, 191, 183, 227$
+  };
+  \end{tikzpicture}
+  \caption{Misurazioni dei livelli di colesterolo nel sangue ($n=40$).}
+  \label{fig:dati_colesterolo}
+  \end{figure}
+
+  #+end_latex
+
+  Molti valori sono distinti e hanno dunque frequenza $1$. Le frequenze dei
+  singoli valori assunti sono poco significative. Dato che $min(D)=171$ e
+  $max(D)=227$, si scelgono le classi:
+
+  #+begin_latex
+
+  $$
+  [170, 180), [180, 190), [190, 200), [200, 210), [210, 220), [220, 230)
+  $$
+
+  #+end_latex
+
+  Si ricava la tabella delle frequenze:
+
+  #+begin_latex
+
+  \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+  \matrix (tab) [
+  matrix of nodes,
+  nodes in empty cells,
+  column sep=0pt,
+  row sep=0pt,
+  nodes={
+   minimum height=0.6cm,
+   inner sep=4pt,
+   anchor=center,
+   font=\small
+  },
+  column 1/.style={nodes={minimum width=2.8cm, align=center}},
+  column 2/.style={nodes={minimum width=2.8cm, align=center}},
+  column 3/.style={nodes={minimum width=5.5cm, align=left}},
+  ] {
+  \textbf{Classi} & \textbf{Freq.\ Ass.\ $f_i$}
+  & \textbf{Freq.\ Rel.\ $p_i = f_i/N$} \\
+  $[170, 180)$ & $3$  & $3/40  = 0{,}075 =  7{,}5\%$ \\
+  $[180, 190)$ & $7$  & $7/40  = 0{,}175 = 17{,}5\%$ \\
+  $[190, 200)$ & $13$ & $13/40 = 0{,}325 = 32{,}5\%$ \\
+  $[200, 210)$ & $8$  & $8/40  = 0{,}2   = 20\%$     \\
+  $[210, 220)$ & $5$  & $5/40  = 0{,}125 = 12{,}5\%$ \\
+  $[220, 230)$ & $4$  & $4/40  = 0{,}10  = 10\%$     \\
+  };
+  \draw (tab-1-1.north west) -- (tab-1-3.north east);
+  \draw (tab-1-1.south west) -- (tab-1-3.south east);
+  \draw (tab-7-1.south west) -- (tab-7-3.south east);
+  \draw (tab-1-1.north west) -- (tab-7-1.south west);
+  \draw (tab-1-2.north west) -- (tab-7-2.south west);
+  \draw (tab-1-3.north west) -- (tab-7-3.south west);
+  \draw (tab-1-3.north east) -- (tab-7-3.south east);
+  \end{tikzpicture}
+  \caption{Tabella delle frequenze suddivisa in classi di colesterolo.}
+  \label{fig:tabella_classi_colesterolo}
+  \end{figure}
+
+  #+end_latex
+
+  e l'istogramma:
+
+  #+begin_latex
+
+  \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[
+  ybar,
+  bar width=0.7cm,
+  xlabel={Classi},
+  ylabel={Frequenza assoluta $f_i$},
+  xtick={170,180,190,200,210,220,230},
+  ytick={0,3,6,9,12},
+  ymin=0, ymax=15,
+  xmin=164, xmax=236,
+  width=10cm,
+  height=7cm,
+  axis lines=left,
+  enlarge x limits=0.08,
+  nodes near coords,
+  nodes near coords align={vertical},
+  every node near coord/.append style={font=\small},
+  tick label style={font=\small},
+  label style={font=\small},
+  grid=major,
+  grid style={dashed, gray!30},
+  ]
+  \addplot[
+  fill=gray!40,
+  draw=black,
+  ] coordinates {
+  (175, 3)
+  (185, 7)
+  (195,13)
+  (205, 8)
+  (215, 5)
+  (225, 4)
+  };
+  \end{axis}
+  \end{tikzpicture}
+  \caption{Istogramma dei dati raggruppati in classi di colesterolo.}
+  \label{fig:istogramma_classi_colesterolo}
+  \end{figure}
+
+  #+end_latex
+
+  Si può osservare come la suddivisione in classi si *perda informazione*,
+  favorendo tuttavia il *calcolo delle frequenze* e la stima della *distribuzione*
+  *dei dati*.

@@ -1,0 +1,358 @@
+:PROPERTIES:
+:ID: 5efa4128-46fe-470f-aa58-8c270c03b0d4
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: vincoli-di-integrita
+#+author: melt
+#+filetags: :uni:
+
+* A cosa servono i vincoli d'integrità
+
+  Le strutture del *modello relazionale* permettono di organizzare le informazioni
+  di interesse per una data applicazione; in molti casi, però, *non è vero* che
+  qualsiasi insieme di tuple *rappresenti informazioni corrette* per
+  l'applicazione. Questo tipo di problema non è solo relativo alla [[id:739709fe-aa48-4fe6-b1a0-ca3a6b524f0b][presenza di
+  valori nulli]], ma può manifestarsi anche in assenza di essi. Ad esempio, una
+  base di dati che contiene informazioni relative a =studenti=,
+
+  \begin{table}[h]
+  \centering
+  \textsc{Studenti}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  Matricola & Cognome & Nome  & Data di nascita \\
+  \hline
+  200768    & Verdi   & Fabio & 12/02/1992      \\
+  937653    & Rossi   & Luca  & 10/10/1991      \\
+  937653    & Bruni   & Mario & 01/12/1991      \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  i quali sostengono =esami=,
+
+  \begin{table}[h]
+  \centering
+  \textsc{Esami}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  Studente & Voto & Lode & Corso \\
+  \hline
+  200768 & 36 &      & 05 \\
+  937653 & 28 & lode & 01 \\
+  937653 & 30 & lode & 04 \\
+  276545 & 25 &      & 01 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  sul contenuto di determinati =corsi=:
+
+  \begin{table}[h]
+  \centering
+  \textsc{Corsi}
+  \begin{tabular}{|c|c|c|}
+  \hline
+  Codice & Titolo  & Docente \\
+  \hline
+  01 & Analisi & Giani \\
+  03 & Chimica & Melli \\
+  04 & Chimica & Belli \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  potrebbe contenere delle *incongruenze*. Ad esempio:
+
+  + la *prima tupla* della relazione *esami* contiene un voto *pari a 36*.
+  + nella *seconda tupla* viene attribuita la lode ad un esame con voto
+    pari a $28$.
+  + le *ultime due tuple* della relazione *studenti* contengono
+    informazioni su due studenti diversi con la *stessa matricola*.
+  + la *quarta tupla* della relazione *esami* presenta, per l'attributo
+    =studente=, un valore che non compare tra le matricole nella
+    relazione *studenti*.
+
+  In una base di dati, è opportuno *evitare* situazioni come quelle
+  descritte. Allo scopo, è stato introdotto il concetto di *vincolo d'integrità*.
+
+  Un *vincolo d'integrità* dunque è una *proprietà* che deve essere *soddisfatta*
+  dalle istanze che *rappresentano informazioni* corrette per l'applicazione. Ogni
+  vincolo è visto come un [[id:69fabf03-2ade-411b-bed9-9c4f404a7494][predicato]] associato ad un istanza. Se il predicato
+  assume il valore $\top$ (/i.e. vero/), allora diciamo che l'istanza *soddisfa il
+  vincolo*.
+
+  A uno *schema di base di dati* si associa un *insieme di vincoli* e sono
+  considerate *lecite* le istanze che soddisfano *tutti i vincoli*.
+
+* Vincoli intrarelazionali
+
+  Un vincolo d'integrità è *intrarelazionale* se il suo soddisfacimento è definito
+  rispetto a *singole relazioni* della base di dati. Talvolta sono le singole
+  tuple (/o i singoli valori/) ad essere coinvolte. Una possibile sintassi per
+  esprimere vincoli di questo tipo è quella delle [[id:2fe5e1f7-1fe0-48dd-bbef-ae1c01b29ad2][proposizioni]] e dei *predicati*.
+
+** Vincolo di dominio
+
+  I vincoli di dominio esprime condizioni sui *singoli valori* di un attributo. In
+  effetti imponendo *limiti al dominio* dello stesso. Uno dei vincoli di dominio
+  violati individuati nell'esempio predcedente potrebbe essere descritto con la
+  seguente espressione:
+
+  $$
+  (\text{Voto}\geq18)\land(\text{Voto}\leq30)
+  $$
+
+** Vincoli di tupla
+
+  I vincoli di tupla esprimono *condizioni* sui *valori di ciascuna tupla*,
+  *indipendentemente* dalle altre tuple. Va notato che i vincoli di tupla si
+  distinguono dai vincoli di dominio in quanto coinvolgono i valori di più
+  attributi. Uno dei vincoli di tupla violati individuati nell'esempio
+  precedente potrebbe essere descritto con le seguenta espressione:
+
+  $$
+  (\neg(\text{Lode}=\text{"lode"})) \lor (\text{Voto}=30)
+  $$
+
+* Chiavi e vincoli di chiave
+
+  Le chiavi e i vincoli di chiave sono senz'altro i *concetti più importanti* del
+  modello relazionale, senza i quali quest'ultimo non avrebbe senso. Osservando
+  la relazione =studente= presentata poc'anzi, si può notare come i
+  valori delle varie tuple sull'attributo =matricola= sono tutti diversi
+  l'uno dall'altro: si può dire che la matricola *identifica univocamente*
+  ciascuno studente. Analogamente, si può notare che nella relazione *non* vi sono
+  *coppie* di tuple con gli *stessi valori* su ciascuno dei tre attributi:
+
+  \begin{center}
+  \text{Nome} \\
+  \text{Cognome} \\
+  \text{Nascita} \\
+  \end{center}
+
+  in questo caso, i *dati anagrafici* identificano univocamente le persone.
+
+  #+begin_center
+  Va osservato che questo, nella maggioranza dei casi reali, non corrisponde al
+  vero. Esistono infatti individui che condividono nome, cognome e data di
+  nascita. Motivo per il quale è stato introdotto il *codice fiscale*.
+  #+end_center
+
+  Intuitivamente, una chiave è un *insieme di attributi* utilizzato per
+  *identificare univocamente* le tuple di una relazione.
+
+** Superchiavi
+
+  Un *insieme di attributi* $K$, è detto *superchiave* di una istanza
+  di relazione $r$, se $r$ non contiene tuple distinte $t_1$ e $t_2$ con $t_1.K
+  = t_2.K$.
+  Formalmente:
+
+  $$
+  \text{Superchiave}(K,r)\Leftrightarrow\nexists t_1,t_2\in r.(t_1.K
+  = t_2.K)
+  $$
+
+** Superchiavi minimali
+
+  Un *insieme di attributi* $K$, è detto *superchiave minimale* (/o semplicemente
+  chiave/) di una istanza di relazione $r$, se non esiste una superchiave $K'$ di
+  $r$ che sia contenuta in $K$ come sottoinsieme proprio.
+
+  $$
+  \text{Chiave}(K,r)\Leftrightarrow \nexist K'\in K.(\text{Superchiave(K,r))
+  $$
+
+** Chiavi primarie
+
+  In presenza di *valori nulli* non è più vero che i valori delle chiavi
+  permettono di *identificare univocamente* le tuple delle relazioni e
+  di *stabilire riferimenti* tra tuple di relazioni diverse. Ad esempio, in
+  questa relazione:
+
+  \begin{table}[h]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|}
+  \hline
+  Matricola & Cognome & Nome  & Nascita    & Corso            \\
+  \hline
+  \const{NIL} & Rossi   & Mario & \const{NIL}     & Ing. Informatica \\
+  4766      & Rossi   & Luca  & 01/05/1995 & Ing. Civile      \\
+  4856      & Neri    & Luca  & \const{NIL}     & \const{NIL}            \\
+  \const{NIL} & Neri    & Luca  & 05/03/1993 & Ing. Civile      \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  si notano problemi di *due tipi*: la prima tupla ha valori nulli su =matricola= e
+  =nascita=, e perciò almeno un attributo di ciascuna chiave; dunque questa tupla
+  *non* è *identificabile in alcun modo*. Inoltre non è possibile, in altre
+  relazioni della base di dati, *fare riferimento* a questa tupla (/visto che
+  andrebbe fatto attraverso il valore di una chiave/). Anche le ultime due tuple
+  nell'esempio presentano un problema: nonostante ciascuna *abbia una chiave*
+  completamente specificata (/i.e. la matricola per la terza e il nome e cognome
+  per la quarta/), la presenza di valori nulli sugli attributi =nascita= e =corso=
+  nel caso della quarta tupla rende di fatto *impossibile capire* se le due tuple
+  facciano riferimento *allo stesso* Luca Neri o meno.
+
+  Questo esempio suggerisce dunque l'esigenza di *porre dei limiti* alla *presenza
+  di valori nulli* nelle chiavi delle relazioni. La soluzione adottata è
+  semplice, e permette di *garantire* *l'identificazione univoca* di tutte le tuple
+  (/e la possibilità di fare riferimento ad esse da parte di altre relazioni/): su
+  una delle chiavi, detta *chiave primaria* si impone un vincolo che *vieta* la
+  presenza di *valori nulli*. Gli attributi che costituiscono le chiavi primarie
+  sono in genere *evidenziati* tramite la *sottolineatura*.
+
+  \begin{table}[h]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|}
+  \hline
+  \underline{Matricola} & Cognome & Nome  & Nascita    & Corso            \\
+  \hline
+  3976 & Rossi & Mario & \textsc{null}      & Ing. Informatica \\
+  4766 & Rossi & Luca  & 01/05/1995 & Ing. Civile      \\
+  4856 & Neri  & Luca  & \textsc{null}      & \textsc{null}    \\
+  5591 & Neri  & Luca  & 05/03/1993 & Ing. Civile      \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+* Vincoli interrelazionali
+
+  Un vincolo d'integrità è *interrelazionale* se coinvolge *più relazioni*. Questa
+  classe di vincoli coinvolge i *riferimenti* tra valori e tra tuple attraverso i
+  valori (/nel caso in cui i suddetti valori siano chiavi primarie/).
+
+
+** Vincoli d'integrità referenziale
+
+  I vincoli d'integrità referenziale sono indubbiamente *la più importante* classe
+  di vincoli interrelazionali. Si prenda ad esempio una base di dati che
+  contiene informazioni relative a =infrazioni= del codice della strada:
+
+  \begin{table}[h]
+  \centering
+  \textsc{Infrazioni}
+  \begin{tabular}{|c|c|c|c|c|c|}
+  \hline
+  \underline{Codice} & Data       & Agente & Articolo & Prov & Numero \\
+  \hline
+  143256 & 25/10/2012 & 567 & 44 & RM & 4E5432 \\
+  987554 & 26/10/2012 & 456 & 34 & RM & 4E5432 \\
+  987557 & 26/10/2012 & 456 & 34 & RM & 2F7643 \\
+  630876 & 15/10/2012 & 456 & 53 & MI & 2F7643 \\
+  539856 & 12/10/2012 & 567 & 44 & MI & 2F7643 \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  contestate da =agenti= della polizia stradale:
+
+  \begin{table}[h]
+  \centering
+  \textsc{Agenti}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  \underline{Matricola} & CF      & Cognome & Nome  \\
+  \hline
+  567 & RSSM\ldots & Rossi & Mario \\
+  456 & NREL\ldots & Neri  & Luigi \\
+  638 & NREP\ldots & Neri  & Piero \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  commesse da automobilisti, a bordo delle rispettive =auto=:
+
+  \begin{table}[h]
+\centering
+\textsc{Auto}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\underline{Prov} & \underline{Numero} & Proprietario & Indirizzo \\
+\hline
+RM & 2F7643 & Verdi Piero & Via Tigli \\
+RM & 1A2396 & Verdi Piero & Via Tigli \\
+RM & 4E5432 & Bini Luca   & Via Aceri \\
+MI & 2F7643 & Luci Gino   & Via Aceri \\
+\hline
+\end{tabular}
+\end{table}
+
+  Le informazioni della relazione =infrazioni= sono rese *significative* e *complete*
+  attraverso il *riferimento* alle altre due relazioni:
+
+  + alla relazione =agenti=, per mezzo dell'attributo =agente=, contiene *matricole*
+    di agenti, corrispondenti alla *chiave primaria* della relazione.
+  + alla relazione =auto=, per mezzo degli attributi =prov= (/i.e. provincia/) e
+    =numero= (/i.e. numero di targa/), che formano a loro volta la *chiave primaria*
+    della relazione.
+
+  I riferimenti sono significativi in quanto i valori nella relazione =infrazioni=
+  sono *uguali* a valori effettivamente *presenti nelle altre due*: se un valore di
+  $\proc{Infrazioni}.\text{Agente}$ non compare come chiave nella relazione
+  =agenti=, allora il riferimento non è efficace.
+
+    Un *vincolo d'integrità referenziale* (/detto anche foreign key/) fra un insieme
+  di attributi $X$ di una relazione $R_1$ e un'altra relazione $R_2$ è
+  *soddisfatto* se i valori su $X$ di ciascuna tupla dell'istanza di $R_1$
+  *compaiono* come valori della *chiave primaria* $K$ dell'istanza di $R_2$. Più
+  formalmente, indicando gli attributi *in ordine*:
+
+  \begin{align*}
+  &X=a_1,a_2,\ldots,a_n \\
+  &K=b_1,b_2,\ldots,b_n \\
+  \end{align*}
+
+  il vincolo è soddisfatto se:
+
+  $$
+  \forall t_1 \in R_1,
+  \forall i \in \{1,\ldots,n\},
+  \exists t_2\in R_2.
+  ((\nexists a \in X : t_1.a = \textsc{nil})
+  \land
+  (t_1[A_i] = t_2[B_i]))
+  $$
+
+  Il ragionamento sull'ordine degli attributi potrebbe a primo impatto *apparire
+  pesante*, in quanto la *corrispondenza* può, in alcuni casi, essere realizzata
+  per mezzo del *nome* degli *attributi* stessi. In generale, però, questo non può
+  accadere, rendendo dunque l'ordinamento essenziale. Si consideri ad esempio
+  una base di dati contenente informazioni sulle =auto=:
+
+  \begin{table}[h]
+  \centering
+  \textsc{Auto}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  \underline{Prov} & \underline{Numero} & Proprietario & Indirizzo \\
+  \hline
+  RM & 1A2396 & Verdi Piero & Via Tigli \\
+  FI & 4E5432 & Bini Luca   & Via Aceri \\
+  FI & T39275 & Bitti Piero & Via Pini  \\
+  RM & 2F7643 & Luci Gino   & Via Noci  \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  coinvolte in =incidenti= stradali:
+
+  \begin{table}[h]
+  \centering
+  \textsc{Incidenti}
+  \begin{tabular}{|c|c|c|c|c|c|}
+  \hline
+  \underline{Codice} & Prov1 & Numero1 & Prov2 & Numero2 & $\ldots$ \\
+  \hline
+  6207 & RM & 2F7643 & FI & T39275 & $\ldots$ \\
+  6974 & FI & 4E5432 & FI & T39275 & $\ldots$ \\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  In questo caso, *non sarà possibile* stabilire la corrispondenza nel vincolo
+  d'integrità referenziale verso dalla relazione =incidenti= alla relazione =auto=
+  per mezzo dei nomi degli attributi, in quanto i nomi in =incidenti= sono *diversi*
+  da quelli della *chiave primaria* in =auto=.

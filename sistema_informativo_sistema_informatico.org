@@ -1,0 +1,148 @@
+:PROPERTIES:
+:ID: 57485b19-4626-4cd3-8649-5f59c74a086a
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: sistema-informativo-sistemo-informatico
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è un sistema informativo? E un sistema informatico?
+
+  Nello svolgimento di *ogni attività*, sia a livello *organizzazioni* di ogni
+  dimensione, sono essenziali la *disponibilità di informazioni* e la *capacità di
+  gestirle*. Ogni organizzazione è dotata di un *sistema informativo*, che
+  organizza e gestisce le informazioni necessarie per *perseguire gli scopi*
+  dell'organizzazione stessa.
+
+  I sistemi informativi *esistono da molto prima* dell'invenzione dei *calcolatori
+  elettronici*; per esempio, gli *archivi delle banche* o gli *istituti anagrafici*
+  esistono da vari secoli. Per indicare la *porzione automatizzata* del sistema
+  informativo viene di solito utilizzato il termine *sistema informatico*.
+
+** Informazione e dato
+
+  Nei sistemi informatici le informazioni vengono [[id:f48aea13-86a5-4886-83e1-f691a03e24e8][inferite da un insieme di
+  dati]], che hanno bisogno di essere rappresentati. Si può distinguere tra il
+  concetto di *informazione* e il concetto di *dato* evidenziando come i *dati da
+  soli* non hanno *alcun significato*, ma solo una volta interpretati e [[id:dc7adbbb-b48f-4848-ab8a-a2fcbd8dc9f3][correlati]]
+  opportunamente, essi forniscono *informazioni*.
+
+  Ad esempio, la stringa /Ferrari/, e il numero $8$, scritti su foglio, sono due
+  dati e *da soli non significano niente*. Se il foglio è relativo alle
+  ordinazioni presso un *ristorante*, allora si potrebbe inferire che è stata
+  ordinata una bottiglia di /spumante Ferrari/ al /tavolo n.8/. Se l'annotazione
+  si trovasse sul taccuino di un /telecronista di Formula 1/, gli stessi dati
+  avrebbero un *significato molto diverso*.
+
+* Basi di dati e DBMS
+
+  L'attenzione ai dati caratterizza da sempre le applicazioni
+  dell'informatica. Ma sistemi software *specificamente dedicati* alla gestione
+  dei dati sono stati realizzati solo a partire dalla metà degli /anni
+  Sessanta/. In assenza di un software specifico, la gestione dei dati è affidata
+  ai *linguaggi di programmazione tradizionali*.
+
+  L'approccio "convenzionale" alla gestione dei dati sfrutta la presenza di *file*
+  per memorizzare i dati in modo persistente sulla *memoria di massa*. Questa
+  metodologia, per quanto di semplice implementazione, si è rivelata presto
+  *inefficace* nella gestioni di *grandi quantità di dati*, nella preservazione
+  della loro *integrità*, e nella *coerenza* del loro *aggiornamento*. Le basi di dati
+  sono state concepite in buona misura per *ovviare a questo tipo di
+  inconvenienti*.
+
+  Un /Data Base Management System/ è un sistema software in grado di gestire
+  collezioni di dati che siano *grandi*, *condivise* e *persistenti*, assicurando la
+  loro *affidabilità* e *privatezza* Un /data base/ (/i.e. base di dati/) è una
+  collezione di dati gestita da un *DBMS*.
+
+* Modellare i dati
+
+  Un *modello dei dati* è un *insieme di concetti* utilizzati per organizzare i dati
+  di interesse e descriverne la struttura in modo che essa risulti /comprensibile
+  a un elaboratore/. Ogni modello dei dati fornisce *meccanismi di strutturazione*,
+  analoghi ai [[id:1bd473c6-11cc-4e73-8252-5bd42aebbf21][costruttori]] di [[id:b9066a32-7759-4b97-a976-0d7cd458636d][tipo]] dei linguaggi di programmazione, che
+  permettono di definire nuovi tipi di dato.
+
+  Il *modello relazionale* dei dati, attualmente il /più diffuso/, permette di
+  definire tipi per mezzo del costruttore *relation*, che consente di organizzare
+  i dati in insiemi di *record a struttura fissa*. Una relazione viene spesso
+  rappresentata per mezzo di una *tabella*, le cui righe rappresentano specifici
+  record e le cui colonne corrispondono ai *campi* dei record.
+
+** Schemi e istanze
+
+  Nelle basi di dati esiste una parte sostanzialmente *invariante nel tempo*,
+  detta *schema della base di dati*, costituita dalle caratteristiche dei dati, e
+  una parte variabile nel tempo, detta *istanza* o *stato* della base di dati,
+  costituita dai valori effettivi.
+
+*** Livelli di astrazione nei DBMS
+
+  La nozione di *modello e di schema* descritta in precedenza può essere
+  ulteriormente sviluppata tenendo presenti altre dimensioni nella descrizione
+  dei dati. In particolare esiste una proposta di architettura standardizzata
+  per DBMS, articolata su *tre livelli*:
+
+  1. Lo *schema logico* costituisce una *descrizione* dell'intera base di dati per
+    mezzo del *modello logico* adottato dal DBMS.
+
+  2. Lo *schema interno* costituisce la *rappresentazione dello schema logico* per
+    mezzo di *strutture fisiche* di *memorizzazione*.
+
+  3. Lo *schema esterno* costituisce la *descrizione di una porzione* della base di
+    dati, per mezzo del modello logico. Spesso riflette il punto di vista di un
+    particolare *utente o insieme di utenti*.
+
+** Indipendenza dei dati
+
+  L'architettura a livelli così definita garantisce *l'indipendenza dei dati*, la
+  principale proprietà dei *DBMS*. In generale, questa proprietà permette a utenti
+  e programmi che utilizzano una base di dati di interagire con essa ad un
+  *elevato livello di astrazione*.
+
+  L'*indipendenza fisica* consente di interagire con il DBMS in modo *indipendente
+  dalla struttura fisica* dei dati.
+
+  L'*indipendenza logica* consente di interagire con il *livello esterno* della base
+  di dati in modo *indipendente dal livello logico*.
+
+  È importante sottolineare che gli *accessi* alla base di dati avvengono *solo
+  attraverso il livello esterno*; è il DBMS che *traduce le operazioni* in termini
+  dei livelli sottostanti. L'architettura a livelli è quindi il meccanismo
+  fondamentale attraverso cui i DBMS realizzano l'indipendenza dei dati.
+
+* Linguaggi delle basi di dati
+
+  I DBMS sono caratterizzati dalla presenza di *molteplici linguaggi* per la
+  gestione dei dati e dalla presenza di *diverse tipologie di utenti*. Su un DBMS
+  è possibile specificare operazioni di vario tipo, in particolare quelle
+  relative agli *schemi* e alle *istanze*. Al riguardo, i linguaggi per basi di dati
+  si distinguono in due categorie:
+
+  *Data Definition Language* (/i.e. DDL/), utilizzati per definire gli *schemi
+  logici*, *esterni* e *fisici* e le *autorizzazioni* per l'accesso.
+
+  *Data Manipulation Language* (/i.e. DML/), utilizzati per l'interrogazione e
+  l'aggiornamento delle *istanze* di basi di dati.
+
+  Va sottolineato che alcuni linguaggi (/e.g. il linguaggio SQL/) presentano in
+  forma integrata le funziuonalità di entrambe le categorie.
+
+* Utenti e progettisti
+
+  Varie *categorie* di persone possono interagire con una base di dati o con un
+  DBMS:
+
+  Il *Database Administrator* è la persona (/o gruppo di persone/) responsabile
+  della progettazione, controllo e amministrazione della base di
+  dati. L'amministratore ha il compito di *mediare* le varie *esigenze* espresse
+  dagli utenti, garantire *prestazioni ottimali* e di assicurare l'*affidabilità*
+  del sistema.
+
+  I *progettisti e programmatori* di applicazioni definizsono e realizzano i
+  programmi che accedono alla base di dati. Essi utilizzano il *DML* oppure i vari
+  strumenti di supporto alla generazione di *interfacce* verso la base di dati.
+
+  Gli *utenti* utilizzano la base di dati per le proprie attività. Gli *utenti
+  finali* utilizzano *transazioni*, cioè programmi che realizzano attività
+  predefinite e di frequenza elevata.

@@ -1,0 +1,424 @@
+:PROPERTIES:
+:ID: 9eadf45f-42fe-4082-9259-21ec4d2eaf13
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: definire-dati-in-sql
+#+author: melt
+#+filetags: :uni:
+
+* Convenzioni notazionali
+
+
+
+* Domini elementari
+
+** Caratteri
+
+  Il dominio =character= permette di rappresentare stringhe. La lunghezza delle
+  stringhe di caratteri può essere *fissa* o *variabile*; per le stringhe di
+  lunghezza variabile si *indica* la lunghezza *massima*. Per ogni schema si può
+  definire una famiglia di caratteri di default. La sintassi è:
+
+  \begin{verbatim}
+character [ varying ] [ ( Lunghezza ) ]
+          [ character set NomeFamigliaCaratteri ]
+\end{verbatim}
+
+
+** Tipi numerici esatti
+
+  Questi domini permetto di rappresentare *valori esatti*, *interi* o con una *parte
+  decimale* di *lunghezza prefissata* (/e.g. valori monetari/). SQL mette a
+  disposizione *quattro* diversi *tipi numerici* esatti:
+
+  \begin{verbatim}
+  numeric  [ ( Precisione [ , Scala ] ) ]
+  decimal  [ ( Precisione [ , Scala ] ) ]
+  integer
+  smallint
+  bigint
+  boolean
+  \end{verbatim}
+
+  I domini =numeric= e =decimal= rappresentano numeri in *base decimale*. Il parametro
+  =Precisione= specifica il numero di cifre significative: con un dominio
+  =decimal(4)= si possono rappresentare valori in $[-9.999,+9.999]$. Mediante il
+  parametro =Scala= si specifica la *scala di rappresentazione*. Se per esempio si
+  vogliono rappresentare valori precisi sino al centesimo, si assegnerà a =Scala=
+  il valore 2. Per specificare la scala bisogna anche specificare la precisione,
+  e la *precisione* comprende la *rappresentazione* della *parte frazionaria*; quindi,
+  con un dominio =numeric(6,4)= si potranno rappresentare valori in
+  $[-99.9999,+99.9999]$.
+
+  La differenza tra i domini =numeric= e =decimal= consiste nel fatto che la
+  *precisione* per il dominio =numeric= rappresenta un *valore esatto*, mentre per il
+  dominio =decimal= costituisce un *requisito minimo*. I due tipi si comportano
+  quindi diversamente: con un dominio =numeric(4)= si possono rappresentare valori
+  con *esattamente* 4 cifre significative, mentre con un dominio =decimal(4)= il
+  DBMS potrebbe internamente utilizzare un numero *maggiore* di cifre
+  significative, garantendo *almeno* 4.
+
+  Nei casi in cui *non interessa* avere una *rappresentazione* della parte
+  *frazionaria* è possibile usare i domini =integer= e =smallint=. Il dominio =boolean=
+  permette di rappresentare singoli valori booleani (=true= e =false=). Il dominio
+  =bigint= si aggiunge ai domini numerici esatti =smallint= e =integer=. Lo standard
+  non specifica i limiti di rappresentazione del dominio, ma impone solamente
+  che essi non siano inferiori a quelli del dominio =integer=.
+
+** Tipi numerici approssimati
+
+  Per la rappresentazione di *valori reali* approssimati (/i.e. in notazione
+  scientifica/), SQL fornisce i seguenti tipi:
+
+  \begin{verbatim}
+  float  [ ( Precisione ) ]
+  real
+  double precision
+  \end{verbatim}
+
+  Tutti questi domini permettono di descrivere numeri approssimati mediante una
+  rappresentazione in *mantissa e esponente*.
+
+** Istanti temporali
+
+  Questi domini permettono di rappresentare *istanti* di tempo e offrono tre
+  diverse forme:
+
+  \begin{verbatim}
+  date
+  time       [ ( Precisione ) ] [ with time zone ]
+  timestamp  [ ( Precisione ) ] [ with time zone ]
+  \end{verbatim}
+
+  Ciascuno di questi domini è un dato strutturato. Il dominio =date= ammette i
+  campi =year=, =month= e =day=, il dominio =time= ammette i campi =hour=, =minute= e
+  =second=, infine =timestamp= ammette tutti i campi, da =year= a =second=. Sia per =time=
+  sia per =timestamp= è possibile specificare una precisione.
+
+  L'opzione =with time zone= è permette di accedere a due campi =timezone_hour= e
+  =timezone_minute= che rappresentano la differenza di fuso orario tra l'ora
+  locale e l'ora universale (/i.e Coordinated Universal Time o UTC/).
+
+** Intervalli temporali
+
+  Questi domini permetteno di rappresentare *intervalli* di tempo, come per
+  esempio la durata di un evento. La sintassi è:
+
+  \begin{verbatim}
+  interval PrimaUnitàDiTempo [ to UltimaUnitàDiTempo ]
+  \end{verbatim}
+
+  =PrimaUnitàDiTempo= e =UltimaUnitàDiTempo= definiscono le unità di misura che
+  devono essere usate, dalla più precisa alla meno precisa. È così possibile
+  definire domini come =interval year to month= per indicare che la durata
+  dell'intervallo di tempo deve essere misurata in numero di anni e di mesi. Si
+  noti che l'insieme delle unità di misura è diviso in due insiemi distinti:
+  =year= e =month= da una parte, e le unità da =day= a =second= dall'altra.
+
+  Così =interval year(5) to month= permette di rappresentare intervalli fino a
+  99.999 anni e 11 mesi, mentre =interval day(4) to second(6)= permette di
+  rappresentare intervalli sino a 9.999 giorni, 23 ore, 59 minuti e 59,999999
+  secondi, con una precisione al milionesimo di secondo.
+
+** BLOB, CLOB
+
+  I domini =BLOB= e =CLOB= permettono di rappresentare oggetti di grandi dimensioni,
+  costituiti da una sequenza arbitraria di valori binari (=BLOB=, /binary large
+  object/) o di caratteri (=CLOB=, /character large object/). Per entrambi i domini
+  il sistema garantisce solo di memorizzare il valore, ma non permette che il
+  valore venga utilizzato come criterio di selezione per le
+  interrogazioni.
+
+* Definizione di schema
+
+  SQL consente la definizione di uno [[id:e55047f1-c43f-4ecf-b16c-5e8c3b905dfa][schema di base di dati]] come collezione di
+  oggetti (/i.e. tabelle, domini, viste/). Uno schema viene definito dalla seguente
+  sintassi:
+
+  \begin{verbatim}
+  create schema [ NomeSchema ] [ [ authorization ] Autorizzazione ]
+                { DefElementoSchema }
+  \end{verbatim}
+
+  /Autorizzazione/ rappresenta il nome dell'utente proprietario dello schema; se il
+  termine viene omesso, si assume che il proprietario sia l'utente che ha lanciato
+  il comando. Il nome dello schema può essere omesso, e in tal caso si assume come
+  nome dello schema il nome del proprietario. Dopo il comando di =create schema=,
+  compaiono le definizioni dei suoi componenti. Non è necessario che la definizione
+  di tutti i componenti avvenga contemporaneamente alla creazione dello schema, ma
+  può anzi avvenire in più fasi successive.
+
+* Definizione delle tabelle
+
+  Una tabella SQL è costituita da una collezione ordinata di attributi e da un
+  insieme di vincoli. Lo schema della tabella =Dipartimento= viene per esempio
+  definito tramite la seguente istruzione SQL:
+
+  \begin{verbatim}
+  create table Dipartimento
+  (
+      Nome       varchar(20) primary key,
+      Indirizzo  varchar(50),
+      Città      varchar(20)
+  )
+  \end{verbatim}
+
+  La sintassi per la definizione delle tabelle è:
+
+  \begin{verbatim}
+  create table NomeTabella
+  ( NomeAttributo Dominio [ValoreDiDefault] [ Vincoli ]
+  { , NomeAttributo Dominio [ValoreDiDefault] [ Vincoli ] }
+    AltriVincoli
+  )
+  \end{verbatim}
+
+  Una tabella è inizialmente vuota e il creatore possiede tutti i privilegi
+  sulla tabella, cioè i diritti di accedere al suo contenuto e di modificarlo.
+
+* Definizione dei domini
+
+  Nella definizione delle tabelle si può far riferimento ai domini predefiniti
+  del linguaggio, o a domini definiti dall'utente a partire dai domini
+  predefiniti, tramite la primitiva =create domain=:
+
+  \begin{verbatim}
+  create domain NomeDominio as TipoDiDato
+                             [ ValoreDiDefault ]
+                             [ Vincolo ]
+  \end{verbatim}
+
+  La dichiarazione di nuovi domini permette di associare un insieme di vincoli a
+  un nome di dominio, il che rende il codice riusabile e mantenibile.
+
+  Esiste una stretta relazione tra la definizione dei domini degli attributi e
+  la definizione dei [[id:b9066a32-7759-4b97-a976-0d7cd458636d][tipi di dato]] delle variabili in un linguaggio di
+  programmazione di alto livello.
+
+* Vincoli intrarelazionali
+
+  Sia nella definizione dei domini sia nella definizione delle tabelle è
+  possibile dichiarare [[id:5efa4128-46fe-470f-aa58-8c270c03b0d4][vincoli intrarelazionali]].
+
+** Not null
+
+  Il vincolo =not null= indica che il *valore nullo* non è ammesso come valore
+  dell'attributo; in tal caso, il valore dell'attributo deve *sempre* essere
+  *specificato*, tipicamente in fase di [[id:e5dcefbf-7ba9-4b13-8e0c-b6f71d0c944b][inserimento]] (/a meno che all'attributo non
+  sia associato un valore di default non-nullo/). Il vincolo viene specificato
+  facendo seguire alla dichiarazione dell'attributo la dichiarazione =not null=:
+
+  \begin{verbatim}
+  Cognome varchar(20) not null
+  \end{verbatim}
+
+** Unique
+
+  Il vincolo =unique= di applica a *un insieme* di attributi di una tabella e *impone*
+  che i *valori* degli attributi (/o dell'attributo, nel caso di un [[id:8a7e6b26-9789-44c3-b1c5-2044c076224a][singoletto]]/)
+  siano una *superchiave* o una *chiave*. La dichiarazione di questo vincolo può
+  avvenire in due modi, a seconda che l'oggetto della dichiarazione sia:
+
+  + un *singoletto*:
+
+  \begin{verbatim}
+  Matricola character(6) unique
+  \end{verbatim}
+
+  + un *insieme* con cardinalità *maggiore di uno*:
+
+  \begin{verbatim}
+  unique ( Attributo { , Attributo } )
+  \end{verbatim}
+
+  , ad esempio:
+
+  \begin{verbatim}
+  Nome      varchar(20)   not null,
+  Cognome   varchar(20)   not null,
+  unique (Cognome,Nome)
+  \end{verbatim}
+
+  si noti che la precedente dichiarazione è ben diversa da una dichiarazione
+  come:
+
+  \begin{verbatim}
+  Nome      varchar(20)   not null unique,
+  Cognome   varchar(20)   not null unique
+  \end{verbatim}
+
+  Nel primo caso infatti si impone che nella tabella non ci siano due righe che
+  abbiano *stesso nome* e *stesso cognome*, nel secondo si impone che non ci siano
+  righe in cui compaiono lo stesso nome *o* lo stesso cognome.
+
+** Primary key
+
+  Il vincolo =primary key= permette di dichiarare per ciascuna tabella una *chiave
+  primaria* (/si noti che invece è possibile dichiarare un numero arbitrario di
+  superchiavi col vincolo/ =unique=). Come il vincolo =unique=, il vincolo =primary
+  key= può essere dichiarato su un insieme di attributi. Visto che, *per
+  definizione*, gli attributi (/o l'attributo/) che costituiscono la chiave
+  primaria *non* possono assumere valore nullo; la dichiarazione =primary key=
+  implica per l'insieme di attributi la dichiarazione =not null=. Ad esempio:
+
+  \begin{verbatim}
+  Nome      varchar(20),
+  Cognome   varchar(20),
+  primary key (Cognome,Nome)
+  \end{verbatim}
+
+* Vincoli interrelazionali
+
+  Il vincolo =foreign key= permette di dichiarare un *vincolo d'integrità
+  referenziale* tra il *valore* di un insieme di attributi della tabella *interna* e
+  una *superchiave* (/tipicamente la chiave primaria/) della tabella *esterna*. Il
+  vincolo può essere dichiarato in *due modi*, a seconda che l'insieme di
+  attributi della tabella *interna* sia:
+
+  + un *singoletto*, con la keyword =references=:
+
+  \begin{verbatim}
+  create table Impiegato
+  (
+      Matricola   character(6) primary key,
+      Nome        varchar(20) not null,
+      Cognome     varchar(20) not null,
+      Dipart      varchar(15)
+                  references Dipartimento(NomeDip),
+      Ufficio     numeric(3),
+      Stipendio   numeric(9) default 0,
+      unique (Cognome,Nome)
+  )
+  \end{verbatim}
+
+  + un *insieme* con cardinalità *maggiore di uno*, con la keyword =foreign key=:
+
+  \begin{verbatim}
+  foreign key (Nome,Cognome)
+              references Anagrafica(Nome,Cognome)
+  \end{verbatim}
+
+  Si noti che la *corrispondenza* tra gli attributi *interni* e quelli *esterni*
+  avviene in maniera *posizionale*. Per tutti i vincoli già presentati, quando il
+  DMBS rileva una *violazione*, l'operazione di *aggiornamento* viene semplicemente
+  rifiutata, notificando un'errore. Si noti che le principali operazioni di
+  aggiornamento; modifica e rimozione, si dichiarano rispettivamente con le
+  keyword =on update=, =on delete=. Per i vincoli d'integrità referenziale invece,
+  il sistema permette di scegliere quale *effetto collaterale* si verifica a
+  seguito di una violazione: nel caso di un'operazione sulla *tabella interna*,
+  questa viene semplicemente rifiutata. Nel caso di un'operazione sulla *tabella
+  esterna* invece, SQL dispone di diverse *politiche di aggiornamento*:
+
+    + =cascade=: il nuovo valore dell'attributo della tabella esterna viene
+      riportato su tutte le corrispondenti righe della tabella interna;
+    + =set null=: il nuovo valore dell'attributo della tabella esterna viene
+      riportato su tutte le corrispondenti righe della tabella interna;
+    + =set default=: il nuovo valore dell'attributo della tabella esterna viene
+      riportato su tutte le corrispondenti righe della tabella interna;
+    + =no action=: il nuovo valore dell'attributo della tabella esterna viene
+      riportato su tutte le corrispondenti righe della tabella interna;
+
+  La politica di aggiornamento viene specificata immediatamente *dopo il vincolo
+  di integrità*:
+
+  \begin{verbatim}
+  on (delete | update)
+     {cascade | set null | set default | no action}
+  \end{verbatim}
+
+  Ad esempio, con la seguente definizione si stabilisce una politica di =set null=
+  sulle rimozioni e di =cascade= per gli update.
+
+  \begin{verbatim}
+  create table Impiegato
+  (
+      Matricola   character(6),
+      Nome        varchar(20) not null,
+      Cognome     varchar(20) not null,
+      Dipart      varchar(15)
+                  references Dipartimento(NomeDip)
+                  on delete set null
+                  on update cascade,
+      Ufficio     numeric(3),
+      Stipendio   numeric(9) default 0,
+      primary key(Matricola),
+      unique (Cognome,Nome)
+  )
+  \end{verbatim}
+
+* Modifica degli schemi
+
+  SQL fornisce primitive per la manipolazione degli schemi delle basi di dati,
+  che permettono di modificare le definizioni di tabelle precedentemente
+  introdotte. I comandi utilizzati a questo fine sono =alter= e =drop=.
+
+** Alter
+
+  Il comando =alter= permette di modificare domini e schemi di tabelle. Il
+  comando può assumere varie forme:
+
+  \begin{verbatim}
+  alter domain NomeDominio ( set default ValoreDefault |
+                             drop default |
+                             add constraint DefVincolo |
+                             drop constraint NomeVincolo )
+  alter table NomeTabella (
+          alter column NomeAttributo ( set default NuovoDefault |
+                                       drop default ) |
+          add constraint DefVincolo |
+          drop constraint NomeVincolo |
+          add column DefAttributo |
+          drop column NomeAttributo )
+  \end{verbatim}
+
+  Tramite =alter domain= e =alter table= è possibile aggiungere e rimuovere
+  vincoli e modificare i valori di default associati ai domini e agli
+  attributi; è inoltre possibile aggiungere ed eliminare attributi e vincoli
+  sullo schema di una tabella. Si noti che quando si definisce un nuovo
+  vincolo, questo deve essere soddisfatto dai dati già presenti; se l'istanza
+  contiene delle violazioni per il nuovo vincolo, l'inserimento viene
+  rifiutato.
+
+  Per esempio, il seguente comando estende lo schema della tabella
+  =Dipartimento= con un attributo =NroUff= che permette di rappresentare il
+  numero di uffici di cui il dipartimento è dotato:
+
+  \begin{verbatim}
+  alter table Dipartimento add column NroUff numeric(4)
+  \end{verbatim}
+
+** Drop
+
+  Il comando =drop= permette di rimuovere dei componenti, siano essi schemi,
+  domini, tabelle, viste o asserzioni. Il comando rispetta la sintassi:
+
+  \begin{verbatim}
+  drop ( schema | domain | table | view | assertion ) NomeElemento
+       [ restrict | cascade ]
+  \end{verbatim}
+
+  L'opzione =restrict= specifica che il comando non deve essere eseguito in
+  presenza di oggetti /non vuoti/: uno schema non è rimosso se contiene tabelle
+  o altri oggetti; un dominio non è rimosso se appare in qualche definizione
+  di tabella; una tabella non è rimossa se possiede delle righe o se è
+  presente in qualche definizione di tabella o vista; infine, una vista non è
+  rimossa se è utilizzata nella definizione di altre tabelle o viste.
+  L'opzione =restrict= è l'opzione di default.
+
+  Con l'opzione =cascade= invece, tutti gli oggetti specificati devono essere
+  rimossi. Quando si rimuove uno schema non vuoto, anche tutti gli oggetti che
+  fanno parte dello schema vengono eliminati. Rimuovendo un dominio che
+  compare nella definizione di qualche attributo, l'opzione =cascade= fa sì che
+  il nome di dominio venga rimosso, ma gli attributi che sono stati definiti
+  utilizzando quel dominio rimangono associati al medesimo dominio elementare.
+  Se, per esempio, viene eliminato il dominio =StringaLunga=, definito come
+  =varchar(100)=, tramite il comando =drop domain StringaLunga cascade=, allora
+  tutti gli attributi definiti su quel dominio assumeranno direttamente il
+  dominio =varchar(100)=.
+
+  In generale l'opzione =cascade= attiva una reazione a catena, per cui tutti
+  gli elementi che dipendono da un elemento rimosso vengono rimossi, e questo
+  fino a che non si giunge in una situazione in cui non esistono dipendenze non
+  risolte. Bisogna perciò usare estrema cautela nell'uso di questa opzione, in
+  quanto può capitare che, a causa di qualche dipendenza sfuggita all'analisi,
+  il comando abbia un effetto molto diverso da quello voluto.

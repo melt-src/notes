@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: 31fe378e-900f-4003-8a10-55ab170cae9d
+:CREATED: [2025-09-29 Tue 01:00]
+:BOOK_TITLE: The C Programming Language - B. Kernighan, D. Ritchie
+:END:
+#+title: c-language
+#+author: melt
+#+filetags: :uni:index:

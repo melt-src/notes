@@ -1,0 +1,261 @@
+:PROPERTIES:
+:ID: 47ef8780-d993-47ec-9f24-db74d9ab2d7e
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: va-esponenziale
+#+author: melt
+#+filetags: :uni:
+
+* Variabili aleatorie Esponenziali
+
+  Spesso in analisi statistica, quando si studia un [[id:c0bf687b-0657-46c4-8283-8d73ae73e27f][esperimento di Poisson]], è
+  interessante modellare il tempo di attesa tra due successi consecutivi. Ad
+  esempio il tempo di emissione di una particella radioattiva da un
+  atomo. Allora, la [[id:da10820e-0eb7-4d64-9d8e-20795a7128cc][variabile aleatoria assolutamente continua]] $X$ che
+  restituisce il tempo che trascorre tra un successo e l'altro è detta variabile
+  *esponenziale* di parametro $\lambda$ (/i.e. la frequenza dell'esperimento di
+  Poisson/) se assume i valori reali positivi:
+
+  #+begin_latex
+
+  $$
+  X(\Omega)=[0,+\infty)
+  $$
+
+  #+end_latex
+
+  si indica con:
+
+  #+begin_latex
+
+  $$
+  X\sim\text{Exp}(\lambda)
+  $$
+
+  #+end_latex
+
+** Trasformazioni
+
+  Così come visto per le [[id:87df0b0d-478b-4cc1-b1cd-2c1a5dbb6ad7][uniformi]], è possibile generare una variabile
+  esponenziale a partire da una variabile uniforme standard $Y \sim U(0, 1)$
+  tramite la *trasformazione logaritmica*:
+
+  #+begin_latex
+
+  $$
+  \text{Se } Y \sim U(0, 1) \implies X = -\frac{1}{\lambda} \ln(Y) \sim \text{Exp}(\lambda)
+  $$
+
+  #+end_latex
+
+** Densità e distribuzione
+
+  La densità di una esponenziale è definita come:
+
+  #+begin_latex
+
+  \[
+  f_X(x) = \begin{cases} \lambda e^{-\lambda x} & \text{se } x \geq 0 \\ 0 & \text{se } x < 0 \end{cases}
+  \]
+
+  #+end_latex
+
+
+  affinché $f_X$ sia una densità valida, l'integrale su tutto $\mathbb{R}$ deve
+  essere unitario. Sfruttando i teoremi fondamentali dell'[[id:2037aab7-284b-46e2-b4b6-5dd90ac031e7][integrale]]:
+
+  #+begin_latex
+
+  $$
+  \int_{-\infty}^{+\infty} f_X(x) \, dx = \int_{0}^{+\infty} \lambda e^{-\lambda x} \, dx = \left[ -e^{-\lambda x} \right]_{0}^{+\infty} = -e^{-\infty} - (-e^0) = 1
+  $$
+
+  #+end_latex
+
+  per ogni intervallo:
+
+  #+begin_latex
+
+  $$
+  [s, t] \subseteq [0, \infty)
+  $$
+
+  #+end_latex
+
+  la probabilità che l'evento si verifichi in tale finestra temporale (/i.e. la
+  distribuzione/) è:
+
+  #+begin_latex
+
+  \begin{align*}
+  P(X \in [s, t]) &= \int_{s}^{t} \lambda e^{-\lambda x} \, dx \\
+  &= \left[ -e^{-\lambda x} \right]_{s}^{t} = e^{-\lambda s} - e^{-\lambda t}
+  \end{align*}
+
+  #+end_latex
+
+  , graficamente:
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      axis lines=middle,
+      inner axis line style={=>},
+      xlabel={$x$}, ylabel={$f_X(x)$},
+      ticks=none,
+      ymin=0, ymax=1.2,
+      xmin=-0.5, xmax=6.5,
+      width=9cm, height=5cm,
+      domain=0:6, samples=100
+    ]
+      % Curva esponenziale con lambda = 0.8
+      \addplot [name path=curve, red, thick] {0.8*exp(-0.8*x)};
+      \path [name path=axis] (axis cs:0,0) -- (axis cs:6,0);
+
+      % Area s-t
+      \def\s{1.5} \def\t{3.5}
+      \addplot [green!30!black] fill between [
+        of=curve and axis,
+        soft clip={domain=\s:\t}
+      ];
+
+      \draw [dashed, gray] (axis cs:\s,0) -- (axis cs:\s,0.24);
+      \draw [dashed, gray] (axis cs:\t,0) -- (axis cs:\t,0.04);
+
+      \node at (axis cs:\s, -0.15) {$s$};
+      \node at (axis cs:\t, -0.15) {$t$};
+      \node [anchor=west] at (axis cs:2.5, 0.4) {\small $P(X \in [s,t])$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex
+
+** Funzione di ripartizione
+
+  L'accumulo di probabilità di una variabile esponenziale $X \sim \text{Exp}(\lambda)$
+  è descritto da una saturazione asintotica verso l'unità, tipica dei tempi di
+  attesa.
+
+  #+begin_latex
+
+  \[
+  F_X(x) = \begin{cases} 0 & \text{se } x < 0 \\ 1 - e^{-\lambda x} & \text{se } x \geq 0 \end{cases}
+  \]
+
+  #+end_latex
+
+  Si osservi come la curva tenda asintoticamente al valore $1$ per $x \to \infty$:
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      axis lines=middle,
+      inner axis line style={=>},
+      xlabel={$x$}, ylabel={$F_X(x)$},
+      ymin=0, ymax=1.3,
+      xmin=-0.5, xmax=6,
+      xtick={0}, ytick={1},
+      width=9cm, height=6cm,
+      domain=0:6, samples=100,
+    ]
+      % Tratto x < 0
+      \draw[red, ultra thick] (axis cs:-0.5,0) -- (axis cs:0,0);
+
+      % Curva 1 - exp(-x)
+      \addplot[red, ultra thick] {1 - exp(-0.8*x)};
+
+      % Asintoto
+      \draw[dashed, blue] (axis cs:0,1) -- (axis cs:6,1)
+        node[pos=0.8, above, font=\scriptsize] {Asintoto $y=1$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex
+
+** Valore atteso
+
+  Il valore atteso è l'inverso della frequenza $\lambda$:
+
+  #+begin_latex
+
+  $$
+  E[X] = \int_{0}^{+\infty} x \lambda e^{-\lambda x} \, dx = \dots = \frac{1}{\lambda}
+  $$
+
+  #+end_latex
+
+** Varianza
+
+  La [[id:c78b2a1e-6ba6-497e-8c0b-bff2aacddcc7][varianza]] di una variabile esponenziale misura la dispersione del tempo
+  di attesa ed è pari al quadrato dell'inverso della frequenza:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X] = \frac{1}{\lambda^2}
+  $$
+
+  #+end_latex
+
+  Si ricava applicando la definizione $\text{Var}[X] = E[X^2] - (E[X])^2$, integrando
+  per parti il secondo momento:
+
+  #+begin_latex
+
+  $$
+  E[X^2] = \int_{0}^{+\infty} x^2 \lambda e^{-\lambda x} \, dx = \dots = \frac{2}{\lambda^2}
+  $$
+
+  #+end_latex
+
+  da cui:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X] = \frac{2}{\lambda^2} - \left(\frac{1}{\lambda}\right)^2 = \frac{1}{\lambda^2}
+  $$
+
+  #+end_latex
+** Esempio applicativo: tempo di arrivo di un cliente
+
+  Si consideri uno sportello bancario in cui l'arrivo dei clienti segue un
+  [[id:c0bf687b-0657-46c4-8283-8d73ae73e27f][esperimento di Poisson]] con una frequenza media di $\lambda = 0,1$ clienti al
+  minuto. Sia $X$ la variabile aleatoria che misura il /tempo di attesa (in
+  minuti) prima dell'arrivo del prossimo cliente/. Assumiamo $X \sim
+  \text{Exp}(0,1)$. Allora il tempo di attesa atteso (/suona male, lo so/):
+
+  #+begin_latex
+
+  $$
+  E[X] = \frac{1}{\lambda} = \frac{1}{0,1} = 10 \text{ minuti}
+  $$
+
+  #+end_latex
+
+  mentre la probabilità che il prossimo cliente arrivi entro 5 minuti $P(X \le
+  5)$ è, sfruttando la funzione di ripartizione:
+
+  #+begin_latex
+
+  $$
+  P(X \le 5) = F_X(5) = 1 - e^{-\lambda \cdot 5} = 1 - e^{-0,1 \cdot 5} = 1 - e^{-0,5} \simeq 0,393 = 39,3\%
+  $$
+
+  #+end_latex
+
+  mentre la probabilità che arrivi tra più di 15 minuti $P(X > 15)$ è:
+
+  #+begin_latex
+
+  $$
+  P(X > 15) = 1 - F_X(15) = e^{-0,1 \cdot 15} = e^{-1,5} \simeq 0,223 = 22,3\%
+  $$
+
+  #+end_latex

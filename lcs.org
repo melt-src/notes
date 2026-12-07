@@ -1,0 +1,195 @@
+:PROPERTIES:
+:ID: afa046c2-b2dc-4fef-9c55-e22c6a7ab6b6
+:CREATED: [2026-10-10 Sat 21:20]
+:END:
+#+title: lcs
+#+author: melt
+#+filetags: :uni:
+#+latex_header_extra: \tcolorboxenvironment{codebox}{
+#+latex_header_extra:  colback=gray!7,
+#+latex_header_extra:  colframe=gray!30,
+#+latex_header_extra:  boxrule=0.6pt,
+#+latex_header_extra:  arc=2mm,
+#+latex_header_extra:  left=8pt,
+#+latex_header_extra:  right=8pt,
+#+latex_header_extra:  top=6pt,
+#+latex_header_extra:  bottom=6pt,
+#+latex_header_extra:  before skip=12pt,
+#+latex_header_extra:  after skip=12pt,
+#+latex_header_extra:  breakable
+#+latex_header_extra:}
+
+* Il problema Longest Common Subsequence
+
+  *Longest Common Subsequence* (/i.e. la più lunga sottosequenza comune/), è un
+  problema che ha per input due o più [[id:02ce80e8-b795-4b9d-8768-f9550b49a385][sequenze]] di simboli appartenenti ad un
+  alfabeto $\Sigma$. Come il nome suggerisce, tale problema consiste nel
+  calcolare la più lunga sottosequenza di simboli comune alle n sequenze;
+  formalmente, Z è definita come: $|Z|=\max\{|W|:W\sqsubseteq X\landW
+  \sqsubseteq Y\}$. Il problema *LCS* ha diverse applicazioni biologiche: ad
+  esempio, per stabilire quanto due organismi siano simili o "imparentati",
+  spesso si confrontano i loro DNA alla ricerca di sottosequenze comuni. Date le
+  sequenze di DNA:
+
+  * X = =AGTGCGCGGCC=
+  * Y = =GAATGCCG=
+
+  , alcune sottosquenze comuni sono:
+
+  * $Z_1$ = =AG=
+  * $Z_2$ = =GCG=
+  * $Z_3$ = =GTGCCG=
+  * $Z_4$ = =ATGCCG=
+
+  in questo caso, $Z_3$ e $Z_4$ sono LCS. È possibile progettare un algoritmo
+  usando la [[id:7b9c983c-3fce-403b-9694-66fc3fbb7956][programmazione dinamica]] che ne calcoli la LCS.
+
+** Definire la struttura di una LCS
+
+  Date X e Y tali che:
+
+  #+begin_latex
+
+  $$X=\langle x_1, \ldots, x_m \rangle,Y=\langle y_1\ldots, y_n\rangle$$
+
+  #+end_latex
+
+  , sia $Z^{(n,m)}$ una LCS tra X e Y, e $c_{m,n}$ il
+  coefficiente che rappresenta la lunghezza di quest'ultima.
+
+  * Si può descrivere la struttura di $Z^{(m,n)}$ e quindi la soluzione al
+    problema mediante un approccio ricorsivo: definendo sottoproblemi più
+    semplici e descrivendo la soluzione come la combinazione di questi ultimi.
+  * Le sottostrutture più "semplici" non sono altro che *sequenze più brevi*.
+  * Uno dei modi più semplici di ottenere una sequenza $X'$ più breve, partendo
+    da una sequenza $X$ è quello di considerarne un *prefisso*: $X_i$.
+  * La LCS tra due prefissi di X e Y, chiamati $X_i$ e $Y_j$, si indica con
+    $Z^{(i,j)}$.
+
+  Il numero di prefissi di X è m + 1 (/considerando anche il prefisso di
+  lunghezza 0, la sequenza vuota/), in maniera simile il numero di prefissi di Y
+  è n + 1, dunque il numero di sottostrutture (/e quindi di sottoproblemi/)
+  ottenuti è (m + 1)(n + 1). È possibile sfruttare tutti i sottoproblemi per
+  calcolare la soluzione al problema principale?
+
+** Calcolare ricorsivamente una LCS
+
+  Per calcolare ricorsivamente una LCS è necessario definire un caso base e un
+  passo ricorsivo:
+
+*** Caso base
+
+  L'unico caso in cui il calcolo di una LCS tra due sequenze X e Y non richiede
+  di ricorrere ad alcuna sottostruttura più semplice (/o sequenza più breve/) si
+  verifica quando almeno una delle due è la sequenza vuota.
+
+  Tutte le istanze del tipo: $Z^{(0,j)},Z^{(i,0)}$, per definizione di
+  sottosequenza, sono sequenze vuote $\langle\rangle$ con coefficienti:
+  $c_{0,j}=c_{i,0}=0$. Il caso base sarà dunque quello in cui: $i=0\lor j=0$.
+
+*** Passo ricorsivo
+
+  Il passo ricorsivo si verifica quando $i>0\land j>0$. Per definizione le due
+  istanze $X_i$ e $Y_j$ hanno almeno un elemento. Siano dunque $x_i$ e $y_j$ i
+  loro rispettivi simboli terminali; gli scenari possibili sono solo due:
+
+  a) se $x_i=y_j$, allora:
+
+  #+begin_latex
+
+$$Z^{(i,j)}=Z^{(i-1,j-1)}\mid x_i\text{, con }c_{i,j}=c_{i-1,j-1}+1$$
+
+  #+end_latex
+
+  intuitivamente: se i due simboli terminali delle sequenze $X_i$ e $Y_j$ sono
+  uguali, allora $x_i$ è un simbolo comune alle due sequenze. Sicuramente
+  concatenando $x_i$ alla soluzione per i due "prefissi più piccoli" $X_{i-1}$ e
+  $Y_{j-1}$ si otterrà la LCS per $X_i$ e $Y_j$.
+
+  b) se $x_i\neq y_j$, allora:
+
+  #+begin_latex
+
+  \[Z^{(i,j)}=\begin{cases}Z^{(i-1,j)}&\text{se } c_{i-1,j}\geq c_{i,j-1} \\Z^{(i,j-1)}&\text{se } c_{i,j-1}\geq c_{i-1,j}\end{cases}
+  ,\text{ con }c_{i,j}=\max\{c_{i-1,j},c_{i,j-1}\}\]
+
+  #+end_latex
+
+  in questo caso uno dei due simboli non fa parte della soluzione; si tiene
+  dunque la "soluzione migliore", scartando $x_i$ o $y_j$ a seconda di quale
+  scelta massimizza la lunghezza di $Z^{(i,j)}$.
+
+  Il calcolo ricorsivo richiederebbe di calcolare combinatoriamente ogni
+  possibile soluzione, scegliendo la più lunga. Con un approccio bottom-up, è
+  possibile ottimizzare notevolmente il calcolo (/che altrimenti avrebbe
+  complessità esponenziale/).
+
+** Calcolare bottom-up una LCS
+
+  La programmazione dinamica, grazie ad un approccio ricorsivo *bottom-up*,
+  permette di ottimizzare notevolmente la complessità computazionale
+  dell'algoritmo. Si procede calcolando i coefficienti $c_{i,j}$ relativi a
+  ciascun sottoproblema, conservandoli in una matrice di dimensione (m+1)(n+1)
+  (/i.e. il numero di sottoproblemi/). Così facendo la cella (m+1,n+1) conterrà la
+  lunghezza della soluzione del problema principale. Per facilitare la
+  ricostruzione della struttura della soluzione, si mantiene inoltre una
+  tabella di puntatori, in cui ciascun puntatore (i,j) indica la cella (/nella
+  matrice dei coefficienti/) contenente la soluzione ottimale al problema di
+  dimensione (i,j):
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{LCS-Length}(X, Y, m, n)$}
+  \li let $c[0..m, 0..n]$ be a new matrix
+  \li \For $i \gets 1$ \To $m$
+  \li     \Do $c[i, 0] \gets 0$
+          \End
+  \li \For $j \gets 0$ \To $n$
+  \li     \Do $c[0, j] \gets 0$
+          \End
+  \li \For $i \gets 1$ \To $m$ \Comment riempie la matrice per riga
+  \li     \Do
+          \For $j \gets 1$ \To $n$
+  \li         \Do
+              \If $x_i = y_j$
+  \li             \Then $c[i, j] \gets c[i-1, j-1] + 1$
+  \li             \ElseIf $c[i-1, j] \ge c[i, j-1]$
+  \li             \Then $c[i, j] \gets c[i-1, j]$
+  \li             \Else \Then $c[i, j] \gets c[i, j-1]$
+                  \End
+              \End
+          \End
+  \li \Return $c$ and $b$
+  \end{codebox}
+
+  #+end_latex
+
+  questo algoritmo iterativo calcola la soluzione in tempo e
+  spazio $\Theta(n\cdot m)$.
+
+** (Ri)costruire una LCS
+
+  Per calcolare anche la struttura della soluzione, è sufficiente "percorrere a
+  ritroso" il calcolo dei coeffienti grazie alla matrice dei puntatori:
+
+    #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{LCS-Build}(b, X, i, j)$}
+  \li let $Z$ be a new sequence
+  \li \If $i = 0$ or $j = 0$
+  \li     \Then \Return Z\Comment la LCS ha lunghezza $0$
+          \End
+  \li \If $b[i, j] =$ ``$\nwarrow$''
+  \li     \Then $\proc{LCS-Build}(b, X, i-1, j-1)$
+  \li            $Z = Z\mid x_i$ \Comment che è uguale a $y_j$
+  \li     \ElseIf $b[i, j] =$ ``$\uparrow$''
+  \li     \Then $\proc{LCS-Build}(b, X, i-1, j)$
+  \li     \Else $\proc{LCS-Build}(b, X, i, j-1)$
+          \End
+  \end{codebox}
+
+  #+end_latex
+
+  Segue un [[id:3192f468-b411-4176-ae6b-29528e70a016][esempio di calcolo]] su un istanza del problema LCS.

@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: a61ea6e0-88e1-407a-b443-6d193ef4ffa8
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: sql-vs-algebra-relazionale
+#+author: melt
+#+filetags: :uni:

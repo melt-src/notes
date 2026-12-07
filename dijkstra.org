@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: d9d8fcca-efb3-4519-9a8b-814f6f0c7552
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: dijkstra
+#+author: melt
+#+filetags: :uni:

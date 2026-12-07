@@ -1,0 +1,38 @@
+:PROPERTIES:
+:ID: 5b3127ea-8a14-4397-8954-ced8d13833e5
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: linear-search
+#+author: melt
+#+filetags: :uni:
+
+  Write pseudocode for linear search, which scans through the array from
+  beginning to end, looking for $x$. Using a loop invariant, prove that your
+  algorithm is correct. Make sure that your loop invariant fulfills the three
+  necessary properties.
+
+  \begin{codebox}
+  \Procname{$\proc{Linear-Search}(A, n, v)$}
+  \li \For $i = 1$ \To $n$
+  \li     \Do \If $A[i] \isequal v$
+  \li             \Then \Return $i$
+              \End
+      \End
+  \li \Return \const{nil}
+  \end{codebox}
+
+  Proof of correctness using the loop invariant method:
+
+  + *Initialization*: before entering the loop, the value $x$ does not appear in
+    the scanned subarray. That's because the subarray it's empty $A=\const{nil}$.
+
+  + *Maintenance*: with each increment of the loop variable $i$ the value stored
+    in $A[i]$ is checked for equivalence with the value $x$, a negative check
+    leads $i$ to be incremented, so that the value $x$ does not appear in the
+    scanned subarray $A[1:i]$.
+
+  + *Termination*: whether the loop variable $i$ reaches the value of $n$ (the
+    size of $A$) or the check for equivalence between $A[i]$ and $x$
+    gives a positive result, the loop stops. The invariant is thus preserved
+    because either the scanned subarray equals the input array, or the array
+    stopped being scanned once $x$ appeared. Hence, *the algorithm is correct*. $\square$

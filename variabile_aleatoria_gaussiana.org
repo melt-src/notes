@@ -1,0 +1,242 @@
+:PROPERTIES:
+:ID: d81906da-d0b6-4229-b7e3-8a54dd87bfe8
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: va-gaussiana
+#+author: melt
+#+filetags: :uni:
+
+* Variabili aleatorie Gaussiane
+
+  Le variabili aleatorie *Gaussiane* (/anche dette normali/) costituiscono la più
+  importante classe di [[id:da10820e-0eb7-4d64-9d8e-20795a7128cc][variabili aleatorie assolutamente continue]], ampiamente
+  utilizzate per modellare fenomeni naturali, biologici e sociali. Dati due
+  parametri reali, la media e la varianza (/con la varianza strettamente
+  positiva/), una variabile aleatoria $X$ si dice *gaussiana generale* se assume
+  tutti i valori sulla retta reale:
+
+  #+begin_latex
+
+  $$
+  X(\Omega) = \mathbb{R} = (-\infty, +\infty)
+  $$
+
+  #+end_latex
+
+  e si indica:
+
+  #+begin_latex
+
+  $$
+  X \sim N(\mu, \sigma^2)
+  $$
+
+  #+end_latex
+
+** Densità e distribuzione
+
+  La funzione di densità di probabilità di una variabile gaussiana generica è
+  definita per ogni valore reale come:
+
+  #+begin_latex
+
+  $$
+  f_X(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+  $$
+
+  #+end_latex
+
+  , graficamente, la funzione di densità presenta la celebre forma "a
+  campana". Il parametro della media determina il centro di simmetria della
+  curva lungo l'asse orizzontale, mentre il parametro della varianza determina
+  la dispersione e l'ampiezza della campana attorno al centro:
+
+  #+begin_latex
+
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      axis lines=middle,
+      inner axis line style={=>},
+      xlabel={$x$}, ylabel={$f_X(x)$},
+      ticks=none,
+      ymin=0, ymax=0.35,
+      xmin=-1, xmax=7,
+      width=9cm, height=5cm,
+      samples=100
+    ]
+      % Campana di Gauss centrata in mu = 3
+      \addplot [name path=curve, red, thick, domain=-1:7] {exp(-(x-3)^2/(2*1.5^2))/(sqrt(2*pi)*1.5)};
+      \path [name path=axis] (axis cs:-1,0) -- (axis cs:7,0);
+
+      % Area evidenziata [s, t]
+      \def\s{3.5} \def\t{5.2}
+      \addplot [green!30!black] fill between [
+        of=curve and axis,
+        soft clip={domain=\s:\t}
+      ];
+
+      \draw [dashed, gray] (axis cs:3,0) -- (axis cs:3,0.266);
+      \draw [dashed, gray] (axis cs:\s,0) -- (axis cs:\s,0.252);
+      \draw [dashed, gray] (axis cs:\t,0) -- (axis cs:\t,0.091);
+      \node at (axis cs:3, -0.02) {$\mu$};
+      \node at (axis cs:\s, -0.02) {$s$};
+      \node at (axis cs:\t, -0.02) {$t$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  #+end_latex
+
+** Trasformazioni
+
+*** Il processo di Standardizzazione
+
+  Le variabili gaussiane godono di diverse proprietà di chiusura. In
+  particolare, è sempre possibile ricondurre qualsiasi variabile gaussiana
+  generica a una [[id:4a6dea1a-d85c-4318-9185-764a0efad4eb][gaussiana standard]] sottraendone la media e dividendo per lo
+  scarto quadratico medio:
+
+  #+begin_latex
+
+  $$
+  Z = \frac{X - \mu}{\sigma} \sim N(0, 1)
+  $$
+
+  #+end_latex
+
+*** Teorema della trasformazione lineare
+
+  Data una variabile gaussiana generica, per ogni coppia di costanti reali (/con
+  la prima costante diversa da zero/), la variabile ottenuta applicando una
+  trasformazione lineare è ancora una variabile normale:
+
+  #+begin_latex
+
+  $$
+  Y = aX + b \sim N(a\mu + b, a^2\sigma^2)
+  $$
+
+  #+end_latex
+
+  Si noti che la media subisce la medesima trasformazione lineare, mentre la
+  varianza viene moltiplicata per il quadrato del coefficiente moltiplicativo.
+
+*** Teorema della somma di variabili indipendenti
+
+  Siano due variabili gaussiane [[id:11c4486e-5ab1-4da2-8fff-cc0b38cd6ac2][indipendenti]]. La loro somma è ancora una
+  gaussiana, la cui media è la somma delle medie e la cui varianza è la somma
+  delle varianze:
+
+  #+begin_latex
+
+  $$
+  X + Y \sim N(\mu_x + \mu_y, \sigma_x^2 + \sigma_y^2)
+  $$
+
+  #+end_latex
+
+  Analogamente, la differenza di due variabili gaussiane indipendenti è ancora
+  una variabile normale:
+
+  #+begin_latex
+
+  $$
+  X - Y \sim N(\mu_x - \mu_y, \sigma_x^2 + \sigma_y^2)
+  $$
+
+  #+end_latex
+
+  Si osservi che, per le proprietà della [[id:c78b2a1e-6ba6-497e-8c0b-bff2aacddcc7][varianza]], le varianze si sommano anche
+  nel caso della sottrazione.
+
+** Valore atteso
+
+  Il [[id:ca3dba31-a9e7-489b-848d-30749ad4d500][valore atteso]] di una variabile gaussiana generica coincide esattamente con
+  il parametro della media:
+
+  #+begin_latex
+
+  $$
+  E[X] = \mu
+  $$
+
+  #+end_latex
+
+** Varianza
+
+  La [[id:c78b2a1e-6ba6-497e-8c0b-bff2aacddcc7][varianza]] di una variabile gaussiana generica coincide con il parametro
+  della varianza:
+
+  #+begin_latex
+
+  $$
+  \text{Var}[X] = \sigma^2
+  $$
+
+  #+end_latex
+
+** Funzione di ripartizione
+
+  L'integrale della funzione di densità gaussiana non ammette una primitiva
+  esprimibile in termini di funzioni elementari. Di conseguenza, la funzione di
+  ripartizione di una gaussiana generica si calcola riconducendosi alla
+  funzione di ripartizione della [[id:4a6dea1a-d85c-4318-9185-764a0efad4eb][gaussiana standard]] tramite la
+  standardizzazione:
+
+  #+begin_latex
+
+  $$
+  F_X(x) = P(X \leq x) = \Phi\left(\frac{x - \mu}{\sigma}\right)
+  $$
+
+  #+end_latex
+
+  La probabilità che la variabile cada in un intervallo delimitato si calcola
+  analogamente tramite la differenza:
+
+  #+begin_latex
+
+  $$
+  P(X \in [s, t]) = \Phi\left(\frac{t - \mu}{\sigma}\right) - \Phi\left(\frac{s - \mu}{\sigma}\right)
+  $$
+
+  #+end_latex
+
+** Esempio applicativo: punteggi di un test attitudinale
+
+  Si consideri un test attitudinale i cui punteggi sono modellati da una
+  variabile gaussiana con media pari a 100 e varianza pari a 225 (/ovvero deviazione
+  standard pari a 15/). Sia $X$ la variabile aleatoria che misura il /punteggio
+  ottenuto/. Assumiamo la distribuzione:
+
+  #+begin_latex
+
+  $$
+  X \sim N(100, 225)
+  $$
+
+  #+end_latex
+
+  il valore atteso e la varianza della variabile sono:
+
+  #+begin_latex
+
+  \begin{align*}
+  &E[X] = \mu = 100 \\
+  &\text{Var}[X] = \sigma^2 = 225 \implies \sigma = 15
+  \end{align*}
+
+  #+end_latex
+
+  dunque la probabilità che un candidato ottenga un punteggio inferiore o uguale
+  a 130 si calcola sfruttando la standardizzazione e la lettura delle tavole
+  della [[id:4a6dea1a-d85c-4318-9185-764a0efad4eb][gaussiana standard]]:
+
+  #+begin_latex
+
+  $$
+  P(X \le 130) = \Phi\left(\frac{130 - 100}{15}\right) = \Phi(2) \simeq 0,9772 = 97,72\%
+  $$
+
+  #+end_latex

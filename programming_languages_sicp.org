@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: f7784742-8e87-4970-b55c-334a9acc04a5
+:CREATED: [2026-07-25 Sat 00:49]
+:BOOK_TITLE: Structure and Interpretation of Computer Programs - Harold Abelson, Gerald Jay Sussman, Julie Sussman
+:END:
+#+title: programming-languages-sicp
+#+author: melt
+#+filetags: :uni:index:

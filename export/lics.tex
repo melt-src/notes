@@ -1,0 +1,195 @@
+% Created 2026-12-03 Thu 19:12
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+\usepackage{melt-setup}
+\tcolorboxenvironment{codebox}{
+colback=gray!7,
+colframe=gray!30,
+boxrule=0.6pt,
+arc=2mm,
+left=8pt,
+right=8pt,
+top=6pt,
+bottom=6pt,
+before skip=12pt,
+after skip=12pt,
+breakable
+}
+\author{melt}
+\date{\today}
+\title{lics}
+\hypersetup{
+ pdfauthor={melt},
+ pdftitle={lics},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.11)}, 
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\section{Il problema Longest Increasing Common Subsequence}
+\label{sec:org582d4cc}
+
+\textbf{Longest Increasing Common Subsequence} (\emph{i.e. una più lunga sottosequenza comune
+e crescente}) è un problema definito su due o più \href{sequenza.org}{sequenze} di simboli
+appartenenti ad un alfabeto \(\Sigma\) munito di una relazione d'ordine. Si può
+inoltre osservare che il problema LICS eredita le caratteristiche più
+importanti dei problemi \href{lcs.org}{LCS} e \href{lis.org}{LIS}.
+\subsection{Definire la struttura di una LICS grazie ad un problema ausiliario}
+\label{sec:org738ed97}
+
+Date X e Y tali che:
+
+\begin{latex}
+
+
+$$X=\langle x_1, \ldots, x_m \rangle,Y=\langle y_1,\ldots, y_n \rangle$$
+\end{latex}
+
+, sia \(Z^{(m,n)}\) una LICS tra X e Y:
+
+\begin{itemize}
+\item Si può descrivere \(Z^{(m,n)}\) per l'istanza \(X_m\), \(Y_n\) ricorsivamente come
+la combinazione delle soluzioni \(Z^{(i,j)}\) per istanze di minori dimensioni
+\(X_{i}\), \(Y_j\), con \(i\in\{0,\ldots,m\}\) e \(j\in\{0,\ldots,n\}\),
+\item tali istanze "più piccole" si possono calcolare come \textbf{prefissi} delle istanze
+di dimensione n ed m (\emph{i.e le istanze "principali"}).
+\end{itemize}
+
+Un prefisso delle istanze principali però non fornisce informazioni
+sufficienti a risolvere il problema. Perché l'ordinamento crescente tra i
+simboli della soluzione sia garantito infatti è necessaria un'ulteriore
+informazione: il valore dell'ultimo simbolo di ciascun prefisso.
+
+Per descrivere \(Z^{(m,n)}\) quindi si ricorre ad un \textbf{problema ausiliario}
+vincolato, detto \textbf{Longest Constrained Increasing Common Subsequence} (\emph{i.e. una
+più lunga sottosequenza comune crescente, vincolata}). Date le due sequenze
+\(X_m\) e \(Y_n\), siano \(Z^{(m,n)}_c\) una \(LICS_c\) tra queste ultime e
+\(c_{m,n}\). Si può descrivere \(Z^{(m,n)}_c\) come una LICS tra \(X_m\) e \(Y_n\)
+che:
+
+a) termina con \(x_m\) se \(x_m=y_n\),
+b) è la sequenza vuota \(\langle\rangle\) se \(x_m\neq y_n\),
+
+le soluzioni al problema vincolato su ciascuna delle (m + 1)(n + 1) coppie di
+prefissi di X e Y andranno combinate per ottenere la soluzione al problema non
+vincolato LICS.
+\subsection{Calcolare ricorsivamente una LICS vincolata}
+\label{sec:org52cd361}
+
+Per calcolare ricorsivamente una \(LICS_c\) è necessario definire un caso base e
+un passo ricorsivo. Va tenuto a mente che, per definizione, il problema
+vincolato non ha senso per \(i=0\lor j=0\), per cui si considerano solo gli
+indici \(i>0\land j>0\):
+\subsubsection{Caso base}
+\label{sec:org1596db9}
+
+L'unico caso in cui il calcolo di una \(LICS_c\) non richiede di ricorrere ad
+alcun sottoproblema si verifica quando \(x_i\neq y_j\). In tal caso si ha:
+\(Z_c^{(i,j)}=\langle\rangle\) e \(c_i,j=0\).
+\subsubsection{Passo ricorsivo}
+\label{sec:orge96dec1}
+
+Il passo ricorsivo si verifica quando \(x_i=y_j\). In tal caso si avrà
+\(Z_c^{(i,j)}=Z_c^{(\bar{i},\bar{j})}\mid x_i\) con \(Z_c^{(\bar{i},\bar{j})}\mid x_i\) tale che:
+
+\begin{itemize}
+\item termini con \(x_{\bar{i}}\),
+\item si abbia \(x_{\bar{i}}<x_i\),
+\item \(Z_c^{(\bar{i},\bar{j})}\) sia una più lunga tra tutte le \(Z_c^{(h,k)}\) con
+\(h<i\) e \(k<j\) il cui ultimo simbolo \(x_h\) è minore di \(x_i\).
+\end{itemize}
+
+Per cui, \(Z_c^{(\bar{i},\bar{j})}\) è tale che:
+
+\begin{latex}
+
+
+$$
+  c_{\bar{i},\bar{j}}=|
+  Z_c^{(\bar{i},\bar{j})}|=\max\{c_{h,k}\mid1\leq h < i \land 1 \leq k < j \land
+  x_h < x_i\}
+  $$
+\end{latex}
+
+per cui \(Z_c^{(i,j)}\) è tale che:
+
+\begin{latex}
+
+
+$$
+  c_{i,j}=|
+  Z_c^{(i,j)}|=\max\{c_{h,k}\mid1\leq h < i \land 1 \leq k < j \land
+  x_h < x_i\}+1
+  $$
+\end{latex}
+\subsection{Algoritmo bottom-up}
+\label{sec:org979c9ba}
+
+\begin{latex}
+
+
+\begin{codebox}
+\Procname{$\proc{LICS-Length}(X, Y)$}
+\li $m \gets$ length($X$)
+\li $n \gets$ length($Y$)
+\li let $c[1\dots m, 1\dots n]$ be a new matrix
+\li let $b[1\dots m, 1\dots n]$ be a new matrix
+\li max-sol $\gets 0$
+\li ind1-max-sol $\gets 0$
+\li ind2-max-sol $\gets 0$
+\li
+\li \For $i \gets 1$ \To $m$ \Do
+\li     \For $j \gets 1$ \To $n$ \Do
+\li         \If $x_i \neq y_j$ \Then
+\li             $c[i,j] \gets 0$
+\li             $b[i,j] \gets (0,0)$
+\li         \Else
+\li             tmp $\gets 0$
+\li             ind1-max-tmp $\gets 0$
+\li             ind2-max-tmp $\gets 0$
+\li
+\li             \For $h \gets 1$ \To $i - 1$ \Do
+\li                 \For $k \gets 1$ \To $j - 1$ \Do
+\li                     \If $x_h < x_i \land c[h,k] >$ tmp \Then
+\li                         tmp $\gets c[h,k]$
+\li                         ind1-max-tmp $\gets h$
+\li                         ind2-max-tmp $\gets k$
+                        \End
+                    \End
+                \End
+\li
+\li             $c[i,j] \gets$ tmp + 1
+\li             $b[i,j] \gets$ (ind1-max-tmp, ind2-max-tmp)
+\li
+\li             \If $c[i,j] >$ max-sol \Then
+\li                 max-sol $\gets c[i,j]$
+\li                 ind1-max-sol $\gets i$
+\li                 ind2-max-sol $\gets j$
+                \End
+            \End
+        \End
+    \End
+\li
+\li \Return c, b, max-sol, ind1-max-sol, ind2-max-sol
+\end{codebox}
+\end{latex}
+\subsection{(Ri)costruire una LICS}
+\label{sec:org5072a18}
+\end{document}

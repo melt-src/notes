@@ -1,0 +1,93 @@
+:PROPERTIES:
+:ID: 438a7da5-2dff-4c0d-b57d-d71661d25677
+:CREATED: [2026-03-01 Tue 02:00]
+:BOOK_TITLE: Basi di Dati - P. Atzeni, S. Ceri, P. Fraternali, S. Paraboschi, R.Torlone
+:END:
+#+title: basi-di-dati
+#+author: melt
+#+filetags: :uni:index:
+
+* Introduzione
+
+  [[id:57485b19-4626-4cd3-8649-5f59c74a086a][sistemi-informativi-sistemi-informatici]]
+
+* Il Modello Relazionale
+
+  [[id:e55047f1-c43f-4ecf-b16c-5e8c3b905dfa][relazioni-con-attributi]]
+  [[id:739709fe-aa48-4fe6-b1a0-ca3a6b524f0b][rappresentazione-per-valore]]
+  [[id:5efa4128-46fe-470f-aa58-8c270c03b0d4][vincoli-di-integrita]]
+
+* Algebra e Calcolo Relazionale
+
+  [[id:2954b2ba-e8a2-472f-9123-52756ac5474a][algebra-relazionale]]
+
+* SQL: Concetti Base
+
+  [[id:092b79c0-cae5-4328-9e5d-2e7092e54753][linguaggio-sql]]
+  [[id:9eadf45f-42fe-4082-9259-21ec4d2eaf13][definire-dati-in-sql]]
+  [[id:64fc029d-af96-4220-8236-7b6ecc66084d][query-semplici-in-sql]]
+  [[id:a61ea6e0-88e1-407a-b443-6d193ef4ffa8][sql-vs-algebra-relazionale]]
+  [[id:e5dcefbf-7ba9-4b13-8e0c-b6f71d0c944b][modificare-dati-in-sql]]
+
+* SQL: Caratteristiche Evolute
+
+
+
+* Metodologie e Modelli per il Progetto
+
+  [[id:54f042e0-4aa9-49fe-a5d7-00d870852adb][progettare-basi-di-dati]]
+  [[id:c1fb7eca-92ec-417d-a5f5-38c2571d93ec][modello-entita-relazione]]
+
+* La Progettazione Concettuale
+
+
+
+* La Progettazione Logica
+
+
+
+* La Normalizzazione
+
+
+
+* Sviluppo di Applicazioni per Basi di Dati
+
+
+
+* Organizzazione Fisica e Gestione delle Interrogazioni
+
+
+
+* Gestione delle Transazioni
+
+
+
+* Basi di Dati a Oggetti, Multimediali e NoSQL
+
+
+
+* Basi di Dati per XML
+
+
+
+* Basi di Dati Semantiche, e Linkde Open Data
+
+
+
+* Architetture Distribuite
+
+
+
+* Basi du Dati Parallele e Architetture per il Cloud
+
+
+
+* Architetture per Sistemi Informativi sul Web
+
+
+
+* Basi di Dati Parallele e Architetture per il Cloud
+
+
+
+* Architetture per l'Analisi dei Dati

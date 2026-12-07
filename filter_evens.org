@@ -1,0 +1,77 @@
+:PROPERTIES:
+:ID: 0c11eafd-c206-401d-8806-02ea90fec7d4
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: filter-evens
+#+author: melt
+#+filetags: :uni:
+
+  Design an algorithm that removes all nodes with even keys from a singly linked
+  list $L$ in-place:
+
+\begin{codebox}
+  \Procname{$\proc{Filter-Evens}(L)$}
+  \li \If $L.head \isequal \const{nil}$
+  \li   \Then \Return $L$
+  \li \End
+  \li \While $L.head \neq \const{nil} \text{ and } L.head.key \bmod 2 \isequal 0$
+  \li   \Do $L.head = L.head.next$
+  \li   \End
+  \li \If $L.head \isequal \const{nil}$
+  \li   \Then \Return $L$
+  \li \End
+  \li $\id{turtle} = L.head$
+  \li \While $\id{turtle}.next \neq \const{nil}$
+  \li   \Do $\id{hare} = \id{turtle}.next$
+  \li       \While $\id{hare} \neq \const{nil} \text{ and } \id{hare}.key \bmod 2 \isequal 0$
+  \li             \Do $\id{hare} = \id{hare}.next$
+  \li             \End
+  \li       $\id{turtle}.next = \id{hare}$
+  \li       \If $\id{hare} \neq \const{nil}$
+  \li           \Then $\id{turtle} = \id{hare}$
+  \li       \End
+  \li   \End
+  \li \Return $L$
+\end{codebox}
+
+  Furthermore, consider a variation that filters $L$ by moving all nodes
+  containing even keys into a separate list $M$. The procedures must correctly
+  handle all edge cases, including empty lists and lists composed entirely of
+  even-keyed elements:
+
+\begin{codebox}
+  \Procname{$\proc{Filter-Evens-To-New-List}(L)$}
+  \li $M.head = \const{nil}$
+  \li $M.tail = \const{nil}$
+  \li \While $L.head \neq \const{nil} \text{ and } L.head.key \bmod 2 \isequal 0$
+  \li     \Do $\id{temp} = L.head$
+  \li         $L.head = L.head.next$
+  \li         $\proc{Append-To-M}(M, \id{temp})$
+  \li     \End
+  \li \If $L.head \isequal \const{nil}$
+  \li     \Then \Return $L, M$
+  \li \End
+  \li $\id{turtle} = L.head$
+  \li \While $\id{turtle}.next \neq \const{nil}$
+  \li     \Do $\id{hare} = \id{turtle}.next$
+  \li         \If $\id{hare}.key \bmod 2 \isequal 0$
+  \li             \Then $\id{turtle}.next = \id{hare}.next$
+  \li                   $\proc{Append-To-M}(M, \id{hare})$
+  \li             \Else
+  \li                   $\id{turtle} = \id{turtle}.next$
+  \li             \End
+  \li     \End
+  \li \Return $L, M$
+\end{codebox}
+
+  implementation of the helper $\proc{Append-To-M}$:
+
+\begin{codebox}
+  \Procname{$\proc{Append-To-M}(M, \id{node})$}
+  \li $\id{node}.next = \const{nil}$
+  \li \If $M.head \isequal \const{nil}$
+  \li     \Then $M.head = \id{node}$
+  \li     \Else $M.tail.next = \id{node}$
+  \li \End
+  \li $M.tail = \id{node}$
+\end{codebox}

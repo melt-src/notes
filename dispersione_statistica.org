@@ -1,0 +1,114 @@
+:PROPERTIES:
+:ID: dcfed91c-c96c-4994-896e-cf08f3745f37
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: dispersione-statistica
+#+author: melt
+#+filetags: :uni:
+
+* Indici di dispersione
+
+  Un informazione interessante relativa ad un insieme di dati, è quanto questi
+  sono *dispersi* rispetto alla media (/i.e. quanto i dati sono diversi/ /dalla
+  media/). Sia $D$ un insieme di dati e $\bar{x}$ la *media campionaria*, si
+  definisce lo *scarto* rispetto alla media come:
+
+  #+begin_latex
+
+  $$
+  s=x-\bar{x},\forall x\in D
+  $$
+
+  #+end_latex
+
+  È altresì interessante osservare che la somma degli scarti è nulla:
+
+  #+begin_latex
+
+  $$
+  \sum_{i=1}^{n}(x_i-\bar{x})=0
+  $$
+
+  #+end_latex
+
+** Varianza campionaria
+
+  La *varianza campionaria*, definita di solito con la notazione $s^2$,
+  rappresenta la *media degli scarti elevati al quadrato*:
+
+  #+begin_latex
+
+  $$
+  s^2=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2
+  $$
+
+  #+end_latex
+
+  Si noti che l'uso del termine $(n-1)$ piuttosto di $n$ al denominatore è detto
+  *correzione di Bessel*. Matematicamente, la necessità di applicare tale
+  correzione deriva dal fatto che il vero valore della media della popolazione
+  $\mu$ è solitamente ignoto, e viene dunque sostituito dalla *media campionaria*
+  $\bar{x}$.
+
+  Poiché $\bar{x}$ è calcolata a partire dagli stessi dati del campione, i
+  valori $x_i$ risulteranno mediamente "più vicini" a $\bar{x}$ di quanto non lo
+  siano rispetto alla vera media $\mu$. Di conseguenza, l'uso del denominatore
+  $n$ porterebbe a una sistematica sottostima della varianza (/fenomeno noto come
+  /distorsione/ o /bias/). La correzione di Bessel compensa esattamente questa
+  sottostima, rendendo la varianza campionaria uno *stimatore non distorto*
+  (/unbiased estimator/) della varianza teorica $\sigma^2$.
+
+  Una versione alternativa detta *formula rapida* della definizione di varianza
+  può essere utilizzata:
+
+  #+begin_latex
+
+  $$
+  s^2=\frac{1}{n-1}\sum_{i=1}^{n}x_i^2-\frac{n}{n-1}\bar{x}^2
+  $$
+
+  #+end_latex
+
+** Deviazione standard
+
+  Un uso comune della varianza campionaria $s^2$ è quello di servire alla
+  computazione della *deviazione standard* $s$, che misura effettivamente la
+  *dispersione dei dati rispetto alla media*:
+
+  #+begin_latex
+
+  $$
+  s=\sqrt{s^2}=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2}
+  $$
+
+  #+end_latex
+
+** Teorema di Chebyschev
+
+  L'intervallo attorno a $\bar{x}$ di ampiezza *proporzionale* a $s$:
+
+  #+begin_latex
+
+  $$
+  (\bar{x}-c\cdot s,\bar{x}+c\cdot s)
+  $$
+
+  #+end_latex
+
+  contiene una frazione $\alpha\geq1-\frac{1}{c^2}$ di dati. Ad esempio $c=2$:
+  $(\bar{x}-2\cdot5,\bar{x}+2\cdot5)$ contiene almeno il $75\%$ dei dati.
+
+** Scarto interquartile
+
+  Un altro indicatore di variabilità, che misura la *dispersione dei dati*
+  *rispetto alla mediana* $m=q_2$ è la differenza tra terzo e primo quartile:
+
+  #+begin_latex
+
+  $$
+  \id{iqr}=q_3-q_1
+  $$
+
+  #+end_latex
+
+  è utile osservare che l'intervallo $[q_1,q_3]$ contiene almeno il $50\%$ dei dati.

@@ -1,0 +1,117 @@
+:PROPERTIES:
+:ID: e37668b4-4179-480b-8b94-fe4e86fa5b87
+:CREATED: [2025-09-29 Tue 01:00]
+:END:
+#+title: how-subprograms-access-data
+#+author: melt
+#+filetags: :uni:
+
+* Data accessing approaches
+
+  [[id:e2391620-0c60-49dc-8edf-643aa9131011][Subprograms]] typically *describe computations*. There are two ways that a
+  *non-method* subprogram can gain access to the data that it is to process:
+  through *direct access to non-local variables* or through *parameter
+  passing*. Data passed through paramters are accessed using names that are local
+  to the subprogram.
+
+* Parameters passing
+
+  *Parameter passing* is *more flexible* than direct access to nonlocal
+  variables. In essence, a subprogram with parameter access to the data that it
+  is to process is a *parameterized computation*.
+
+  If data access is through *nonlocal variables*, the only way the computation can
+  proceed on different data is to *assign new values* to those non-local variables
+  *between calls* to the subprogram. Extensive access to nonlocals can *reduce*
+  *reliability*. Variables that are visible to the subprogram where access
+  is desired often end up also being visible where access to them is not needed.
+
+** Parameters binding
+
+  The parameters in the subprogram header are called *formal parameters*.
+  They are sometimes thought of as *dummy variables* because they are not
+  variables in the usual sense: In most cases, they are *bound to storage* only
+  *when the subprogram is called*, and that binding is often through some other
+  program variables.
+
+  Subprogram call statements must include the name of the subprogram and
+  a list of parameters to be bound to the formal parameters of the subprogram.
+  These parameters are called *actual parameters*.
+
+*** Positional binding
+
+  In most programming languages, the correspondence bwtween actual and formal
+  parameters (/i.e. the binding of actual to formal parameters/) is done by
+  position (/or positionally/). The *first actual* parameter is *bound* to the *first*
+  *formal* parameter and *so forth*. This is an *effective and safe* method of
+  relating actual parameters to their corresponding formal parameters, as long
+  as the parameter lists are relatively short. In C for example, the parameters
+  are bound positionally, in this case a, b and c (/the formal parameters/):
+
+  #+begin_src c
+    int mul_sum(int a, int b, int c) {
+
+      int prod = a * b;
+      int sum = prod + c;
+
+      return sum;
+    }
+  #+end_src
+
+  are bound respectively as 2, 5 and 3:
+
+  #+begin_src c
+    /* a = 2
+       b = 5
+       c = 3 */
+
+    int k = mul_sum(2, 5, 3);
+  #+end_src
+
+*** Keyword binding
+
+  When parameter *lists are long*, however, it is *easy* for a programmer to
+  *make mistakes* in the *order of actual parameters* in the list. One solution to
+  this problem is to provide *keyword parameters*, in which the *name* of the formal
+  parameter to which an actual parameter is to be bound is *specified with the*
+  *actual parameter* in a call. The advantage of keyword parameters is that they
+  can appear in any order in the actual parameter list.
+
+  *Python* functions can be called using this technique:
+
+  #+begin_src python
+    def describe_person(name, age, city):
+        print(f"{name}, {age}, from {city}")
+
+    # parameters can be passed in any order
+    describe_person(age=25, city="Milan", name="Alice")
+  #+end_src
+
+  *Ruby* supports a *complicated but highly flexible* actual parameter
+  configuration. The *initial parameters* are *expressions*, whose value objects are
+  passed to the *corresponding formal parameters*. The initial parameters can be
+  followed by a list of /key => value/ pairs, which are placed in an *anonymous
+  *hash* and a *reference to that hash is passed* to the next formal
+  parameter.
+  These are used as a substitute for keyword parameters, which Ruby does not
+  support. The hash item can be followed by a single parameter preceded by an
+  asterisk. This parameter is called the *array formal parameter*:
+
+  #+begin_src ruby
+    def describe_person(name, age, options = {}, *rest)
+        puts "#{name}, #{age}"
+        puts options[:city]
+        puts rest.inspect
+    end
+
+    # "Alice" and 25 are initial parameters: passed by position
+    # to the corresponding formal parameters (name, age)
+    #
+    # city: "Milan", job: "dev" are key => value pairs: Ruby
+    # automatically collects them into an anonymous hash and
+    # passes a reference to it to the formal parameter options
+    #
+    # "extra1", "extra2" are extra values: captured by the
+    # array formal parameter *rest
+    describe_person("Alice", 25, city: "Milan", job: "dev", "extra1", "extra2")
+  #+end_src

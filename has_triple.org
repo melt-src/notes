@@ -1,0 +1,72 @@
+:PROPERTIES:
+:ID: ee762c06-88cc-408a-b199-18aa460baa80
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: has-triple
+#+author: melt
+#+filetags: :uni:
+
+  Design an algorithm that uses the *divide-et-impera* methodology to solve the
+  following problem. Given an array $V$ containing *integers sorted* in
+  *non-decreasing* order and an integer $x$, determine whether there exists in $V$ an
+  occurrence of $x$ immediately followed by two more occurrences of $x$ itself.
+
+  \begin{codebox}
+\Procname{$\proc{Has-Triple}(V, l, r, x)$}
+\li \If $r - l < 2$
+\li   \Then \Return $\const{false}$
+\li \ElseIf $r - l \isequal 2$
+\li   \Then \Return $V[l] \isequal x$ \kw{and} $V[l+1] \isequal x$ \kw{and} $V[r] \isequal x$
+\li \Else
+\li   $m \gets \lfloor (l + r) / 2 \rfloor$
+\li   $\id{left} \gets \proc{Has-Triple}(V, l, m, x)$
+\li   $\id{right} \gets \proc{Has-Triple}(V, m+1, r, x)$
+\li   $\id{cross} \gets \const{false}$
+\li   \If $m+2 \leq r$ \kw{and} $V[m] \isequal x$ \kw{and} $V[m+1] \isequal x$ \kw{and} $V[m+2] \isequal x$
+\li     \Then $\id{cross} \gets \const{true}$
+        \End
+\li   \If $m-1 \geq l$ \kw{and} $V[m-1] \isequal x$ \kw{and} $V[m] \isequal x$ \kw{and} $V[m+1] \isequal x$
+\li     \Then $\id{cross} \gets \const{true}$
+        \End
+\li   \Return $\id{left}$ \kw{or} $\id{right}$ \kw{or} $\id{cross}$
+    \End
+\end{codebox}
+
+  The *recurrence* that models this algorithm is:
+
+  $$
+  T(n) =
+  \begin{cases}
+  \Theta(1) & \text{base case}\\
+  2T(n/2) + \Theta(1) & \text{recursive case}
+  \end{cases}$$
+
+  which can be solved with the *case1* of the *master method*. Let the *watershed
+  function* be:
+
+  $$
+  n^{\log_22}=n^1=n $$
+
+  and the *driving function* be:
+
+  $$
+  \Theta(1)
+  $$
+
+  it can be proven that a constant:
+
+  $$
+  \varepsilon > 0 : f(n) = O(n^{\log_ba-\varepsilon})
+  $$
+
+  in this case with an $\varepsilon=\frac{1}{2}$ we have:
+
+  $$
+  \Theta(1)=O(n^{\log_2\frac{3}{2}})
+  $$
+
+  which is *true*, hence solving the recurrence with:
+
+  $$
+  T(n)=\Theta(n^{\log_22})=\Theta(n)
+  $$

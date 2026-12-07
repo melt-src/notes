@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 55fa85cb-520d-436f-870b-59e74b92aee8
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: induzione
+#+author: melt
+#+filetags: :uni:

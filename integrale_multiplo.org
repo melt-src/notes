@@ -1,0 +1,23 @@
+:PROPERTIES:
+:ID: 339f3b5b-9556-4ead-a73c-facadfa76c46
+:CREATED: [2026-07-29 Wed 18:48]
+:END:
+#+title: integrale-multiplo
+#+author: melt
+#+filetags: :uni:
+
+* [..]
+
+** L'iper-rettangolo
+
+  Un iper-rettangolo è la generalizzazione del concetto di intervallo $[a, b]$
+  allo spazio $\mathbb{R}^n$. È definito come il prodotto cartesiano di $n$
+  intervalli chiusi:
+
+  #+begin_latex
+
+  $$
+  R = [a_1, b_1] \times [a_2, b_2] \times \dots \times [a_n, b_n] \subset \mathbb{R}^n
+  $$
+
+  #+end_latex

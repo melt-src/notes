@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: a94f22df-9e61-46f6-9e05-967a9b620b54
+:CREATED: [2026-07-25 Sat 13:59]
+:END:
+#+title: package-manager
+#+author: melt
+#+filetags: :uni:

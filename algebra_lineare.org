@@ -1,0 +1,63 @@
+:PROPERTIES:
+:ID: 61f1b7d3-f7d2-44cf-8181-1b972f592f1a
+:CREATED: [2025-03-01 Mon 02:00]
+:BOOK_TITLE: Introduzione all'algebra lineare - R. Fioresi, M. Morigi
+:END:
+#+title: algebra-lineare
+#+author: melt
+#+filetags: :uni:index:
+
+* Introduzione ai sistemi lineari
+
+
+
+* Spazi vettoriali
+
+  [[id:cbfcc584-718f-4bf4-bde8-cd68881ba4d1][vettore]]
+
+* Combinazioni lineari e lineare indipendenza
+
+
+
+* Basi e dimensione
+
+
+
+* Applicazioni lineari
+
+
+
+* Sistemi lineari
+
+  [[id:79a650e4-1647-43dc-99ee-f227efa88d57][Cos'è un sistema lineare?]]
+
+* Determinante e inversa di una matrice
+
+
+
+* Cambio di base
+
+
+
+* Autovalori e autovettori
+
+
+
+* Prodotti scalari
+
+
+
+* Teorema spettrale
+
+
+
+** Applicazioni: teorema spettrale e forme quadratiche
+
+
+
+* Rette e piani in $\mathbb{R}^3$
+
+
+
+
+* Elementi di matematica discreta

@@ -1,0 +1,35 @@
+:PROPERTIES:
+:ID: 297ca49a-4375-4401-99a2-0fac85ee5171
+:CREATED: [2026-09-28 Mon 13:50]
+:BOOK_TITLE: BOH
+:END:
+#+title: ai-intro
+#+author: melt
+#+filetags: :uni:index:
+
+* Cos'è l'intelligenza artificiale?
+
+  [[id:4c1075c6-47b3-46d7-af54-d96335d328d6][Storia dell'Intelligenza Artificiale]]
+  [[id:f514ae92-c4d7-46d0-8783-2fdac5b1a7ea][Cos'è un agente?]]
+
+* Approcci simbolici
+
+
+
+** Planning
+
+  [[id:c4cb286f-961e-47fb-ac18-55ad05bec69e][Planning classico, algoritmi e linguaggi]]
+
+** Grafi di conoscenza, ragionamento automatico
+
+
+
+* Approcci subsimbolici
+
+
+
+** Machine Learning
+
+
+
+** Alberi di decisione

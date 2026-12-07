@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 5cbb9bd7-c794-4f43-8ff3-fd59e0baa601
+:CREATED: [2026-10-10 Sat 21:23]
+:END:
+#+title: n-dim-lcs
+#+author: melt
+#+filetags: :uni:
+
+* The N-dimensional Longest Common Subsequence problem

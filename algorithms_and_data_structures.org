@@ -1,0 +1,101 @@
+:PROPERTIES:
+:ID: 34a1eb51-539b-4cfd-9f3a-3c75e0f8440d
+:CREATED: [2025-03-01 Mon 02:00]
+:BOOK_TITLE: Introduction to Algorithms - T. H. Cormen, C. E. Leiserson, R. L. Rivest, C. Stein
+:END:
+#+title: algorithms-data-structures
+#+author: melt
+#+filetags: :uni:index:
+
+* Intro
+
+  [[id:5264a41c-de65-455a-acd0-998995bb1ee8][Whats an algorithm?]]
+
+* TODO Getting Started
+
+  [[id:a1cb875d-44cd-47c1-baf1-5fcf965e07e2][Insertion sort]]
+  ! [[id:cec5881a-af1f-4c9d-9b1d-60c60cba33aa][Analyzing and designing algorithms]]
+
+* TODO Characterizing Running Times
+
+  [[id:0b1d2970-7f7c-4ebc-a686-81854a040981][Big-O, Omega and Theta]]
+
+* TODO Divide-et-Impera
+
+  [[id:c06cbd17-794f-4c1f-bb2d-7a7c6662a612][Divide et impera]]
+  ! [[id:27fc3d17-89af-44e9-a534-7ac11d320e9b][Substitution method]]
+  ! [[id:b75f7c53-cc59-4d80-8807-d3e509d3fa95][Recursion tree]]
+  ! [[id:542ada63-07f3-4d9c-82e0-fb47d9f51c1b][Master method]]
+
+* TODO Heapsort
+
+  ! [[id:2673e0f5-85c5-4af0-94fc-98a910d12c07][Heap]]
+  ! [[id:782381c3-e1df-404b-9d80-8b35c957b959][Heapsort]]
+  ! [[id:411e5cc9-97d6-4f23-bafc-39dc8e8af5e4][Priority queue]]
+
+* TODO Quicksort and Mergesort
+
+  ! [[id:7cafbe2e-0bd2-46e7-bad2-53684a55e64d][Merge Sort]]
+  [[id:d602c01c-05a6-477b-8d7a-ff0480d1b0ec][Quick Sort]]
+  [[id:a6676f4f-35a1-4d92-89ba-a16b74da8583][Quick Sort Performance]]
+
+* Sorting in Linear Time
+
+  [[id:656d9258-f624-4c1e-83a8-bd10044ce9a5][Lower bound in comparison based sorting]]
+  [[id:e524f38c-bce6-458f-9edf-e3511aac2aed][Counting sort]]
+  [[id:38134b36-9918-41ea-8a1c-9fa82ba4eea5][Radix sort]]
+  ! [[id:19262f29-30ce-4bc4-8c12-b90e91707b12][Bucket sort]]
+
+* TODO Medians and Order Statistics
+
+  ! [[id:d0ef25fb-7005-4ccf-a2f9-aa278c7c9c0d][Min and Max]]
+  ! [[id:63060624-5f99-40dd-abb9-7fe68896b8a9][Selection in linear time]]
+
+* TODO Data Structures
+
+  ! [[id:ac1cc59b-bb01-4dbd-9462-a915bd5605f2][Array]]
+  ! [[id:68e5c932-f34f-4578-9dbd-aa4c71a68c25][Matrix]]
+  ! [[id:b98aafa0-15f8-419c-92e0-4894cc6138a8][Stack]]
+  ! [[id:ed9f2acd-c5d6-4fef-8580-5b3e3a481c72][Queue]]
+  [[id:de18b002-f9a5-4102-a6fb-0cad6baf56b0][Linked list]]
+  ! [[id:8bc8e591-6db2-4bb1-aa12-88b64c86bb17][Rooted tree]]
+  ! [[id:af15ec18-99b9-4024-ad96-6186a0faaf30][Binary search tree]]
+  ! [[id:f2a3592c-4b54-48a0-b5b6-7d49789c8536][Disjoint set]]
+
+* TODO Graph Algorithms
+
+** All-pairs Shortest Path
+
+  ! [[id:c046fe27-c17f-494a-8aab-d71b328124d7][The APSP Problem]]
+  ! [[id:b0fd6ae3-d46c-42ad-a52b-ad5363516bd4][Bellman-Ford]]
+  ! [[id:a81938ab-3e72-4052-955b-bfb27234872c][Floyd-Warshall]]
+  ! [[id:8f00d8b0-7a95-4814-8353-fdcaeb18477b][Transitive closure]]
+
+** Single-source Shortest Path
+
+  ! [[id:1dbb0858-dd61-48b9-8021-9b7d7887ab61][The SSSP Problem]]
+  ! [[id:d9d8fcca-efb3-4519-9a8b-814f6f0c7552][Dijkstra's algorithm]]
+  ! [[id:b3772434-393b-402c-9168-030ee0fb342e][Difference constraints]]
+
+* TODO Dynamic Programming
+
+  [[id:7b9c983c-3fce-403b-9694-66fc3fbb7956][What's dynamic programming?]]
+  [[id:afa046c2-b2dc-4fef-9c55-e22c6a7ab6b6][Longest Common Subsequence]]
+  [[id:04610c4c-784c-42db-9acd-f7434a5dd24c][Weighted Interval Scheduling]]
+  [[id:8c12bce8-9ad1-4941-a829-b0f8a320a657][Longest Increasing Subsequence]]
+  [[id:758d083b-f424-41ef-9d14-e93dfc9e3cb2][Hateville]]
+  [[id:c07caba1-8ad0-408b-a55d-62625fd494da][Palindromize]]
+  [[id:7083960f-63bb-4030-99e0-cd13ef5cd689][Longest Increasing Common Subsequence]]
+  ! [[id:4a9b7868-df78-409f-867a-00b5644dcaac][Knapsack]]
+  ! [[id:4a219a5b-b6bf-4992-a061-8238e2b0501c][Subset sum]]
+
+* Greedy algorithms
+
+  ! [[id:4e31ce0e-936c-422c-ae14-7069a127f08a][What's a greedy algorithm?]]
+  ! [[id:24680b87-d884-4d0d-808b-6a9fa94617e0][Minimum Spanning Tree]]
+
+* Problems
+
+  For problems, both present in the book and from other sources, see:
+
+  [[id:72f43b42-2eca-4d13-a026-f61184456c90][Algorithmic problems]]

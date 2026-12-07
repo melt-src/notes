@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 74da898a-2bff-4de7-b1c0-f7a9df29a113
+:CREATED: [2026-10-14 Wed 16:42]
+:END:
+#+title: scheduling-processi
+#+author: melt
+#+filetags: :uni:

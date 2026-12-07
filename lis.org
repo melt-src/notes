@@ -1,0 +1,154 @@
+:PROPERTIES:
+:ID: 8c12bce8-9ad1-4941-a829-b0f8a320a657
+:CREATED: [2026-10-10 Sat 21:25]
+:END:
+#+title: lis
+#+author: melt
+#+filetags: :uni:
+#+latex_header_extra: \tcolorboxenvironment{codebox}{
+#+latex_header_extra:  colback=gray!7,
+#+latex_header_extra:  colframe=gray!30,
+#+latex_header_extra:  boxrule=0.6pt,
+#+latex_header_extra:  arc=2mm,
+#+latex_header_extra:  left=8pt,
+#+latex_header_extra:  right=8pt,
+#+latex_header_extra:  top=6pt,
+#+latex_header_extra:  bottom=6pt,
+#+latex_header_extra:  before skip=12pt,
+#+latex_header_extra:  after skip=12pt,
+#+latex_header_extra:  breakable
+#+latex_header_extra:}
+
+* Il problema Longest Increasing Subsequence
+
+  *Longest Increasing Subsequence* (/i.e. una più lunga sottosequenza crescente/), è
+  un problema definito su una [[id:02ce80e8-b795-4b9d-8768-f9550b49a385][sequenza]] di simboli appartenenti ad un alfabeto
+  $\Sigma$ munito di una relazione d'ordine. Come il nome suggerisce, tale
+  problema consiste nel calcolare una più lunga sottosequenza di simboli in
+  ordine crescente. Come per il problema [[id:afa046c2-b2dc-4fef-9c55-e22c6a7ab6b6][LCS]], anche in questo caso esiste spesso
+  più di una soluzione. Data, ad esempio, la sequenza di interi $X=\langle
+  6,4,7,3,5,9,11,8 \rangle$ le LIS sono:
+
+  * $\langle 4, 7, 9, 11 \rangle$,
+  * $\langle 6, 7, 9, 11 \rangle$,
+  * $\langle 4, 5, 9, 11 \rangle$,
+  * $\langle 3, 5, 9, 11 \rangle$.
+
+** Definire la struttura di una LIS grazie a un problema ausiliario
+
+  La soluzione ad un problema LIS può essere definita ricorsivamente come la
+  combinazione di più sottoproblemi. Il sottoproblema più semplice che si possa
+  immaginare in un problema sulle sequenze è un prefisso; nel caso della
+  LIS però, avere *solo* un prefisso dell'istanza non fornisce
+  informazioni sufficienti a risolvere il problema. Perché l'ordinamento
+  crescente tra i simboli della soluzione sia garantito infatti, dev'essere
+  *almeno* noto l'ultimo simbolo di ciascun sottoproblema.
+
+  Si definisce quindi un problema ausiliario: la $LIS_c$, ossia *Longest
+  Constrained Increasing Subsequence* (/i.e. una più lunga sottosequenza
+  crescente, vincolata/). Una soluzione $Z^i$ al nuovo problema vincolato su una
+  sequenza $X_i$ è una più lunga sottosequenza crescente di X che termina con
+  $x_i$ (/i.e il suo ultimo simbolo/); mentre $c_i$ è il coefficiente tale che $c_i=|Z^i|$.
+
+** Calcolare ricorsivamente una LIS
+
+  Una volta definiti il problema vincolato $LIS_C$ e il coefficiente $c_i$, si
+  può esprimere la soluzione al problema LIS come
+  $\max\{c_1,\ldots,c_i\}$. Intuitivamente, la soluzione al problema principale
+  sarà la "migliore" (/i.e. la più lunga/) tra le soluzioni ai sottoproblemi
+  vincolati.
+
+*** Caso base
+
+  Per definizione, il caso base del problema vincolato si verifica quando si ha
+  i = 1 (/i.e. quando l'istanza è di lunghezza unitaria/). In tal caso: $Z^{(1)} =
+  \langle x_1 \rangle$
+  e $c_i=1$.
+
+*** Passo ricorsivo
+
+  Il passo ricorsivo si verifica quando i > 1. In tal caso si avrà
+  $Z^{(i)} = Z^{(k)}\mid x_i$. Per definizione di $LIS_C$, $Z^{(k)}$ deve
+  essere tale che:
+
+  * termini con $x_k$,
+  * si abbia $x_k<x_i$,
+  * $Z^{(k)}$ si una più lunga tra tutte le $Z^{(j)}$ con j < i, il cui ultimo
+    simbolo $x_j$ è minore di $x_i$.
+
+  Per cui, la soluzione $Z^{(k)}$ è tale che:
+
+  #+begin_latex
+
+  $$
+  c_k=|Z^{(k)}|=\max\{c_j\mid 1\geq j < i \land x_j < x_i\}
+  $$
+
+  #+end_latex
+
+  per cui $Z^{(i)}$ è tale che $c_i=|Z^{(i)}|=\max\{c_j\mid 1\geq j < i \land
+  x_j < x_i\} + 1$
+
+** Calcolare bottom-up una LIS
+
+  Si procede calcolando la lunghezza $c_i$ di ciascuna delle soluzioni al
+  problema vincolato, conservandole in un vettore c; la soluzione al problema
+  principale sarà così il valore massimo presente in c:
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{LIS-Length}(X, n)$}
+  \li let c[1\dots n] be a new vector
+  \li let b[1\dots n] be a new vector
+  \li $c[1] \gets 1$
+  \li $b[1] \gets 0$
+  \li max $\gets c[1]$
+  \li max-ind $\gets 1$
+  \li
+  \li \For $i \gets 2$ \To $n$ \Do
+  \li     tmp-max $\gets 0$
+  \li     tmp-max-ind $\gets 0$
+  \li
+  \li     \For $j \gets 1$ \To $i - 1$ \Do
+  \li
+  \li         \If $x_j < x_i \land c[j] >$ tmp-max \Then
+  \li             tmp-max $\gets c[j]$
+  \li             tmp-max-ind $\gets j$
+              \End
+          \End
+  \li
+  \li     $c[i] \gets$ tmp-max + 1
+  \li     $b[i] \gets$ tmp-max-ind
+  \li
+  \li     \If $c[i] >$ max \Then
+  \li         max $\gets c[i]$
+  \li         max-ind $\gets i$
+          \End
+  \li \End
+  \li \Return c, b, max, max-ind
+  \end{codebox}
+
+  #+end_latex
+
+** (Ri)costruire una LIS
+
+  #+begin_latex
+
+  \begin{codebox}
+  \Procname{$\proc{Print-LIS}_C(X, b, i)$}
+  \li \If $b[i] = 0$ \Then
+  \li     \textbf{print}($x_i$)
+  \li \Else
+  \li     $\proc{Print-LISv}(X, b, b[i])$
+  \li     \textbf{print}($x_i$)
+  \li \End
+  \end{codebox}
+
+  #+end_latex
+
+  La procedura $\proc{Print-LIS}_C$ stampa una LIS vincolata a terminare in
+  $x_i$. Per stampare una LIS globale di $X$ occorre invocarla passando come
+  indice max-ind.
+
+  Segue un [[id:a913dbdc-9011-48bd-9d41-2d03255268a0][esempio di calcolo]] su un istanza del problema LIS.

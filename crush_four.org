@@ -1,0 +1,54 @@
+:PROPERTIES:
+:ID: 351a2bbe-9145-46a2-8dea-979c9810139f
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: crush-four
+#+author: melt
+#+filetags: :uni:
+
+  Consider a stack $S$ of integers in which consecutive equal elements may
+  appear in runs of arbitrary length. Define a /quad-crush/  as the removal
+  of any four or more adjacent equal elements from $S$; if such a removal causes
+  previously non-adjacent equal elements to become adjacent and their combined run
+  reaches four or more, the quad-crush must be applied again, and so on, until no
+  run of four or more equal adjacent elements remains. The process is therefore
+  cascading: every removal must be followed by a re-evaluation of the resulting
+  stack before the algorithm terminates. Equivalently, any run whose length is a
+  positive multiple of four is fully removed, while a run whose length is $4q + r$
+  with $0 < r < 4$ is reduced to $r$ remaining copies. Write a procedure
+  $\proc{Crush-Four}$ that takes as input a stack $S$ of integers and returns $S$
+  after all cascading quad-crushes have been applied. The only auxiliary data
+  structures permitted are stacks:
+
+\begin{codebox}
+\Procname{$\proc{Crush-Four}(S)$}
+\li \If $\proc{Stack-Empty}(S)$ \Then
+\li \Error \enquote{empty stack} \End
+\li Let $K$ be a new stack (values)
+\li Let $C$ be a new stack (counts)
+\li \While $\text{not } \proc{Stack-Empty}(S)$
+\li     \Do $b \gets \proc{Pop}(S)$
+\li         \If $\text{not } \proc{Stack-Empty}(K)$ \textbf{and} $b == \proc{Top}(K)$
+\li             \Then $curr\_count \gets \proc{Top}(C) + 1$
+\li             \If $curr\_count == 4$
+\li                 \Then \For $i \gets 1$ \To 3 \label{li:pop-three}
+\li                     \Do $\proc{Pop}(K)$
+\li                         $\proc{Pop}(C)$
+                        \End
+\li                 \Else
+\li                     $\proc{Push}(K, b)$
+\li                     $\proc{Push}(C, curr\_count)$
+                    \End
+\li             \Else
+\li                 $\proc{Push}(K, b)$
+\li                 $\proc{Push}(C, 1)$
+            \End
+    \End
+\li \Return $K$
+\end{codebox}
+
+  Proof of correctness using the loop invariant method:
+
+  + *Initialization*:
+  + *Maintenance*:
+  + *Termination*:

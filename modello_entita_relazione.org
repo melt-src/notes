@@ -1,0 +1,299 @@
+:PROPERTIES:
+:ID: c1fb7eca-92ec-417d-a5f5-38c2571d93ec
+:CREATED: [2026-03-01 Tue 02:00]
+:END:
+#+title: modello-er
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è il modello entità relazione
+
+  Il modello *Entità-Relazione*, o *E-R*, è un [[id:54f042e0-4aa9-49fe-a5d7-00d870852adb][modello concettuale]] di dati, e, come
+  tale, fornisce una serie di strutture, dette *costrutti*, atte a descrivere la
+  realtà di interesse in una maniera *facile da comprendere*, e che *prescinde* dai
+  criteri di organizzazione dei dati nei *calcolatori*.
+
+  #+caption: Si inizia dalla specifica in linguaggio naturale
+  #+name: fig:prod1
+  #+attr_org: :align center
+  [[~/zk/pics/database/prod1.png]]
+
+  #+caption: per passare poi alla progettazione concettuale
+  #+name: fig:prod2
+  #+attr_org: :align center
+  [[~/zk/pics/database/prod2.png]]
+
+  #+caption: e alla progettazione logica
+  #+name: fig:prod3
+  #+attr_org: :align center
+  [[~/zk/pics/database/prod3.png]]
+
+  #+caption: e infine alla progettazione fisica
+  #+name: fig:prod4
+  #+attr_org: :align center
+  [[~/zk/pics/database/prod4.png]]
+
+  Questi costrutti vengono utilizzati per definire [[id:57485b19-4626-4cd3-8649-5f59c74a086a][schemi]] che descrivono
+  l'organizzazione e la struttura delle *istanze* dei dati.
+
+* I costrutti del modello relazionale
+
+  Ogni schema *E-R* è costituito generalmente da *dieci* tipi di costrutto:
+
+  #+caption: Entità
+  #+name: fig:entita
+  #+attr_org: :align center
+  [[~/zk/pics/database/entita.png]]
+  #+caption: Relazione
+  #+name: fig:relazione
+  #+attr_org: :align center
+  [[~/zk/pics/database/relazione.png]]
+
+  #+caption: ciascuna relazione ha una cardinalità
+  #+name: fig:rel-card
+  #+attr_org: :align center
+  [[~/zk/pics/database/rel-card.png]]
+
+  #+caption: Attributo (semplice)
+  #+name: fig:attributo
+  #+attr_org: :align center
+  [[~/zk/pics/database/attributo.png]]
+
+  #+caption: Attributo (composto)
+  #+name: fig:attributo
+  #+attr_org: :align center
+  [[~/zk/pics/database/attr-composto.png]]
+
+  #+caption: ciascun attributo può avere una cardinalità
+  #+name: fig:attr-card
+  #+attr_org: :align center
+  [[~/zk/pics/database/attr-card.png]]
+
+  #+caption: Identificatore (interno)
+  #+name: fig:id-int
+  #+attr_org: :align center
+  [[~/zk/pics/database/id-int.png]]
+
+  #+caption: Identificatore (esterno)
+  #+name: fig:id-est
+  #+attr_org: :align center
+  [[~/zk/pics/database/id-est.png]]
+
+  #+caption: Generalizzazione
+  #+name: fig:gene
+  #+attr_org: :align center
+  [[~/zk/pics/database/gene.png]]
+
+  #+caption: Sottoinsieme (una generalizzazione con un solo figlio è detta)
+  #+name: fig:sottoins
+  #+attr_org: :align center
+  [[~/zk/pics/database/sottoins.png]]
+
+  Segue un analisi dei costrutti elencati.
+
+** Entità
+
+  Rappresentano *classi di oggetti*. Un'*istanza* o *istanza* è un oggetto della
+  classe che l'entità *rappresenta*. Una interessante *conseguenza* di questo fatto
+  è che una istanza di entità ha un'esistenza *indipendente* dalle *proprietà ad
+  esso associate*. In questo il modello E-R presenta una marcata *differenza*
+  rispetto al [[id:e55047f1-c43f-4ecf-b16c-5e8c3b905dfa][modello relazionale]], nel quale *non è possibile* rappresentare un
+  oggetto senza *conoscerne* alcune *proprietà*. In uno schema, ogni entità ha un
+  *nome* che la *identifica* univocamente e viene rappresentata graficamente
+  mediante un *rettangolo* con il *nome* dell'entità *all'interno*.
+
+** Relazioni (o associazioni, disambiguando)
+
+  Rappresentano *legami logici*, significativi per l'applicazione di interesse,
+  tra *due o più entità*. Una istanza di associazione è una ennupla:
+
+  $$
+  \langle e_1,\ldots,e_n \rangle
+  $$
+
+  costituita da *istanze* di entità, *una* per *ciascuna* delle entità coinvolte. In
+  uno schema *E-R*, ogni associazione ha un *nome* che la *identifica* univocamente e
+  viene rappresentata graficamente mediante un *rombo* (/detto anche diamante, o
+  diamond/), con il *nome* del'associazione *all'interno*, e da *linee* che la
+  *connettono* con ciascuna delle entità che ne fanno parte. È utile osservare che
+  possono esistere *associazioni diverse* che coinvolgono *stesse entità*. Nella
+  scelta dei *nomi* è preferibile utilizzare *sostantivi* invece che *verbi*.
+
+  #+caption: Esempi di associazioni tra entità nel modello E-R
+  #+name: fig:rela
+  #+attr_org: :align center
+  [[~/zk/pics/database/rela.png]]
+
+  Un aspetto *molto importante* delle è che l'*insieme* delle *istanze* di una
+  associazione del modello E-R è, a tutti gli effetti, una [[id:8a7e6b26-9789-44c3-b1c5-2044c076224a][relazione matematica]]
+  tra le istanze delle entità coinvolte. Questo significa che tra le istanze
+  di un'associazione *non* ci possono essere *duplicati*. Questo ha importanti
+  *conseguenze*: ad esempio, l'associazione =esame= non è in grado di descrivere il
+  fatto che un certo studente ha sostenuto *più volte lo stesso esame*. In tal
+  caso, anche l'esame va rappresentato con un *entità* collegata mediante
+  associazioni alle entità =studente= e =corso=.
+
+  È anche possibile avere associazioni *ricorsive*. Per esempio, l'associazione
+  =collega= all'entità =impiegato= connette coppie di impiegati che *lavorano
+  insieme*. Mentre l'associazione =successione= all'entità =sovrano= associa a ogni
+  sovrano di una dinastia il suo immediato successore.
+
+  #+caption: Esempi di relazioni ricorsive nel modello E-R
+  #+name: fig:rela-ric
+  #+attr_org: :align center
+  [[~/zk/pics/database/rela-ric.png]]
+
+*** Cardinalità di relazioni (o associazioni)
+
+  Vengono specificate per *ciascuna partecipazione* di entità a un'associazione e
+  descrivono il *numero minimo* e *massimo* di istanze di associazione a cui una
+  istanza dell'entità può partecipare. Dicono quindi *quante volte*, in una
+  associazione tra entità, un'istanza di una di queste entità può essere legata
+  a istanze delle altre entità coinvolte.
+
+  Ad esempio, nell'associazione =assegnamento= tra le entità =impiegato= e =incarico=
+  si specifica per la prima entità una cardinalità minima pari a uno e una
+  cardinalità massima pari a cinque; mentre per la seconda entità una
+  cardinalità minima pari a zero e una cardinalità massima pari a cinquanta. In
+  questo caso si intende che a un =impiegato= deve essere assegnato *almeno un*
+  incarico ma *non più di cinque*, e che a un certo =incarico= possono partecipare
+  *nessuno* o *non più di cinquanta* =impiegati=.
+
+  #+caption: Cardinalità di un'associazione nel modello E-R
+  #+name: fig: rel-car
+  #+attr_org: :align center
+  [[~/zk/pics/database/rel-car.png]]
+
+  In linea di principio è possibile assegnare un qualunque *intero non-negativo* a
+  una cardinalità di un'associazione con l'unico vincolo che la cardinalità
+  minima non deve superare la cardinalità massima. In realtà nella *maggior
+  parte dei casi*, è sufficiente utilizzare solo *tre valori*: *zero*, *uno*, e il
+  simbolo $n$ (/i.e. qualunque intero maggiore di uno/). In particolare:
+
+  + Per la *cardinalità minima*: *zero* o *uno*; nel primo caso si dice che la
+    partecipazione dell'entità relativa è *opzionale*, nel secondo si dice che la
+    partecipazione è *obbligatoria*.
+
+  + Per la *cardinalità massima*, *uno* o $n$; nel primo caso la partecipazione
+    dell'entità relativa può essere vista come una *funzione* che mappa un'istanza
+    dell'entità a *una sola* o *nessuna* istanza dell'altra; il secondo caso
+    invece prevede una mappatura a un *numero arbitrario* di istanze dell'altra
+    entità.
+
+** Attributi
+
+  Descrivono *proprietà elementari* di entità o associazioni che sono di interesse
+  ai fini dell'applicazione. Un attributo *associa* a ciascuna *istanza* di entità
+  (/o associazione/) un *valore* appartenente a un *dominio*. I domini non vengono
+  riportati nello schema, ma sono generalmente descritti nella documentazione
+  della base di dati. A volte può risultare comodo *raggruppare* attributi di una
+  medesima entità o associazione che presentano *affinità* nel loro *significato* o
+  *uso*: l'insieme di attributi che si ottiene in questa maniera viene detto
+  *attributo composto*.
+
+  #+caption: Schemi E-R con associazioni, entità e attributi
+  #+name: fig:att
+  #+attr_org: :align center
+  [[~/zk/pics/database/att.png]]
+
+*** Cardinalità degli attributi
+
+  Possono essere specificate per gli attributi di entità o associazioni e
+  descrivono il *numero minimo e massimo* di valori dell'attributo associati a
+  ogni istanza di entità o associazione. Nella *maggior parte* dei casi, la
+  cardinalità di un'attributo è $(1,1)$ e viene omessa. In questi casi
+  l'attributo rappresenta sostanzialmente una *funzione* che associa ad *ogni
+  istanza* di entità *un solo* valore dell'attributo. Il valore per un certo
+  attributo può essere però *nullo*, oppure possono esistere *diversi* valori di un
+  certo attributo per una istanza di entità.
+
+  #+caption: Esempio di attributi di entità con cardinalità
+  #+name: fig:att-car
+  #+attr_org: :align center
+  [[~/zk/pics/database/att-car.png]]
+
+  In maniera *simile* alle partecipazioni delle istanze di entità alle
+  *associazioni*, si dice che un attributo con cardinalità *minima* pari a *zero* è
+  *opzionale* per la relativa entità o associazione, mentre è *obbligatorio* se la
+  cardinalità minima è pari a *uno*. Si dice infine che un attributo è *multivalore*
+  se la sua cardinalità *massima* è $n$.
+
+** Identificatori delle entità
+
+  Vengono specificati per ciascuna entità di uno schema e descrivono i concetti
+  (/i.e. attributi o entità/) dello schema che permettono di *identificare* in
+  maniera *univoca* le istanze delle entità.
+
+*** Identificatori interni
+
+  In molti casi, *uno o più* attributi di una entità sono *sufficienti* a
+  individuare un'identificatore: si parla in questo caso di un *identificatore
+  interno*, o [[id:5efa4128-46fe-470f-aa58-8c270c03b0d4][chiave]]. Ad esempio, un identificatore interno per l'entità
+  =automobile= con attributi =modello=, =targa= e =colore= è l'attributo =targa=, in
+  quanto non possono esistere due automobili con la stessa targa.
+
+  #+caption: Esempi di identificatori interni
+  #+name: fig:id-i
+  #+attr_org: :align center
+  [[~/zk/pics/database/id-i.png]]
+
+*** Identificatori esterni
+
+  Alcune volte però gli attributi di un'entità non sono sufficienti a
+  identificare univocamente le sue istanze. Si consideri ad esempio l'entità
+  =studente=. Può sembrare a prima vista che l'attributo =matricola= possa essere un
+  identificatore per tale entità, ma ciò non è vero: lo schema descrive infatti
+  studenti iscritti a diverse università e due studenti iscritti a *università
+  diverse* possono avere la *stessa matricola*. In questo caso, per identificare
+  *univocamente* uno studente serve, oltre al numero di matricola, anche la
+  relativa università. Quindi, un identificatore corretto per l'entità =studente=
+  in questo schema è costituito dall'attributo =matricola= e dall'entità
+  =universita=. Va osservato che questa identificazione è resa possibile dalla
+  associazione *uno a molti* tra le entità =università= e =studente=.
+
+  #+caption: Esempio di identificatore esterno di entità.
+  #+name: fig:id-e
+  #+attr_org: :align center
+  [[~/zk/pics/database/id-e.png]]
+
+  Quindi, un'entità $e$ può essere identificata da altre entità solo se tali
+  entità sono coinvolte in un'associazione a cui $e$ partecipa con cardinalità
+  $(1,1)$.
+
+** Generalizzazioni
+
+  Rappresentano legami logici tra un'entità $e$, detta entità *genitore*, e una o
+  più entità $e_1,\ldots,e_n$ dette entità *figlie*. Si dice che $e$ è una
+  *generalizzazione* di $e_1,\ldots,e_n$ e che le entità $e_1,\ldots,e_n$ sono
+  *specializzazioni* dell'entità $e$. Tra le entità coinvolte in una
+  generalizzazione valgono le seguenti proprietà generali:
+
+  + Ciascuna *istanza* di un'*entità figlia* è anche un'istanza *entità genitore*.
+  + Ciascuna *proprietà* dell'entità *genitore* (/i.e. attributi, identificatori,
+    associazioni e altre generalizzazioni/) è anche una proprietà delle entità
+    *figlie*.
+
+  Le generalizzazioni vengono rappresentate graficamente mediante delle *frecce*
+  che congiungono le *entità figlie* con le *entità genitore*. Le generalizzazioni
+  possono essere classificate sulla base di due proprietà, tra di loro
+  *ortogonali*:
+
+  + Una generalizzazione è *totale* se *ogni istanza* dell'entità *genitore* è
+    un'istanza di *almeno una* delle entità *figlie*, altrimenti è detta *parziale*.
+  + Una generalizzazione è *esclusiva* se *ogni istanza* dell'entità *genitore* è *al
+    più* un'istanza di *una delle entità figlie*, altrimenti è *sovrapposta*.
+
+  Ad esempio, la generalizzazione tra =persona=, =uomo= e =donna= è *totale* (/i.e. gli
+  uomini e le donne costituiscono tutte le persone/) ed *esclusiva* (/i.e. una
+  persona è uomo o donna/). Una generalizzazione tra l'entità =professionista= e le
+  entità =ingegnere= e =dottore= è invece *parziale* ed *esclusiva*, perché si assume
+  che ciascun professionista abbia una sola professione principale, altrimenti
+  sarebbe *sovrapponibile*:
+
+  #+caption: Esempi di generalizzazioni tra entità
+  #+name: fig:ge
+  #+attr_org: :align center
+  [[~/zk/pics/database/ge.png]]
+
+  Infine, una generalizzazione può avere *una sola* entità *figlia*: si parla in
+  questo caso di *sottoinsieme*.

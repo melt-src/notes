@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: cbfcc584-718f-4bf4-bde8-cd68881ba4d1
+:CREATED: [2024-09-29 Mon 02:00]
+:END:
+#+title: vettore
+#+author: melt
+#+filetags: :uni:

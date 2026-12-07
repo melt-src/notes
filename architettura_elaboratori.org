@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: 3a5a030c-160f-490b-bb20-9fdaad6325b7
+:CREATED: [2026-07-25 Sat 01:18]
+:BOOK_TITLE: Structured Computer Organization - Tanenbaum, S. Austin, T. Chandavarkar
+:END:
+#+title: architettura-elaboratori
+#+author: melt
+#+filetags: :uni:index:

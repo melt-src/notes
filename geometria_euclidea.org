@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID: 20805098-9ad2-44a8-9b7f-e706743cceb1
+:CREATED: [2026-07-29 Wed 18:43]
+:BOOK_TITLE: Elementi di Geometria - Enriques, Amaldi
+:END:
+#+title: geometria-euclidea
+#+author: melt
+#+filetags: :uni:index:

@@ -1,0 +1,7 @@
+:PROPERTIES:
+:ID: 2037aab7-284b-46e2-b4b6-5dd90ac031e7
+:CREATED: [2024-09-29 Mon 01:00]
+:END:
+#+title: integrale
+#+author: melt
+#+filetags: :uni:

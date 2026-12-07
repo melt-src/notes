@@ -1,0 +1,71 @@
+:PROPERTIES:
+:ID: 693ba0b0-bacc-4d9e-83db-efe772813ecb
+:CREATED: [2025-03-01 Mon 02:00]
+:END:
+#+title: crush-duplicates
+#+author: melt
+#+filetags: :uni:
+
+  Consider a queue $Q$ of integers in which consecutive equal elements may
+  appear in runs of arbitrary length. Define a /run-crush/ operation as the removal
+  of the entire run whenever two or more adjacent equal elements are present; if
+  such a removal causes previously non-adjacent equal elements to become adjacent
+  and their combined run reaches two or more, the run-crush must be applied again
+  until every remaining run consists of exactly one element. The process is
+  therefore cascading: every removal must be followed by a re-evaluation of the
+  resulting sequence before the algorithm terminates. Write a procedure
+  $\proc{Crush-Duplicates}$ that takes as input a queue $Q$ of integers and
+  returns $Q$ after all cascading run-crushes have been applied. The only
+  auxiliary data structures permitted are stacks and/or queues:
+
+  \begin{codebox}
+  \Procname{$\proc{Crush-Duplicates}(Q)$}
+  \li \If $\proc{Queue-Empty}(Q)$
+  \li   \Then \Error ``empty queue''
+      \End
+  \li \Else
+  \li   let $K$ be a new \textsc{Stack}
+  \li   let $C$ be a new \textsc{Stack}
+  \li   $\id{count} \gets 1$
+  \li   \While $\neg\proc{Queue-Empty}(Q)$
+  \li   \Do
+          $b \gets \proc{Dequeue}(Q)$
+  \li     \If $\neg\proc{Stack-Empty}(K)$ \textbf{and} $b \isequal \proc{Top}(K)$
+  \li     \Then $\id{count} \gets \proc{Top}(C) + 1$
+  \li     \ElseIf $\neg\proc{Stack-Empty}(C)$ \textbf{and} $\proc{Top}(C) > 1$
+  \li     \Then
+            $n \gets \proc{Top}(C)$
+  \li       \For $i \gets 1$ \To $n$
+  \li       \Do $\proc{Pop}(K)$
+  \li           $\proc{Pop}(C)$
+            \End
+  \li       $\id{count} \gets 1$
+          \End
+  \li     \If $b \isequal \proc{Top}(K)$
+  \li     \Then $\id{count} \gets \id{count} + 1$
+          \End
+  \li     $\proc{Push}(K, b)$
+  \li     $\proc{Push}(C, \id{count})$
+        \End
+  \li   \If $\proc{Top}(C) > 0$
+  \li   \Then
+          $n \gets \proc{Top}(C)$
+  \li     \For $i \gets 1$ \To $n$
+  \li     \Do $\proc{Pop}(K)$
+  \li         $\proc{Pop}(C)$
+          \End
+        \End
+  \li   \While $\neg\proc{Stack-Empty}(K)$
+  \li   \Do
+          $x \gets \proc{Pop}(K)$
+  \li     $\proc{Enqueue}(Q, x)$
+        \End
+      \End
+  \li \Return $Q$
+  \end{codebox}
+
+  Proof of correctness using the loop invariant method:
+
+  + *Initialization*:
+  + *Maintenance*:
+  + *Termination*:

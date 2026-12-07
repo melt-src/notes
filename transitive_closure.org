@@ -1,0 +1,9 @@
+:PROPERTIES:
+:ID: 8f00d8b0-7a95-4814-8353-fdcaeb18477b
+:CREATED: [2026-12-07 Mon 18:35]
+:END:
+#+title: transitive-closure
+#+author: melt
+#+filetags: :uni:
+
+* Problemi sulla chiusura transitiva
