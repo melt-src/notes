@@ -39,3 +39,6 @@
   $$
 
   #+end_latex
+
+  . L'applicazione più comune del problema APSP è la misurazione del diametro di
+  una [[id:59669036-2abc-4a85-86de-0f9bfb24b5e8][rete di calcolatori]]: quest'ultimo si calcola come massimo tra i cammini minimi.

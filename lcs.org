@@ -25,8 +25,15 @@
   problema che ha per input due o più [[id:02ce80e8-b795-4b9d-8768-f9550b49a385][sequenze]] di simboli appartenenti ad un
   alfabeto $\Sigma$. Come il nome suggerisce, tale problema consiste nel
   calcolare la più lunga sottosequenza di simboli comune alle n sequenze;
-  formalmente, Z è definita come: $|Z|=\max\{|W|:W\sqsubseteq X\landW
-  \sqsubseteq Y\}$. Il problema *LCS* ha diverse applicazioni biologiche: ad
+  formalmente, Z è definita come:
+
+  #+begin_latex
+
+  $$|Z|=\max\{|W|:W\sqsubseteq X\land W\sqsubseteq Y\}$$
+
+  #+end_latex
+
+  . Il problema *LCS* ha diverse applicazioni biologiche: ad
   esempio, per stabilire quanto due organismi siano simili o "imparentati",
   spesso si confrontano i loro DNA alla ricerca di sottosequenze comuni. Date le
   sequenze di DNA:

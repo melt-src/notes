@@ -7,3 +7,19 @@
 #+filetags: :uni:
 
 * Algoritmo di Floyd-Warshall
+
+  L'algoritmo di Floyd-Warshall può essere impiegato per risolvere i problemi
+  [[id:c046fe27-c17f-494a-8aab-d71b328124d7][All-pairs Shortest Path]] e [[id:1dbb0858-dd61-48b9-8021-9b7d7887ab61][Single-source Shortest Path]] grazie alla
+  [[id:7b9c983c-3fce-403b-9694-66fc3fbb7956][programmazione dinamica]].
+
+** Definire la struttura di un cammino minimo
+
+** Calcolare ricorsivamente un cammino minimo
+
+*** Caso base
+
+*** Passo ricorsivo
+
+** Algoritmo bottom-up
+
+** (Ri)costruire un cammino minimo

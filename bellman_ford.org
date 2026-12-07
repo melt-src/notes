@@ -5,5 +5,36 @@
 #+title: bellman-ford
 #+author: melt
 #+filetags: :uni:
+#+latex_header_extra: \tcolorboxenvironment{codebox}{
+#+latex_header_extra:  colback=gray!7,
+#+latex_header_extra:  colframe=gray!30,
+#+latex_header_extra:  boxrule=0.6pt,
+#+latex_header_extra:  arc=2mm,
+#+latex_header_extra:  left=8pt,
+#+latex_header_extra:  right=8pt,
+#+latex_header_extra:  top=6pt,
+#+latex_header_extra:  bottom=6pt,
+#+latex_header_extra:  before skip=12pt,
+#+latex_header_extra:  after skip=12pt,
+#+latex_header_extra:  breakable
+#+latex_header_extra:}
 
 * Algoritmo di Bellman-Ford
+
+  L'algoritmo di Bellman-Ford può essere impiegato per risolvere i problemi
+  [[id:c046fe27-c17f-494a-8aab-d71b328124d7][All-pairs Shortest Path]] e [[id:1dbb0858-dd61-48b9-8021-9b7d7887ab61][Single-source Shortest Path]] grazie alla
+  [[id:7b9c983c-3fce-403b-9694-66fc3fbb7956][programmazione dinamica]].
+
+** Definire la struttura di un cammino minimo
+
+
+
+** Calcolare ricorsivamente un cammino minimo
+
+*** Caso base
+
+*** Passo ricorsivo
+
+** Algoritmo bottom-up
+
+** (Ri)costruire un cammino minimo
