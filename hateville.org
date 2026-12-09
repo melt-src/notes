@@ -51,10 +51,16 @@
 
 ** Definire la struttura della soluzione
 
-  Dato $X_n=\{x_1,\ldots,x_n\}$, sia $S\subseteq X_n$ tale che
-  $D(S)=\max\{D(A):A\subseteq X_n \land \proc{Comp}(A)=\top \}$ l'insieme di
-  residenti mutuamente compatibili che offrono la donazione complessiva più
-  alta, e $c_i$ il valore di quest'ultima.
+  Dato $X_n=\{x_1,\ldots,x_n\}$, sia $S\subseteq X_n$ tale che:
+
+  #+begin_latex
+
+  $$D(S)=\max\{D(A):A\subseteq X_n \land \proc{Comp}(A)=\top \}$$
+
+  #+end_latex
+
+  l'insieme di residenti mutuamente compatibili che offrono la donazione
+  complessiva più alta, e $c_i$ il valore di quest'ultima:
 
   * Si può descrivere la soluzione $S_n$ per l'istanza $X_n$ ricorsivamente come
     la combinazione di soluzioni $S_i$ per istanze di minore dimensione

@@ -61,7 +61,7 @@
 
   #+end_latex
 
-  , sia $Z^{(n,m)}$ una LCS tra X e Y, e $c_{m,n}$ il
+  , siano $Z^{(n,m)}$ una LCS tra X e Y, e $c_{m,n}$ il
   coefficiente che rappresenta la lunghezza di quest'ultima.
 
   * Si può descrivere la struttura di $Z^{(m,n)}$ e quindi la soluzione al

@@ -8,18 +8,34 @@
 
 * Algoritmo di Floyd-Warshall
 
-  L'algoritmo di Floyd-Warshall può essere impiegato per risolvere i problemi
-  [[id:c046fe27-c17f-494a-8aab-d71b328124d7][All-pairs Shortest Path]] e [[id:1dbb0858-dd61-48b9-8021-9b7d7887ab61][Single-source Shortest Path]] grazie alla
-  [[id:7b9c983c-3fce-403b-9694-66fc3fbb7956][programmazione dinamica]].
+  L'algoritmo di Bellman-Ford può essere impiegato per risolvere il problema
+  [[id:c046fe27-c17f-494a-8aab-d71b328124d7][All-pairs Shortest Path]] grazie alla [[id:7b9c983c-3fce-403b-9694-66fc3fbb7956][programmazione dinamica]]. La
+  rappresentazione in memoria del grafo prevista dall'algoritmo è una [[id:68e5c932-f34f-4578-9dbd-aa4c71a68c25][matrice]] di
+  adiacenza.
 
 ** Definire la struttura di un cammino minimo
 
-** Calcolare ricorsivamente un cammino minimo
+  Dati $G=\langle V,E,w \rangle$ e $i,j\in V$, sia $\pi_{ij}$ un cammino di
+  costo minimo da i a j:
 
-*** Caso base
+  * Si può descrivere $\pi_{ij}$ ricorsivamente in termini di sottocammini di
+    costo minimo,
+  * Due sottocammini tra i e j possono essere calcolati individuando un vertice k
+    tale che esistano un cammino da i a k $\pi_{ik}$ e un cammino da k a j
+    $\pi_{kj}$,
+  * Perché il cammino da i a j passante per k sia di costo minimo, devono essere
+    di costo minimo i sottocammini $\pi_{ik}$ e $\pi_{kj}$.
 
-*** Passo ricorsivo
+  Per definizione, qualunque cammino in un grafo può assumere al più una
+  lunghezza pari al numero dei suoi vertici $|V|$ quindi è opportuno presumere che in gran
+  parte dei casi il numero di archi presenti nel cammino sia nettamente
+  inferiore a $|E|$:
 
-** Algoritmo bottom-up
+  * Per ridurre il costo computazionale è possibile "considerare" nel calcolo
+    solo un sottoinsieme degli archi, espandendolo all'occorrenza,
 
-** (Ri)costruire un cammino minimo
+  Sia dunque $c_{ij}^m$ il coefficiente che misura la lunghezza di un cammino
+  minimo da i a j usando al più $m=|E|$ archi. Questo approccio al problema
+  genera esattamente m matrici di adiacenza (/essendo matrici quadrate il loro
+  calcolo ha costo quadratico/), per un totale di $m\cdot n^2\sim n^4$
+  "sottoproblemi", dove $n=|V|$.

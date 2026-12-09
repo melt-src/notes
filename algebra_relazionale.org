@@ -6,12 +6,12 @@
 #+author: melt
 #+filetags: :uni:
 
-* Cos'è l'algebra relazionale
+* Cos'è l'algebra relazionale 8a7e6b26-9789-44c3-b1c5-2044c076224a
 
   I linguaggi per la specifica delle operazioni di [[id:64fc029d-af96-4220-8236-7b6ecc66084d][interrogazione]] e
   [[id:9eadf45f-42fe-4082-9259-21ec4d2eaf13][aggiornamento]] dei dati sono un componente essenziale delle basi di dati; e in
   quanto tali meritano una trattazione formale dedicata. Un *aggiornamento*, ad
-  esempio, può essere visto come una [[id:8a7e6b26-9789-44c3-b1c5-2044c076224a][funzione]] che, data un'*istanza* di base di
+  esempio, può essere visto come una [[id:854ea697-c129-46c0-9067-a5c4571a5ef6][funzione]] che, data un'*istanza* di base di
   dati, restituisce un'altra istanza di base di dati, sullo *stesso
   schema*. Un'*interrogazione* (/i.e. query/) è anch'essa una funzione che riceve
   un'istanza di basi di dati in input, e restituisce, invece, una [[id:e55047f1-c43f-4ecf-b16c-5e8c3b905dfa][relazione]] su

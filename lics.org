@@ -67,9 +67,9 @@
 ** Calcolare ricorsivamente una LICS vincolata
 
   Per calcolare ricorsivamente una $LICS_c$ è necessario definire un caso base e
-  un passo ricorsivo. Va tenuto a mente che, per definizione, il problema
-  vincolato non ha senso per $i=0\lor j=0$, per cui si considerano solo gli
-  indici $i>0\land j>0$:
+  un passo ricorsivo. È opportuno inoltre notare che, per definizione, il
+  problema vincolato non ha senso per $i=0\lor j=0$, per cui si considerano solo
+  gli indici $i>0\land j>0$:
 
 *** Caso base
 
