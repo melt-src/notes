@@ -65,7 +65,7 @@
   #+begin_latex
 
   $$
-  d^{k}_{ij}=d^{k-1}_{ij}
+  d^{(k)}_{ij}=d^{(k-1)}_{ij}
   $$
 
   #+end_latex
@@ -78,7 +78,7 @@
   #+begin_latex
 
   $$
-  d^{k}_{ij}=d^{k-1}_{ik}+d^{k-1}_{kj}
+  d^{(k)}_{ij}=d^{(k-1)}_{ik}+d^{(k-1)}_{kj}
   $$
 
   #+end_latex
@@ -93,7 +93,40 @@
   #+begin_latex
 
   $$
-  d^{(k)}_{ij}=\min\{d^{k-1}_{ij},d^{k-1}_{ik}+d^{k-1}_{kj}\}
+  d^{(k)}_{ij}=\min\{d^{(k-1)}_{ij},d^{(k-1)}_{ik}+d^{(k-1)}_{kj}\}
+  $$
+
+  #+end_latex
+
+** (Ri)costruire la soluzione
+
+*** Caso base
+
+  #+begin_latex
+
+  \[p^{(0)}_{ij}=\begin{cases}i&\text{se }\langle i,j\rangle\in E
+  \\ \mathrm{NIL}&\text{se }\langle i,j\rangle\notin E \lor i=j\end{cases}\]
+
+  #+end_latex
+
+*** Passo ricorsivo
+
+  a) se $d^{(k)}_{ij}=d^{(k-1)}_{ij}$ allora:
+
+  #+begin_latex
+
+  $$
+  p^{(k)}_{ij}=p^{(k-1)}_{ij}
+  $$
+
+  #+end_latex
+
+  b) se $d^{(k)}_{ij}=d^{(k-1)}_{ik}+d^{(k-1)}_{kj}$ allora:
+
+  #+begin_latex
+
+  $$
+  p^{(k)}_{ij}=p^{(k-1)}_{kj}
   $$
 
   #+end_latex
