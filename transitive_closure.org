@@ -7,3 +7,98 @@
 #+filetags: :uni:
 
 * Problemi sulla chiusura transitiva
+
+  Diversi problemi sui [[id:362c7203-1fca-400a-800b-97a7fed3ef82][grafi]] possono essere generalizzati a problemi sulla
+  relazione di [[id:71e46caa-a5f7-4727-8ef7-e923688f14c9][chiusura transitiva]]. Il problema più generico appartenente a
+  questa classe è quello di verificare l'esistenza di un cammino che collega due
+  vertici.
+
+** Definire la struttura del problema
+
+  Dato un grafo $G=\langle V,E\rangle$, sia $G^*=\langle V, E^*\rangle$ un grafo
+  tale che:
+
+  #+begin_latex
+
+  $$
+  \forall\langle i,j\rangle\in V\times V.(\langle i,j \rangle \in E^*
+  \Leftrightarrow i\rightsquigarrow j)
+  $$
+
+  #+end_latex
+
+  Per definizione, qualunque cammino in un grafo può assumere al più una
+  lunghezza pari al numero dei suoi vertici $|V|$, quindi è opportuno presumere
+  che in gran parte dei casi un cammino abbia lunghezza nettamente inferiore a $|V|$:
+
+  * Per ridurre il costo computazionale è possibile "considerare" nel calcolo
+    solo un sottoinsieme dei vertici, espandendolo all'occorrenza,
+  * trattando V come un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme indicizzato]], tale sottoinsieme può essere
+    calcolato come insieme prefisso di V: $V_k$ con $k\in\{1,\ldots,n\}$.
+
+
+  Sia dunque $c^{(k)}_{ij}$ un valore [[id:dad62964-0c98-488f-9eb1-b5b98710e920][booleano]] che rappresenta l'esistenza di un
+  cammino tra i vertici i e j.
+
+** Calcolare ricorsivamente la soluzione
+
+  Per calcolare ricorsivamente $c_{ij}$ occorre definire un caso base e un passo
+  ricorsivo:
+
+*** Caso base
+
+  Il solo caso in cui il calcolo di $c^{(k)}_{ij}$ non richiede di ricorrere ad
+  alcun sottoproblema si verifica quando $k=0$, in tal caso si ha:
+
+  #+begin_latex
+
+  \[c^{(0)}_{ij}=\begin{cases}1&\text{se }w(\langle i,j\rangle) \neq
+  \mathrm{NIL} \\ 0&\text{altrimenti}\end{cases}\]
+
+  #+end_latex
+
+*** Passo ricorsivo
+
+  Il passo ricorsivo si verifica per tutti i $k>0$. Si consideri $v_k$, l'ultimo
+  elemento di $V_k$: gli scenari possibili sono due:
+
+  a) se $v_k\notin\pi^{(k)}_{ij}$, allora:
+
+  #+begin_latex
+
+  $$
+  c^{(k)}_{ij}=c^{(k-1)}_{ij}
+  $$
+
+  #+end_latex
+
+  assumendo che il cammino $\pi^{(k)}_{ij}$ non passi per il vertice $v_k$, la
+  sua lunghezza con vertici intermedi in $V_k$ è la stessa che per $V_{k-1}$.
+
+  b) se $v_k\in\pi^{(k)}_{ij}$, allora:
+
+  #+begin_latex
+
+  $$
+  c^{(k)}_{ij}=c^{(k-1)}_{ik}\land c^{(k-1)}_{kj}
+  $$
+
+  #+end_latex
+
+  assumendo invece che il cammino $\pi^{(k)}_{ij}$ passi per il vertice $v_k$,
+  quest'ultimo può essere scomposto in due cammini $\pi^{(k-1)}_{ik}$ e
+  $\pi^{(k-1)}_{kj}$.
+
+  Non potendo stabilire a priori se $\pi^{(k)}_{ij}$ passi per il vertice $v_k$,
+  occorre riformulare l'equazione di ricorrenza:
+
+  #+begin_latex
+
+  $$
+  c^{(k)}_{ij}=(c^{(k-1)}_{ij})\lor(c^{(k-1)}_{ik}\land c^{(k-1)}_{kj})
+  $$
+
+  #+end_latex
+
+
+** (Ri)costruire la soluzione
