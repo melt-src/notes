@@ -39,29 +39,29 @@
   * Perché il cammino da i a j passante per k sia di costo minimo, devono essere
     di costo minimo i sottocammini $\pi_{ik}$ e $\pi_{kj}$.
 
-  Per definizione, qualunque cammino in un grafo può assumere al più una
-  lunghezza pari al numero dei suoi vertici $|V|$, quindi è opportuno presumere
-  che in gran parte dei casi un cammino abbia lunghezza nettamente inferiore a $|E|$:
+  Per definizione, il numero di archi presenti in qualunque cammino su un grafo
+  può essere al più il numero dei suoi archi $|E|$, è quindi opportuno presumere
+  che in gran parte dei casi un cammino avrà un numero di archi nettamente
+  inferiore a $|E|$:
 
   * Per ridurre il costo computazionale è possibile "considerare" nel calcolo
-    solo un sottoinsieme dei vertici, espandendolo all'occorrenza,
-  * trattando V come un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme indicizzato]], tale sottoinsieme può essere
-    calcolato come insieme prefisso di V: $V_k$ con $k\in\{1,\ldots,n\}$
+    solo un sottoinsieme degli archi, espandendolo all'occorrenza,
 
-  Sia dunque $c_{ij}^n$ il coefficiente che misura la lunghezza di un cammino
-  minimo da i a j usando al più $n=|V|$ archi. Questo approccio al problema
-  genera esattamente n matrici di adiacenza (/essendo matrici quadrate il loro
-  calcolo ha costo quadratico/), per un totale di $n\cdot n^2= n^3$ sottoproblemi.
+  Sia dunque $c_{ij}^m$ il coefficiente che misura la lunghezza di un cammino
+  minimo da i a j usando al più $m=|E|$ archi. Questo approccio al problema
+  genera esattamente m matrici di adiacenza (/essendo matrici quadrate il loro
+  calcolo ha costo quadratico/), per un totale di $m\cdot n^2\sim n^4$
+  "sottoproblemi", dove $n=|V|$.
 
 ** Calcolare ricorsivamente un cammino minimo
 
-  Per calcolare $c_{ij}$ è necessario definire un caso base e un passo
+  Per calcolare $c_{ij}^{m}$ è necessario definire un caso base e un passo
   ricorsivo. È opportuno inoltre notare che il problema, per definizione di cammino, non
   ha senso per $m=0$.
 
 *** Caso base
 
-  Il solo caso caso in cui il calcolo di $c^m_{ij}$ non richiede di ricorrere ad
+  Il solo caso caso in cui il calcolo di $c_{ij}^{m}$ non richiede di ricorrere ad
   alcun sottoproblema si verifica quando $m=1$, in tal caso si ha:
 
   #+begin_latex

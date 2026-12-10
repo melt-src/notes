@@ -27,15 +27,73 @@
     di costo minimo i sottocammini $\pi_{ik}$ e $\pi_{kj}$.
 
   Per definizione, qualunque cammino in un grafo può assumere al più una
-  lunghezza pari al numero dei suoi vertici $|V|$ quindi è opportuno presumere che in gran
-  parte dei casi il numero di archi presenti nel cammino sia nettamente
-  inferiore a $|E|$:
+  lunghezza pari al numero dei suoi vertici $|V|$, quindi è opportuno presumere
+  che in gran parte dei casi un cammino abbia lunghezza nettamente inferiore a $|V|$:
 
   * Per ridurre il costo computazionale è possibile "considerare" nel calcolo
-    solo un sottoinsieme degli archi, espandendolo all'occorrenza,
+    solo un sottoinsieme dei vertici, espandendolo all'occorrenza,
+  * trattando V come un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme indicizzato]], tale sottoinsieme può essere
+    calcolato come insieme prefisso di V: $V_k$ con $k\in\{1,\ldots,n\}$.
 
-  Sia dunque $c_{ij}^m$ il coefficiente che misura la lunghezza di un cammino
-  minimo da i a j usando al più $m=|E|$ archi. Questo approccio al problema
-  genera esattamente m matrici di adiacenza (/essendo matrici quadrate il loro
-  calcolo ha costo quadratico/), per un totale di $m\cdot n^2\sim n^4$
-  "sottoproblemi", dove $n=|V|$.
+  Grazie a questo approccio è possibile definire il coefficiente $d_{ij}^{(k)}
+  la lunghezza di un cammino minimo da i a j con vertici intermedi presi da
+  $V_k=\{v_1,\ldots,v_k\}$.
+
+** Calcolare ricorsivamente un cammino minimo
+
+  Per calcolare $d_{ij}^{(n)}$ è necessario definire un caso base e un passo
+  ricorsivo:
+
+*** Caso base
+
+  Il solo caso in cui il calcolo di $d_{ij}^{(k)}$ non richiede di ricorrere ad
+  alcun sottoproblema si verifica quando $k=0$, in tal caso si ha:
+
+  #+begin_latex
+
+  $$d^{(0)}_{ij}=w(\langle i,j\rangle)$$
+
+  #+end_latex
+
+*** Passo ricorsivo
+
+  Il passo ricorsivo si verifica per tutti i $k>0$. Si consideri $v_k$, l'ultimo
+  elemento di $V_k$: gli scenari possibili sono due:
+
+  a) se $v_k\notin\pi^{(k)}_{ij}$, allora:
+
+  #+begin_latex
+
+  $$
+  d^{k}_{ij}=d^{k-1}_{ij}
+  $$
+
+  #+end_latex
+
+  assumendo che il cammino $\pi^{(k)}_{ij}$ non passi per il vertice $v_k$, la
+  sua lunghezza con vertici intermedi in $V_k$ è la stessa che per $V_{k-1}$.
+
+  b) se $v_k\in\pi^{(k)}_{ij}$, allora:
+
+  #+begin_latex
+
+  $$
+  d^{k}_{ij}=d^{k-1}_{ik}+d^{k-1}_{kj}
+  $$
+
+  #+end_latex
+
+  assumendo invece che il cammino $\pi^{(k)}_{ij}$ passi per il vertice $v_k$,
+  quest'ultimo può essere scomposto in due cammini minimi $\pi^{(k-1)}_{ik}$ e
+  $\pi^{(k-1)}_{kj}$.
+
+  Non potendo stabilire a priori se $\pi^{(k)}_{ij}$ passi per il vertice $v_k$,
+  occorre riformulare l'equazione di ricorrenza:
+
+  #+begin_latex
+
+  $$
+  d^{(k)}_{ij}=\min\{d^{k-1}_{ij},d^{k-1}_{ik}+d^{k-1}_{kj}\}
+  $$
+
+  #+end_latex
