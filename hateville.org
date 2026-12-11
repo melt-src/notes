@@ -94,7 +94,7 @@
 
   #+begin_mathblock
 
-  $$S_i=S_{i-1},\text{con }c_i=c_{i-1}$$
+  $$S_i=S_{i-1}\text{, con }c_i=c_{i-1}$$
 
   #+end_mathblock
 

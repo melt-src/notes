@@ -100,11 +100,75 @@
   I casi in cui il calcolo di una soluzione $S_{ic}$ non richiede di ricorrere
   ad alcun sottoproblema si verificano quando *non ci sono oggetti* di valore
   *disponibili* oppure quando lo *zaino è pieno*: $i=0 \lor c=0$. In tal caso si ha
-  $S_{ij}=\emptyset$ e $p=0$.
+  $S_{ic}=\emptyset$ e $p_{ic}=0$.
 
 *** Passo ricorsivo
 
-  Il passo ricorsivo si verifica quando $i>0\land c>0$.
+  Il passo ricorsivo si verifica quando $i>0\land c>0$. Si consideri $x_i$,
+  l'ultimo elemento di $X_i$; gli scenari possibili sono due:
+
+  a) se $x_i.w>c$ allora:
+
+  #+begin_mathblock
+
+  $$
+  S_{ic}=S_{i-1,c}\text{, con }p_{i,c}=p_{i-1,c}
+  $$
+
+  #+end_mathblock
+
+  se l'ingombro dell'elemento $x_i$ supera la capacità residua c, si può
+  assumere che $x_i$ non faccia parte della soluzione $S_{ic}$, calcolare
+  quest'ultima quindi è equivalente a calcolare $S_{i-1,c}$.
+
+  b) se $x_i.w \leq c$ allora gli scenari possibili sono due:
+
+  b.1) l'oggetto *non fa parte* della refurtiva: $x_i\notin S_{ic}$. In tal caso:
+
+  #+begin_mathblock
+
+  $$
+  S_{ic}=S_{i-1,c}\text{, con }p_{i,c}=p_{i-1,c}
+  $$
+
+  #+end_mathblock
+
+  assumendo che l'elemento $x_i$ non faccia parte di $S_{i,c}$, calcolare
+  quest'ultima è equivalente a calcolare $S_{i-1,c}$.
+
+  b.2) l'oggetto *fa parte* della refurtiva: $x_i\in S_{ic}$. In tal caso:
+
+  #+begin_mathblock
+
+  $$
+  S_{ic}=S_{i-1,c-x_i.w}\cup \{x_i\}\text{, con }p_{i,c}=p_{i-1,c-x_i.w}+x_i.v
+  $$
+
+  #+end_mathblock
+
+  assumendo invece che l'elemento $x_i$ faccia parte di $S_{ic$, calcolare
+  quest'ultima sarà equivalente a calcolare lo stato degli oggetti disponibili e
+  della capacità dello zaino dopo aver aggiunto $x_i$.
+
+  Non potendo stabilire a priori se l'elemento $x_i$ faccia parte o meno della
+  soluzione, occorre riformulare l'equazione di ricorrenza:
+
+  #+begin_mathblock
+
+  \[S_{ic}=\begin{cases}S_{i-1,c}&\text{se }x_i.w>c\\S_{i-1,c-x_i.w}\cup \{x_i\}&\text{se
+  }x_i.w\leq c\land p_{i-1,c-x_i.w}+x_i.v\geq p_{i-1,c} \\ S_{i-1,c}&\text{se
+  }x_i.w \leq c \land p_{i-1,c-x_i.w}+x_i.v < p_{i-1,c}\\\end{cases}\]
+
+  #+end_mathblock
+
+  e quindi:
+
+  #+begin_mathblock
+
+  \[p_{i-1,c}=\begin{cases}p_{ic}&\text{se }x_i.w>c \\ \max\{p_{ic\}\end{cases}\]
+
+  #+end_mathblock
+
 
 ** Algoritmo bottom-up iterativo
 
