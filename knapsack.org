@@ -3,10 +3,11 @@
 :CREATED: [2026-10-30 Fri 18:23]
 :END:
 #+title: knapsack
+#+latex_header: \exporttitle{Il problema Knapsack}
 #+author: melt
 #+filetags: :uni:
 
-* Il problema Knapsack
+* Qual è il problema?
 
   *Knapsack* (/i.e. il problema dello zaino/) è un celebre problema di
   ottimizzazione. Si immagini di essere un ladro e di essersi intrufolati in un
@@ -28,40 +29,83 @@
 
   La funzione:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   W:\mathcal{P}(X_n)\rightarrow\mathbb{N^+}
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   , ritorna l'ingombro complessivo di un insieme di oggetti
   $A\subseteq X_n$:
 
-  #+begin_latex
+  #+begin_mathblock
 
   \[W(A)=\begin{cases}\sum^n_{i=1}x_i.w&\text{se }A\neq\emptyset
   \\ 0&\text{altrimenti} \end{cases}\]
 
-  #+end_latex
+  #+end_mathblock
 
   , mentre la funzione:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$V:\mathcal{P}(X_n)\rightarrow\mathbb{N^+}$$
 
-  #+end_latex
+  #+end_mathblock
 
   , ritorna il valore di vendita complessivo di un insieme di oggetti
   $A\subseteq X_n$:
 
-  #+begin_latex
+  #+begin_mathblock
 
   \[V(A)=\begin{cases}\sum^n_{i=1}x_i.v&\text{se }A\neq\emptyset
   \\ 0&\text{altrimenti} \end{cases}\]
 
-  #+end_latex
+  #+end_mathblock
 
 ** Definire la struttura della soluzione
+
+  Dati $X_n=\{x_1,\ldots,x_n\}$ e $C\in\mathbb{N^+}$, sia $S\subseteq X_n$ tale che:
+
+  #+begin_mathblock
+
+  $$
+  V(S)=\max\{V(A):A\subseteq X_n \land W(A)\leq C \}
+  $$
+
+  #+end_mathblock
+
+  l'insieme di oggetti (/i.e. la refurtiva/) con valore di vendita massimo e
+  ingombro inferiore o pari alla capacità dello zaino, e sia $p=V(S)$ il valore
+  di vendita complessivo della refurtiva:
+
+  * La soluzione $S=S_{nC}$ al problema $\langle X_n, C \rangle$ può essere calcolata
+    combinando le soluzioni $S_{ic}$ dei sottoproblemi $\langle X_i, c \rangle$
+    di minori dimensioni (/i.e. con $i\in\{0,\ldots\,n-1\}$ e $c\in\{0,\ldots,C\}$/),
+  * Tali sottoproblemi si definiscono come *insiemi prefissi* di $X_n$ e
+    valori minori o uguali a C.
+
+  Approcciando in questo modo il problema si generano al più $(n + 1)(C + 1)$
+  sottoproblemi.
+
+** Calcolare ricorsivamente la soluzione
+
+  Per calcolare ricorsivamente S occorre definire un caso base ed un passo
+  ricorsivo:
+
+*** Caso base
+
+  I casi in cui il calcolo di una soluzione $S_{ic}$ non richiede di ricorrere
+  ad alcun sottoproblema si verificano quando *non ci sono oggetti* di valore
+  *disponibili* oppure quando lo *zaino è pieno*: $i=0 \lor c=0$. In tal caso si ha
+  $S_{ij}=\emptyset$ e $p=0$.
+
+*** Passo ricorsivo
+
+  Il passo ricorsivo si verifica quando $i>0\land c>0$.
+
+** Algoritmo bottom-up iterativo
+
+** (Ri)costruire la soluzione

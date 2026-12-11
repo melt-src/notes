@@ -3,6 +3,7 @@
 :CREATED: [2025-03-01 Mon 02:00]
 :END:
 #+title: analyzing-algorithms
+#+latex_header: \exporttitle{Designing correct and efficient algorithms}
 #+author: melt
 #+filetags: :uni:
 
@@ -22,9 +23,9 @@
   Loop invariants help us understand why an algorithm is correct. When defining
   a loop invariant, the designer needs to prove three properties:
 
-  #+begin_latex
+  #+begin_mathblock
 
-  \begin{array}{l}
+  \[\begin{array}{l}
   \hline
   \textbf{Initialization: } \\
   \text{It is true prior to the first iteration of the loop} \\
@@ -37,9 +38,9 @@
   \text{The loop terminates, and when it terminates, the invariant} \\
   \text{gives us a useful property that helps show the correctness.} \\
   \hline
-  \end{array}
+  \end{array}\]
 
-  #+end_latex
+  #+end_mathblock
 
   When the first two properties hold, the loop invariant is true prior to every
   iteration of the loop. A loop-invariant proof is a form of mathematical

@@ -3,10 +3,11 @@
 :CREATED: [2026-10-14 Wed 08:56]
 :END:
 #+title: hateville
+#+latex_header: \exporttitle{Il problema di Hateville}
 #+author: melt
 #+filetags: :uni:
 
-* Il problema di Hateville
+* Qual è il problema?
 
   *Hateville* (/i.e. il "quartiere dell'odio"/) è un problema didattico: si immagini
   un quartiere o vicinato in cui ciascuno dei residenti nutre un profondo
@@ -32,35 +33,35 @@
 
   La funzione di compatibilità è definita come:
 
-  #+begin_latex
+  #+begin_mathblock
 
   \[\proc{Comp}(A)=\begin{cases}\top&\forall
   a_i\in A.( a_{i+1}\notin A\land a_{i-1} \notin A)\\
   \top&A=\emptyset\\
   \bot&\text{altrimenti}\end{cases}\]
 
-  #+end_latex
+  #+end_mathblock
 
   mentre la funzione che restituisce la donazione complessiva è definita come:
 
-  #+begin_latex
+  #+begin_mathblock
 
   \[D(A)=\begin{cases}\sum_{a_i\in A}d_i&A\neq\emptyset\\0&\text{se }A=\emptyset\end{cases}\]
 
-  #+end_latex
+  #+end_mathblock
 
 ** Definire la struttura della soluzione
 
   Dato $X_n=\{x_1,\ldots,x_n\}$, sia $S\subseteq X_n$ tale che:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$D(S)=\max\{D(A):A\subseteq X_n \land \proc{Comp}(A)=\top \}$$
 
-  #+end_latex
+  #+end_mathblock
 
   l'insieme di residenti mutuamente compatibili che offrono la donazione
-  complessiva più alta, e $c_i$ il valore di quest'ultima:
+  complessiva più alta, e sia $c_i$ il valore di quest'ultima:
 
   * Si può descrivere la soluzione $S_n$ per l'istanza $X_n$ ricorsivamente come
     la combinazione di soluzioni $S_i$ per istanze di minore dimensione
@@ -91,24 +92,24 @@
 
   a) se $x_i\notin S_i$, allora:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$S_i=S_{i-1},\text{con }c_i=c_{i-1}$$
 
-  #+end_latex
+  #+end_mathblock
 
   assumendo che l'elemento $x_i$ non faccia parte della soluzione, la soluzione
   $S_i$ per l'istanza $X_i$ è equivalente alla soluzione $S_{i-1}$ per l'istanza $X_{i-1}$.
 
   b) se $x_i\in S_i$, allora:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   S_i=S_{i-2}\cup \{i\}\text{ con }c_i=c_{i-2}+d_i
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   assumendo invece che l'elemento $x_i$ faccia parte della soluzione, la
   soluzione $S_i$ per l'istanza $X_i$ sicuramente *non conterrà* l'elemento
@@ -118,20 +119,20 @@
   Non potendo stabilire a priori se l'elemento $x_i$ faccia parte o meno della
   soluzione, occorre riformulare l'equazione di ricorrenza:
 
-  #+begin_latex
+  #+begin_mathblock
 
 \[S_i=\begin{cases}S_{i-1}&\text{se }c_{i-1}>c_{i-1}+d_i\\S_{i-2}\cup \{i\}&\text{se
 }c_{i-1}\leq c_{i-2}+d_i\\\end{cases}\]
 
-  #+end_latex
+  #+end_mathblock
 
   e quindi:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$c_i=\max\{c_{i-1},c_{i-2}+d_i\}$$
 
-  #+end_latex
+  #+end_mathblock
 
   Il calcolo ricorsivo richiederebbe di calcolare combinatoriamente ogni
   possibile soluzione, scegliendo quella con la donazione complessiva più
@@ -145,21 +146,22 @@
   donazione per l'istanza di dimensione n, sarà possibile ricostrure la
   soluzione:
 
-  #+begin_latex
+  #+begin_mathblock
 
   \begin{codebox}
-  \Procname{\proc{Hateville-Donation}(X, n)}
-  \li let c[0..n] be a new vector
-  \li c[0] = 0
-  \li c[1] = d_i
+  \Procname{$\proc{Hateville-Donation}(X, n)$}
+  \li let $c[0 \twodots n]$ be a new vector
+  \li $c[0] = 0$
+  \li $c[1] = d_1$
   \li
-  \li \For i \gets 2 \To n \Do
-  \li     c[i]=\max\{c[i-1],c[1-2]+d_i\}
-  \li \End
-  \li \Return c
+  \li \For $i \gets 2$ \To $n$ \Do
+  \li     $c[i] = \max\{c[i-1], c[i-2] + d_i\}$
+      \End
+  \li \Return $c$
   \end{codebox}
 
-  #+end_latex
+
+  #+end_mathblock
 
   l'algoritmo calcola la soluzione in tempo e spazio $\Theta(n)$.
 
@@ -168,19 +170,20 @@
   Per calcolare anche la struttura della soluzione, è sufficiente "percorrere a
   ritroso" il calcolo dei coeffienti grazie al vettore c:
 
-  #+begin_latex
+  #+begin_mathblock
 
   \begin{codebox}
-  \Procname{\proc{Hateville-Build}(i,c)}
-  \li \If i=0 \Then
-  \li     \Return \emptyset
-  \li \ElseIf i=1 \Then
-  \li     \Return \{x_i\}
-  \li \ElseIf c[i-1] > c[i-2] + d_i \Then
-  \li     \Return \proc{Hateville-Build}(i-1, c)
+  \Procname{$\proc{Hateville-Build}(i, c)$}
+  \li \If $i = 0$ \Then
+  \li     \Return $\emptyset$
+  \li \ElseIf $i = 1$ \Then
+  \li     \Return $\{x_1\}$
+  \li \ElseIf $c[i-1] > c[i-2] + d_i$ \Then
+  \li     \Return $\proc{Hateville-Build}(i-1, c)$
   \li \Else
-  \li     \Return \proc{Hateville-Build}(i-2, c) \cup \{x_i\}
+  \li     \Return $\proc{Hateville-Build}(i-2, c) \cup \{x_i\}$
       \End
   \end{codebox}
 
-  #+end_latex
+
+  #+end_mathblock

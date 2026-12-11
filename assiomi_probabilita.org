@@ -3,6 +3,7 @@
 :CREATED: [2026-03-01 Tue 02:00]
 :END:
 #+title: assiomi-probabilita
+#+latex_header: \exporttitle{Gli assiomi della probabilità}
 #+author: melt
 #+filetags: :uni:
 
@@ -48,24 +49,24 @@
   formata da un insieme, o spazio campionario $\Omega$ e da una
   funzione $P$ tali che:
 
-  #+begin_latex
+  #+begin_mathblock
 
 
   $$
   P(A)=\frac{|A|}{|\Omega|}\text{, }\forall A\subseteq\Omega
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   e tali che:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   P(\{\omega\})=\frac{1}{|\Omega|}=\frac{1}{n}\text{, }\forall\omega\in\Omega
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   Uno spazio di probabilità uniforme è il modello appropriato per *descrivere
   esperimenti aleatori* i cui esisti $\omega\in\Omega$ siano *tutti
@@ -83,35 +84,35 @@
 
   Sia $\Omega$ uno spazio campionario. Si dice *probabilità* qualsiasi funzione:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   P:\Omega\rightarrow[0,1]
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   che soddisfa i seguenti *assiomi*:
 
   1. Assioma dell'*evento certo*:
 
-  #+begin_latex
+  #+begin_mathblock
 
     $$
     P(\Omega)=1
     $$
 
-  #+end_latex
+  #+end_mathblock
 
   2. Assioma di *additività*:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   A\cap B = \emptyset \rightarrow P(A\cup B)=P(A)+P(B)
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   a partire dalla definizione assiomatica di probabilità si possono dedurre
   diverse altre proprietà:
@@ -121,25 +122,25 @@
   Dato uno spazio campionario *finito* $\Omega$ e un evento $A\subseteq\Omega$, la
   *probabilità uniforme* che questo evento si verfichi è definita come:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   P(A)=\frac{|A|}{|\Omega|}
   $$
 
-  #+end_latex
+  #+end_mathblock
 
 ** Proprietà di Proposizione
 
 *** Probabilità dell'insieme vuoto
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   P(\emptyset)=0
   $$
 
-  #+end_latex
+  #+end_mathblock
 
 
   L'intuizione dietro questa proprietà è l'identificazione dell'insieme vuoto
@@ -149,17 +150,17 @@
 
 *** Complementare
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   \forall A.(P(A^c)=1-P(A))
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   da cui segue:
 
-  #+begin_latex
+  #+begin_mathblock
 
   \begin{align*}
   &\Omega=A\cup A^c \\
@@ -167,7 +168,7 @@
   &P(\Omega)=P(A)+P(A^c)\equiv P(A)=1-P(A^c)\\
   \end{align*}
 
-  #+end_latex
+  #+end_mathblock
 
   Poiché un evento $A$ e il suo opposto $A^c$ (/i.e il fatto che $A$ non si
   verifichi/) sono *disgiunti* e la loro unione copre l'intero spazio $\Omega$,
@@ -175,13 +176,13 @@
 
 *** Addizione di Probabilità
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   \forall A,B.(P(A\cup B)=P(A)+P(B)-P(A\cap B)
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   L'intuizione è quella di "correggere" il "*problema del doppio conteggio*":
   quando si vuole calcolare la probabilità che si verifichi $A\lor B$, sommare
@@ -193,13 +194,13 @@
 
 *** Monotonia
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   (A\subseteq B)\rightarrow P(A) \leq P(B)
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   L'intuizione in questo caso riguarda il concetto di *contenimento degli
   esiti*. Se l'evento $A$ implica l'evento $B$ (ovvero $A$ è un sottoinsieme di

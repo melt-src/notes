@@ -3,6 +3,7 @@
 :CREATED: [2026-03-01 Tue 02:00]
 :END:
 #+title: algebra-relazionale
+#+latex_header: \exporttitle{Algebra relazionale}
 #+author: melt
 #+filetags: :uni:
 
@@ -43,10 +44,9 @@
   con gli *stessi attributi*. Per il resto, gli operatori in questione si
   comportano come le loro controparti generiche. Ad esempio, date le relazioni:
 
-  #+begin_latex
+  #+begin_mathblock
 
-  \begin{table}[h]
-  \centering
+  \begin{center}
   \textsc{Laureati}\\[4pt]
   \begin{tabular}{|c|c|c|}
   \hline
@@ -57,14 +57,13 @@
   9824 & \text{Verdi} & 38 \\
   \hline
   \end{tabular}
-  \end{table}
+  \end{center}
 
-  #+end_latex
+  #+end_mathblock
 
-  #+begin_latex
+  #+begin_mathblock
 
-  \begin{table}[h]
-  \centering
+  \begin{center}
   \textsc{Dirigenti}\\[4pt]
   \begin{tabular}{|c|c|c|}
   \hline
@@ -75,16 +74,15 @@
   9824 & \text{Verdi} & 38 \\
   \hline
   \end{tabular}
-  \end{table}
+  \end{center}
 
-  #+end_latex
+  #+end_mathblock
 
   Alcune tra le possibili operazioni insiemistiche sono:
 
-  #+begin_latex
+  #+begin_mathblock
 
-  \begin{table}[h]
-  \centering
+  \begin{center}
   \textsc{Laureati} $\cup$ \textsc{Dirigenti}\\[4pt]
   \begin{tabular}{|c|c|c|}
   \hline
@@ -96,14 +94,13 @@
   9297 & \text{Neri}  & 56 \\
   \hline
   \end{tabular}
-  \end{table}
+  \end{center}
 
-  #+end_latex
+  #+end_mathblock
 
-  #+begin_latex
+  #+begin_mathblock
 
-  \begin{table}[h]
-  \centering
+  \begin{center}
   \textsc{Laureati} $\cap$ \textsc{Dirigenti}\\[4pt]
   \begin{tabular}{|c|c|c|}
   \hline
@@ -113,14 +110,13 @@
   9824 & \text{Verdi} & 38 \\
   \hline
   \end{tabular}
-  \end{table}
+  \end{center}
 
-  #+end_latex
+  #+end_mathblock
 
-  #+begin_latex
+  #+begin_mathblock
 
-  \begin{table}[h]
-  \centering
+  \begin{center}
   \textsc{Laureati} $-$ \textsc{Dirigenti}\\[4pt]
   \begin{tabular}{|c|c|c|}
   \hline
@@ -129,9 +125,9 @@
   7274 & \text{Rossi} & 37 \\
   \hline
   \end{tabular}
-  \end{table}
+  \end{center}
 
-  #+end_latex
+  #+end_mathblock
 
 ** Ridenominazione
 
@@ -142,10 +138,9 @@
   l'attributo che intuitivamente corrispone a =genitore=, si chiama =padre= in una
   relazione e =madre= nell'altra:
 
-  #+begin_latex
+  #+begin_mathblock
 
-  \begin{table}[h]
-  \centering
+  \begin{center}
   \textsc{Paternità}\\[4pt]
   \begin{tabular}{|c|c|}
   \hline
@@ -157,14 +152,13 @@
   \text{Abramo} & \text{Ismaele} \\
   \hline
   \end{tabular}
-  \end{table}
+  \end{center}
 
-  #+end_latex
+  #+end_mathblock
 
-  #+begin_latex
+  #+begin_mathblock
 
-  \begin{table}[h]
-  \centering
+  \begin{center}
   \textsc{Maternità}\\[4pt]
   \begin{tabular}{|c|c|}
   \hline
@@ -176,9 +170,9 @@
   \text{Agar} & \text{Ismaele} \\
   \hline
   \end{tabular}
-  \end{table}
+  \end{center}
 
-  #+end_latex
+  #+end_mathblock
 
   Per risolvere questo problema di nomenclatura, è possibile ricorrere
   all'operatore di *ridenominazione*, che ha come unico obiettivo proprio quello

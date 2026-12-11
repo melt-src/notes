@@ -2,9 +2,10 @@
 :ID: cbaa4935-d1c5-42e0-8122-ab6537eca3d9
 :CREATED: [2025-03-01 Mon 02:00]
 :END:
-#+TITLE: add-binary-integers
-#+AUTHOR: melt
-#+FILETAGS: :uni:
+#+title: add-binary-integers
+#+latex_header: \exporttitle{Adding two binary integers}
+#+author: melt
+#+filetags: :uni:
 
   Consider the problem of adding two $n\text{-bit}$ binary integers $a$ and $b$, stored in two
   $n\text{-elements}$ arrays $A[0:n-1]$ and $B[0:n-1]$, where each element is either
@@ -14,7 +15,7 @@
   as input arrays $A$ and $B$, along with the length $n$, and returns array $C$
   holding the sum.
 
-  #+begin_latex
+  #+begin_mathblock
 
   \begin{codebox}
   \Procname{$\proc{Add-Bin-Integers}(A, B, n)$}
@@ -31,10 +32,4 @@
   \li \Return $C$
   \end{codebox}
 
-  #+end_latex
-
-  Proof of correctness using the loop-invariant method:
-
-  + *Initialization*: before
-  + *Maintenance*:
-  + *Termination*:
+  #+end_mathblock

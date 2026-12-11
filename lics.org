@@ -5,19 +5,6 @@
 #+title: lics
 #+author: melt
 #+filetags: :uni:
-#+latex_header_extra: \tcolorboxenvironment{codebox}{
-#+latex_header_extra:  colback=gray!7,
-#+latex_header_extra:  colframe=gray!30,
-#+latex_header_extra:  boxrule=0.6pt,
-#+latex_header_extra:  arc=2mm,
-#+latex_header_extra:  left=8pt,
-#+latex_header_extra:  right=8pt,
-#+latex_header_extra:  top=6pt,
-#+latex_header_extra:  bottom=6pt,
-#+latex_header_extra:  before skip=12pt,
-#+latex_header_extra:  after skip=12pt,
-#+latex_header_extra:  breakable
-#+latex_header_extra:}
 
 * Il problema Longest Increasing Common Subsequence
 

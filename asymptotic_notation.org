@@ -3,6 +3,7 @@
 :CREATED: [2025-03-01 Mon 02:00]
 :END:
 #+title: asymptotic-notation
+#+latex_header: \exporttitle{Asymptotic notation}
 #+author: melt
 #+filetags: :uni:
 
@@ -32,33 +33,53 @@
   certain *rate*, based on the *highest-order* term. For example, given the
   function (precisely the [[id:6be13deb-fa54-47d7-a88e-571659deb097][succession]]):
 
+  #+begin_mathblock
+
   $$
   f(n)=7n^3+100n^2+20n^6
   $$
 
+  #+end_mathblock
+
   its higher-order term is:
+
+  #+begin_mathblock
 
   $$
   7n^3
   $$
 
+  #+end_mathblock
+
   and so it can be said that this function's *grow rate* is:
+
+  #+begin_mathblock
 
   $$
   n^3
   $$
 
+  #+end_mathblock
+
   Because this function grows *no faster* than $n^3$ it can be said it is:
+
+  #+begin_mathblock
 
   $$
   O(n^3)
   $$
 
+  #+end_mathblock
+
   But also $O(n^4)$ and, more generally, it is:
+
+  #+begin_mathblock
 
   $$
   O(n^c)\text{, }\forall c\geq3
   $$
+
+  #+end_mathblock
 
 ** $o$ notation
 
@@ -71,21 +92,33 @@
   as fast* as a certain *rate*, based on the *highest-order* term. For example, given
   the function (precisely the [[id:6be13deb-fa54-47d7-a88e-571659deb097][succession]]):
 
+  #+begin_mathblock
+
   $$
   f(n)=7n^3+100n^2+20n^6
   $$
 
+  #+end_mathblock
+
   Because this function grows *at least as fast* as $n^3$ it can be said it is:
+
+  #+begin_mathblock
 
   $$
   \Omega(n^3)
   $$
 
+  #+end_mathblock
+
   But also $\Omega(n^2)$ and, more generally, it is:
+
+  #+begin_mathblock
 
   $$
   \Omega(n^c)\text{, }\forall c\leq3
   $$
+
+  #+end_mathblock
 
 ** $\omega$ notation
 
