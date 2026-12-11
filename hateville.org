@@ -18,13 +18,13 @@
   di residenti "mutuamente compatibili" (/i.e. che non si detestano/) in grado di
   offrire la massima donazione complessiva.
 
-  Per risolvere questo problema, simile al problema [[id:04610c4c-784c-42db-9acd-f7434a5dd24c][WIS]] occorre innanzitutto
+  Per risolvere questo problema, simile al problema [[id:04610c4c-784c-42db-9acd-f7434a5dd24c][WIS]], occorre innanzitutto
   rappresentare il "vicinato", la "compatibilità" tra i residenti e il valore
   della "donazione complessiva":
 
-  * il vicinato si può rappresentare tramite un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme indicizzato]]
-    $X_n=\{x_1,\ldots,x_n\}$ i quali elementi rappresentano i *residenti*;
-  * ciascuno dei residenti ha associata una *donazione* $d_i$;
+  * il vicinato si può rappresentare con un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme indicizzato]]
+    $X_n=\{x_1,\ldots,x_n\}$ i quali elementi rappresentano i *residenti*,
+  * ciascuno dei residenti ha associata una *donazione* $d_i$,
   * la "mutua compatibilità" tra i residenti di un insieme $A\subseteq X_n$ è
     rappresentata dalla funzione $\proc{Comp}:\mathcal{P}(X_n)\rightarrow\{\top,\bot\}$,
   * la "donazione complessiva" di un insieme di residenti $A\subseteq X_n$ è

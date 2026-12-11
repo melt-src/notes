@@ -6,7 +6,7 @@
 #+author: melt
 #+filetags: :uni:
 
-* Cos'è l'algebra relazionale 8a7e6b26-9789-44c3-b1c5-2044c076224a
+* Cos'è l'algebra relazionale
 
   I linguaggi per la specifica delle operazioni di [[id:64fc029d-af96-4220-8236-7b6ecc66084d][interrogazione]] e
   [[id:9eadf45f-42fe-4082-9259-21ec4d2eaf13][aggiornamento]] dei dati sono un componente essenziale delle basi di dati; e in

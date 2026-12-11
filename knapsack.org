@@ -10,6 +10,58 @@
 
   *Knapsack* (/i.e. il problema dello zaino/) è un celebre problema di
   ottimizzazione. Si immagini di essere un ladro e di essersi intrufolati in un
-  appartamento. Si immagini di disporre di un solo zaino, dalla capienza
+  appartamento. Ora si immagini di disporre di un solo zaino, dalla capienza
   limitata, per mettere al sicuro la refurtiva: è necessario riempirlo con
-  oggetti dal valore più alto possibile.
+  oggetti dal valore di vendita più alto possibile.
+
+  Per risolvere questo problema, simile al problema di [[id:758d083b-f424-41ef-9d14-e93dfc9e3cb2][Hateville]], occorre
+  rappresentare gli oggetti di valore disponibili nell'appartamento, l'ingobro
+  e il valore di vendita di ciascuno. Occorre inoltre trovare una
+  rappresentazione per la capacità dello zaino:
+
+  * l'insieme degli oggetti disponibili nell'appartamento può essere
+    rappresentato con un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme indicizzato]] $X_n=\{x_1,\ldots,x_n\}$,
+  * ciascuno degli oggetti $x\in X_n$ ha associati un ingombro
+    $x.w\in\mathbb{N^+}$ e un valore di vendita $x.v\in\mathbb{N^+}$,
+  * la capacità dello zaino è rappresentata da un numero naturale strettamente
+    positivo $C\in\mathbb{N^+}$.
+
+  La funzione:
+
+  #+begin_latex
+
+  $$
+  W:\mathcal{P}(X_n)\rightarrow\mathbb{N^+}
+  $$
+
+  #+end_latex
+
+  , ritorna l'ingombro complessivo di un insieme di oggetti
+  $A\subseteq X_n$:
+
+  #+begin_latex
+
+  \[W(A)=\begin{cases}\sum^n_{i=1}x_i.w&\text{se }A\neq\emptyset
+  \\ 0&\text{altrimenti} \end{cases}\]
+
+  #+end_latex
+
+  , mentre la funzione:
+
+  #+begin_latex
+
+  $$V:\mathcal{P}(X_n)\rightarrow\mathbb{N^+}$$
+
+  #+end_latex
+
+  , ritorna il valore di vendita complessivo di un insieme di oggetti
+  $A\subseteq X_n$:
+
+  #+begin_latex
+
+  \[V(A)=\begin{cases}\sum^n_{i=1}x_i.v&\text{se }A\neq\emptyset
+  \\ 0&\text{altrimenti} \end{cases}\]
+
+  #+end_latex
+
+** Definire la struttura della soluzione
