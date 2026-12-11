@@ -5,3 +5,11 @@
 #+title: knapsack
 #+author: melt
 #+filetags: :uni:
+
+* Il problema Knapsack
+
+  *Knapsack* (/i.e. il problema dello zaino/) è un celebre problema di
+  ottimizzazione. Si immagini di essere un ladro e di essersi intrufolati in un
+  appartamento. Si immagini di disporre di un solo zaino, dalla capienza
+  limitata, per mettere al sicuro la refurtiva: è necessario riempirlo con
+  oggetti dal valore più alto possibile.
