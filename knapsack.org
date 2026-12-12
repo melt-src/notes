@@ -7,7 +7,7 @@
 #+author: melt
 #+filetags: :uni:
 
-* Qual è il problema?
+* Definire il problema
 
   *Knapsack* (/i.e. il problema dello zaino/) è un celebre problema di
   ottimizzazione. Si immagini di essere un ladro e di essersi intrufolati in un
@@ -32,7 +32,7 @@
   #+begin_mathblock
 
   $$
-  W:\mathcal{P}(X_n)\rightarrow\mathbb{N^+}
+  W:\mathcal{P}(X_n)\rightarrow\mathbb{N}
   $$
 
   #+end_mathblock
@@ -42,7 +42,7 @@
 
   #+begin_mathblock
 
-  \[W(A)=\begin{cases}\sum^n_{i=1}x_i.w&\text{se }A\neq\emptyset
+  \[W(A)=\begin{cases}\sum_{x_i\in A}x_i.w&\text{se }A\neq\emptyset
   \\ 0&\text{altrimenti} \end{cases}\]
 
   #+end_mathblock
@@ -51,7 +51,7 @@
 
   #+begin_mathblock
 
-  $$V:\mathcal{P}(X_n)\rightarrow\mathbb{N^+}$$
+  $$V:\mathcal{P}(X_n)\rightarrow\mathbb{N}$$
 
   #+end_mathblock
 
@@ -60,7 +60,7 @@
 
   #+begin_mathblock
 
-  \[V(A)=\begin{cases}\sum^n_{i=1}x_i.v&\text{se }A\neq\emptyset
+  \[V(A)=\begin{cases}\sum{i=0}x_i\in A&\text{se }A\neq\emptyset
   \\ 0&\text{altrimenti} \end{cases}\]
 
   #+end_mathblock
@@ -165,11 +165,75 @@
 
   #+begin_mathblock
 
-  \[p_{i-1,c}=\begin{cases}p_{ic}&\text{se }x_i.w>c \\ \max\{p_{ic\}\end{cases}\]
+  \[p_{ic}=\begin{cases}p_{i-1,c}&\text{se }x_i.w>c
+  \\ \max\{p_{i-1,c-x_i.w} + x_i.v, p_{i-1,c}\}&\text{se }x_i.w\leq c\end{cases}\]
 
   #+end_mathblock
 
+  Il calcolo ricorsivo richiederebbe di calcolare combinatoriamente ogni
+  possibile soluzione, scegliendo quella con il valore di vendita più
+  alto. Con un approccio bottom-up, è possibile ottimizzare notevolmente il
+  calcolo (/che altrimenti avrebbe complessità esponenziale/).
 
 ** Algoritmo bottom-up iterativo
 
+  Si procede calcolando tutti i coefficienti $p_{ic}$ (indicati con $val_{ic}$)
+  per ogni $i\in\{0,\ldots,n\}$ e $c\in\{0,\ldots,C\}$, memorizzandoli in un
+  array bidimensionale $\id{VAL}[0 \twodots n, 0 \twodots C]$ a partire dai
+  *casi base* $\id{VAL}[0,c]=0$ e $\id{VAL}[i,0]=0$ (per compattezza, si indicano
+  con $w_i = x_i.w$ e $v_i = x_i.v$ l'ingombro e il valore di vendita
+  dell'$i$-esimo oggetto). Ottenuto in $\id{VAL}[n,C]$ il valore massimo della
+  refurtiva per l'istanza di dimensione $(n, C)$, sarà possibile ricostruire la
+  soluzione:
+
+  #+begin_mathblock
+
+  \begin{codebox}
+  \Procname{$\proc{KS-VAL}(n, C)$}
+  \li let $\id{VAL}[0 \twodots n, 0 \twodots C]$ be a new matrix
+  \li \For $c \gets 0$ \To $C$ \Do
+  \li     $\id{VAL}[0, c] = 0$
+      \End
+  \li \For $i \gets 1$ \To $n$ \Do
+  \li     $\id{VAL}[i, 0] = 0$
+      \End
+  \li \For $i \gets 1$ \To $n$ \Do
+  \li     \For $c \gets 1$ \To $C$ \Do
+  \li         \If $w_i > c$ \Then
+  \li             $\id{VAL}[i, c] = \id{VAL}[i-1, c]$
+  \li         \Else
+  \li             $\id{VAL}[i, c] = \max\{\id{VAL}[i-1, c - w_i] + v_i, \id{VAL}[i-1, c]\}$
+              \End
+          \End
+      \End
+  \li \Return $\id{VAL}$
+  \end{codebox}
+
+  #+end_mathblock
+
+  l'algoritmo calcola la tabella dei coefficienti in tempo e spazio
+  $\Theta(n \cdot C)$.
+
 ** (Ri)costruire la soluzione
+
+  Per calcolare anche la struttura della soluzione $S_{ic}$ per una generica
+  coppia $(i, c)$, con $i\in\{0,\ldots,n\}$ e $c\in\{0,\ldots,C\}$, è sufficiente
+  "percorrere a ritroso" le scelte effettuate grazie alla matrice $\id{VAL}$
+  (invocando $\proc{KS-Build}(n, C, \id{VAL})$ per ottenere $S = S_{nC}$):
+
+  #+begin_mathblock
+
+  \begin{codebox}
+  \Procname{$\proc{KS-Build}(i, c, \id{VAL})$}
+  \li \If $i = 0$ or $c = 0$ \Then
+  \li     \Return $\emptyset$
+  \li \ElseIf $w_i > c$ \Then
+  \li     \Return $\proc{KS-Build}(i-1, c, \id{VAL})$
+  \li \ElseIf $\id{VAL}[i-1, c - w_i] + v_i < \id{VAL}[i-1, c]$ \Then
+  \li     \Return $\proc{KS-Build}(i-1, c, \id{VAL})$
+  \li \Else
+  \li     \Return $\proc{KS-Build}(i-1, c - w_i, \id{VAL}) \cup \{x_i\}$
+      \End
+  \end{codebox}
+
+  #+end_mathblock

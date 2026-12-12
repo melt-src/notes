@@ -7,7 +7,7 @@
 #+author: melt
 #+filetags: :uni:
 
-* Qual è il problema?
+* Definire il problema
 
   *Hateville* (/i.e. il "quartiere dell'odio"/) è un problema didattico: si immagini
   un quartiere o vicinato in cui ciascuno dei residenti nutre un profondo
