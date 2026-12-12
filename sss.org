@@ -3,7 +3,20 @@
 :CREATED: [2026-11-20 Fri 19:03]
 :END:
 #+title: sss
+#+latex_header: \exporttitle{Il problema Subset Sum}
 #+author: melt
 #+filetags: :uni:
 
-* Il problema Subset Sum
+* Definire il problema
+
+** Definire la soluzione
+
+** Calcolare ricorsivamente la soluzione
+
+*** Caso base
+
+*** Passo ricorsivo
+
+** Algoritmo bottom-up iterativo
+
+** (Ri)costruire la soluzione

@@ -66,10 +66,10 @@
 
 ** All-pairs Shortest Path
 
-  ! [[id:c046fe27-c17f-494a-8aab-d71b328124d7][The APSP Problem]]
-  ! [[id:b0fd6ae3-d46c-42ad-a52b-ad5363516bd4][Bellman-Ford]]
-  ! [[id:a81938ab-3e72-4052-955b-bfb27234872c][Floyd-Warshall]]
-  ! [[id:8f00d8b0-7a95-4814-8353-fdcaeb18477b][Transitive closure]]
+  [[id:c046fe27-c17f-494a-8aab-d71b328124d7][The APSP Problem]]
+  [[id:b0fd6ae3-d46c-42ad-a52b-ad5363516bd4][Bellman-Ford]]
+  [[id:a81938ab-3e72-4052-955b-bfb27234872c][Floyd-Warshall]]
+  [[id:8f00d8b0-7a95-4814-8353-fdcaeb18477b][Transitive closure]]
 
 ** Single-source Shortest Path
 
@@ -86,7 +86,7 @@
   [[id:758d083b-f424-41ef-9d14-e93dfc9e3cb2][Hateville]]
   [[id:c07caba1-8ad0-408b-a55d-62625fd494da][Palindromize]]
   [[id:7083960f-63bb-4030-99e0-cd13ef5cd689][Longest Increasing Common Subsequence]]
-  ! [[id:4a9b7868-df78-409f-867a-00b5644dcaac][Knapsack]]
+  [[id:4a9b7868-df78-409f-867a-00b5644dcaac][Knapsack]]
   ! [[id:4a219a5b-b6bf-4992-a061-8238e2b0501c][Subset sum]]
 
 * Greedy algorithms
