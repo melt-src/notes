@@ -9,14 +9,209 @@
 
 * Definire il problema
 
-** Definire la soluzione
+  *Subset sum* (/i.e. somma del sottoinsieme/) è un problema di decisione con
+  applicazioni in criptografia e allocazione di risorse; i problemi subset sum
+  possono essere visti come sottoclassi dei problemi [[id:4a9b7868-df78-409f-867a-00b5644dcaac][knapsack]]. Dati un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme
+  indicizzato]] e una soglia intera positiva, si vuole verificare l'esistenza di
+  un sottoinsieme il cui *valore complessivo* eguagli la soglia. Il valore di un
+  elemento è una quantità intera associata a ciascun elemento dell'insieme
+  $x.v$, mentre la funzione:
+
+  #+begin_mathblock
+
+  $$V:\mathcal{P}(X_n)\rightarrow\mathbb{N}$$
+
+  #+end_mathblock
+
+  , ritorna il valore complessivo di un insieme di oggetti
+  $A\subseteq X_n$:
+
+  #+begin_mathblock
+
+  \[V(A)=\begin{cases}\sum_{x_i\in A}x_i.v&\text{se }A\neq\emptyset
+  \\ 0&\text{altrimenti} \end{cases}\]
+
+  #+end_mathblock
+
+* Definire la soluzione
+
+  Dati $X_n=\{x_1, \ldots, x_n\}$ e $C\in\mathbb{N}$, siano $Y\subseteq X_n$ un
+  sottoinsieme dell'input e $e\in\{\top,\bot\}$ tale che:
+
+  #+begin_mathblock
+
+  \[e=\begin{cases}\top&\text{se }\exists Y.(Y\subseteq X_n \land V(Y)=C) \\ \bot&\text{altrimenti}\end{cases}\]
+
+  #+end_mathblock
+
+  , il valore booleano che rappresenta l'esistenza di un sottoinsieme di $X_n$ il cui
+  valore complessivo è pari a C:
+
+  * La soluzione $Y=Y_{nC}$ al problema $\langle X_n, C \rangle$ può essere calcolata
+    combinando le soluzioni $Y_{ic}$ dei sottoproblemi $\langle X_i, c \rangle$
+    di minori dimensioni (/i.e. con $i\in\{0,\ldots\,n-1\}$ e $c\in\{0,\ldots,C\}$/),
+  * Tali sottoproblemi si definiscono come *insiemi prefissi* di $X_n$ e
+    valori minori o uguali a C.
+
+  Approcciando in questo modo il problema si generano al più $(n + 1)(C + 1)$
+  sottoproblemi.
 
 ** Calcolare ricorsivamente la soluzione
 
+  Per calcolare ricorsivamente $Y_{nC}$ e il valore $e_{nC}$ occorre definire un
+  caso base e un passo ricorsivo:
+
 *** Caso base
+
+  I casi in cui il calcolo di una soluzione $y_{ic}$ non richiede di ricorrere
+  ad alcun sottoproblema si verificano quando l'insieme $X_i$ è *vuoto*, in tal
+  caso:
+
+  * per $c=0$ si ha $Y_{ic}=\emptyset$ e $e_{ic}=\top$,
+  * per $c>0$ si ha $Y_{ic}=\emptyset$ e $e_{ic}=\bot$,
+
+  e quando l'insieme $X_i$ *non è vuoto*, ma la soglia c è nulla; in tal caso si
+  ha $Y_{ic}=\emptyset$ e $e_{ic}=\top$.
 
 *** Passo ricorsivo
 
+  Il passo ricorsivo si verifica per tutti gli $i>0\land c>0$. Si consideri
+  $x_i$, l'ultimo elemento di $X_i$; gli scenari possibili sono due:
+
+  a) se $x_i.v > c$ allora:
+
+  #+begin_mathblock
+
+  $$
+  Y_{ic}=Y_{i-1,c}\text{, con }e_{ic}=e_{i-1,c}
+  $$
+
+  #+end_mathblock
+
+  se il valore dell'elemento $x_i$ supera il valore residuo c, si può assumere
+  che $x_i$ non faccia parte della soluzione $Y_{ic}$, calcolare quest'ultima
+  quindi è equivalente a calcolare $Y_{i-1,c}$.
+
+  b)  se $x_i.v \leq c$ allora gli scenari possibili sono due:
+
+  b.1) l'elemento *non fa parte* della soluzione: $x_i\notin Y_{ic}$. In tal caso:
+
+  #+begin_mathblock
+
+  $$
+  Y_{ic}=Y_{i-1,c}\text{, con }e_{ic}=e_{i-1,c}
+  $$
+
+  #+end_mathblock
+
+  assumento che l'elemento $x_i$ non faccia parte di $Y_{ic}$, calcolare
+  quest'ultimo è equivalente a calcolare $Y_{i-1,c}$.
+
+  b.2) l'elemento *fa parte* della soluzione: $x_i\in Y_{ic}$. In tal caso:
+
+  #+begin_mathblock
+
+  $$
+  Y_{ic}=Y_{i-1,c}\cup \{x_i\}\text{, con }e_{ic}=e_{i-1,c-x_i.v}
+  $$
+
+  #+end_mathblock
+
+  assumendo che l'elemento $x_i$ faccia parte di $Y_{ic}$, calcolare
+  quest'ultimo è equivalente a calcolare l'unione degli elementi di $X_i$
+  rimanenti e la soglia residua dopo aver aggiunto $x_i$.
+
+  Non potendo stabilire a priori se l'elemento $x_i$ faccia parte o meno della
+  soluzione, occorre riformulare l'equazione di ricorrenza:
+
+  #+begin_mathblock
+
+  \[Y_{ic}=\begin{cases}Y_{i-1,c}&\text{se
+  }e_{ic}=e_{i-1,c}\\Y_{i-1,c-x_i.v}\cup \{x_i\}&\text{se
+  }e_{ic}=e_{i-1,c-x_i.c}\end{cases}\]
+
+  #+end_mathblock
+
+  e quindi:
+
+  #+begin_mathblock
+
+  $$
+  e_{ic}=e_{i-1,c}\lor e_{i-1,c-x_i.v}
+  $$
+
+  #+end_mathblock
+
+  Il calcolo ricorsivo richiederebbe di calcolare combinatoriamente ogni
+  possibile soluzione, scegliendo quella con il valore di vendita più
+  alto. Con un approccio bottom-up, è possibile ottimizzare notevolmente il
+  calcolo (/che altrimenti avrebbe complessità esponenziale/).
+
 ** Algoritmo bottom-up iterativo
 
+  Si procede calcolando tutti i coefficienti booleani $e_{ic}$ per ogni
+  $i\in\{0,\ldots,n\}$ e $c\in\{0,\ldots,C\}$, memorizzandoli in un array
+  bidimensionale $E[0 \twodots n, 0 \twodots C]$ a partire dai *casi base*
+  $E[0,0]=\const{true}$, $E[0,c]=\const{false}$ per $c>0$ ed
+  $E[i,0]=\const{true}$. Ottenuto in $E[n,C]$ l'esito relativo all'esistenza di
+  una soluzione per l'istanza di dimensione $(n, C)$, sarà possibile
+  ricostruire il sottoinsieme cercato:
+
+  #+begin_mathblock
+
+  \begin{codebox}
+  \Procname{$\proc{SUBSETSUM}(n, C)$}
+  \li let $E[0 \twodots n, 0 \twodots C]$ be a new matrix
+  \li \For $c \gets 0$ \To $C$ \Do
+  \li     \If $c = 0$ \Then
+  \li         $E[0, c] = \top$
+  \li     \Else
+  \li         $E[0, c] = \bot$
+          \End
+      \End
+  \li \For $i \gets 1$ \To $n$ \Do
+  \li     $E[i, 0] = \top$
+      \End
+  \li \For $i \gets 1$ \To $n$ \Do
+  \li     \For $c \gets 1$ \To $C$ \Do
+  \li         \If $x_i > c$ \Then
+  \li             $E[i, c] = E[i-1, c]$
+  \li         \Else
+  \li             $E[i, c] = E[i-1, c] \lor E[i-1, c - x_i]$
+              \End
+          \End
+      \End
+  \li \Return $E$
+  \end{codebox}
+
+  #+end_mathblock
+
+  l'algoritmo calcola la tabella dei coefficienti in tempo e spazio
+  $\Theta(n \cdot C)$.
+
 ** (Ri)costruire la soluzione
+
+  Per ricostruire una soluzione $Y_{ic}$ per una generica coppia $(i, c)$, con
+  $i\in\{0,\ldots,n\}$ e $c\in\{0,\ldots,C\}$, è sufficiente "percorrere a
+  ritroso" le scelte effettuate grazie alla matrice $E$ (invocando
+  $\proc{SSS-Build}(n, C, E)$ per ottenere $Y = Y_{nC}$, oppure $\const{nil}$
+  qualora non esista alcun sottoinsieme la cui somma sia pari a $C$):
+
+  #+begin_mathblock
+
+  \begin{codebox}
+  \Procname{$\proc{SSS-Build}(i, c, E)$}
+  \li \If $E[i, c] = \bot$ \Then
+  \li     \Return $\const{nil}$ \Comment non esiste nessun $Y_{ic}$
+  \li \ElseIf $i = 0$ or $c = 0$ \Then
+  \li     \Return $\emptyset$ \Comment caso base: $Y_{ic} = \emptyset$
+  \li \ElseIf $x_i > c$ \Then
+  \li     \Return $\proc{SSS-Build}(i-1, c, E)$ \Comment $Y_{ic} = Y_{i-1,c}$
+  \li \ElseIf $E[i-1, c - x_i] = \top$ \Then
+  \li     \Return $\proc{SSS-Build}(i-1, c - x_i, E) \cup \{x_i\}$ \Comment $Y_{ic} = Y_{i-1, c - x_i} \cup \{x_i\}$
+  \li \Else
+  \li     \Return $\proc{SSS-Build}(i-1, c, E)$ \Comment $Y_{ic} = Y_{i-1,c}$
+      \End
+  \end{codebox}
+
+  #+end_mathblock

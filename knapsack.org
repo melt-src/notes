@@ -147,8 +147,8 @@
   #+end_mathblock
 
   assumendo invece che l'elemento $x_i$ faccia parte di $S_{ic$, calcolare
-  quest'ultima sarà equivalente a calcolare lo stato degli oggetti disponibili e
-  della capacità dello zaino dopo aver aggiunto $x_i$.
+  quest'ultima sarà equivalente a calcolare l'insieme degli oggetti disponibili e
+  la capacità dello zaino dopo aver aggiunto $x_i$.
 
   Non potendo stabilire a priori se l'elemento $x_i$ faccia parte o meno della
   soluzione, occorre riformulare l'equazione di ricorrenza:
