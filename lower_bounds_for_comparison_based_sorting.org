@@ -2,7 +2,8 @@
 :ID: 656d9258-f624-4c1e-83a8-bd10044ce9a5
 :CREATED: [2025-03-01 Mon 02:00]
 :END:
-#+title: lower-bounds-for-comparison-based-sorting
+#+title: comparison-sorting
+#+latex_header: \exporttitle{Lower bounds for comparison-based sorting}
 #+author: melt
 #+filetags: :uni:
 
@@ -28,19 +29,27 @@
   A comparison sort uses only comparisons between elements to gain order
   information about an input sequence:
 
+  #+begin_mathblock
+
   $$
   \langle a_1, a_2, \ldots, a_n \rangle
   $$
 
+  #+end_mathblock
+
   that is, given two elements $a_i$ and $a_j$, it performs one of the tests:
+
+  #+begin_mathblock
 
   \begin{align*}
     a_i < a_j \\
     a_i \leq a_j \\
     a_i = a_j \\
     a_i \geq a_j \\
-    a_i > a_j \\
+    a_i > a_j
   \end{align*}
+
+  #+end_mathblock
 
   to determine their relative order. It may not inspect the values of the
   elements or gain order information about them in any other way. Assuming that
@@ -51,20 +60,28 @@
 
   Moreover, the comparisons:
 
+  #+begin_mathblock
+
   \begin{align*}
     a_i < a_j \\
     a_i \leq a_j \\
     a_i \geq a_j \\
-    a_i > a_j \\
+    a_i > a_j
   \end{align*}
+
+  #+end_mathblock
 
   are all equivalent in that they yield identical information about the relative
   order of $a_i$ and $a_j$. It can therefore be assumed that *all comparisons
   have the form*:
 
+  #+begin_mathblock
+
   $$
   a_i\leq a_j
   $$
+
+  #+end_mathblock
 
 ** The decision-tree model
 
@@ -77,20 +94,28 @@
   #+caption: The decision tree to insertion sort on a three elements array.
   #+name: fig:decision-tree-insertion-sort
   #+attr_org: :align center
+  [[~/zk/uni/pics/clrs/decision-tree-ins-sort.png]]
 
-  [[~/zk/pics/clrs/decision-tree-ins-sort.png]]
   A decision tree has each internal node annotated by:
+
+  #+begin_mathblock
 
   $$
   i:j\text{ with }1\leq i \leq j \leq n
   $$
 
+  #+end_mathblock
+
   where $n$ is the number of elements in the input sequence. Each leaf is
   annotated by a [[id:a794f20b-e18c-43e6-bb3a-6701f9604337][permutation]] of said input sequence:
+
+  #+begin_mathblock
 
   $$
   \langle \pi[1],\pi[2]\ldots,\pi[n] \rangle
   $$
+
+  #+end_mathblock
 
   Indices in the internal nodes and the leaves always refer to the original
   positions of the array elements at the *start of the algorithm*. The execution
@@ -99,9 +124,13 @@
   comparison $a_i\leq a_j$. Arriving at a leaf, the sorting algorithm has
   *established the ordering*:
 
+  #+begin_mathblock
+
   $$
   a_1\leq a_2 \leq \ldots \leq a_n
   $$
+
+  #+end_mathblock
 
   Because any correct sorting algorithm must be able to produce each permutation
   of its input, each of the $n!$ permutations on $n$ elements *must appear as at
@@ -130,30 +159,46 @@
   $h$, with $l$ reachable leabes. Because each of the $n!$ permutations of the input
   appears as one or more leaves, it can be stated that:
 
+  #+begin_mathblock
+
   $$
   n!\leq l
   $$
 
+  #+end_mathblock
+
   Since a binary tree of height $h$ has no more than $2^h$ leaves, we have:
+
+  #+begin_mathblock
 
   $$
   n!\leq l \leq 2^h
   $$
 
+  #+end_mathblock
+
   that is:
+
+  #+begin_mathblock
 
   \begin{align*}
     &=n!\leq 2^h \\
     &=\lg(n!)\leq\lg(2^h) \\
     &=\lg(n!)\leq h \\
-    &=h \geq \lg(n!)\\
+    &=h \geq \lg(n!)
   \end{align*}
 
+  #+end_mathblock
+
   by the [[id:f560e2e0-722b-4752-b62b-3e186010b7d5][stirling-approximation]], we have:
+
+  #+begin_mathblock
 
   $$
   h\geq\Omega(n\lg n)
   $$
+
+  #+end_mathblock
 
   which informally translates to:
 

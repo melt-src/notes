@@ -3,6 +3,7 @@
 :CREATED: [2025-03-01 Mon 02:00]
 :END:
 #+title: radix-sort
+#+latex_header: \exporttitle{Radix sort}
 #+author: melt
 #+filetags: :uni:
 
@@ -56,8 +57,7 @@
   #+caption: Radix sort operating on a "deck" of seven 3-digit numbers.
   #+name: fig:radix-sort
   #+attr_org: :align center
-
-  [[~/zk/pics/clrs/radix-sort.png]]
+  [[~/zk/uni/pics/clrs/radix-sort.png]]
 
   In order for radix sort to *work correctly*, the digit sorts must be *stable*. The
   sort performed by a card sorter is in fact stable, but the operator must be
@@ -75,12 +75,16 @@
   has $d$ digits, where digit $1$ is the least significant digit and digit $d$
   is the most significant:
 
+  #+begin_mathblock
+
   \begin{codebox}
   \Procname{$\proc{Radix-Sort}(A, n, d)$}
   \li \For $i = 1$ \To $d$
   \li   \Do use a stable sort to sort array $A[1:n]$ on digit $i$
         \End
   \end{codebox}
+
+  #+end_mathblock
 
   Although the pseudocode for $\proc{Radix-Sort}$ does not specify which stable
   sort to use, [[id:e524f38c-bce6-458f-9edf-e3511aac2aed][counting sort]] is commonly used. If $\proc{Counting-Sort}$ is used
@@ -95,17 +99,25 @@
   Given $n$ $d$-digits numbers in which each digit can take on up to $k$
   possible values, $\proc{Radix-Sort}$ correctly sorts these numbers in:
 
+  #+begin_mathblock
+
   $$
   \Theta(d(n+k))
   $$
+
+  #+end_mathblock
 
   time, if the stable sort takes $\Theta(n)$ time. This obviously depends on the
   stable sort used as the intermediate sorting algorithm. When each digit lies
   in the range:
 
+  #+begin_mathblock
+
   $$
   [0,k-1]
   $$
+
+  #+end_mathblock
 
   and $k$ is not too large, counting sort is the obvious choice: each pass over
   $n$ $d$-digits takes $\Theta(n+k)$ time, times $d$ passes: so $\Theta(d(n+k))$.
@@ -117,38 +129,58 @@
   "partitioned" in any positive amount of bits $r\leq b$ (/or substrings/),
   $\proc{Radix-Sort}$ correctly sorts these in:
 
+  #+begin_mathblock
+
   $$
   \Theta\left(\frac{b}{r}(n+2^r)\right)
   $$
 
+  #+end_mathblock
+
   time, if the stable sort used takes $\Theta(n+k)$ time for inputs in the
   range:
+
+  #+begin_mathblock
 
   $$
   [0,k]\text{ with }k\in\mathbb{N}
   $$
 
+  #+end_mathblock
+
   This can be proved by viewing, for a value $r\leq b$, each key as having:
+
+  #+begin_mathblock
 
   $$
   d=\left\lceil \frac{b}{r} \right\rceil
   $$
 
+  #+end_mathblock
+
   digits or "substrings" each. Each digit is an integer in the range:
+
+  #+begin_mathblock
 
   $$
   [0,(2^r-1)]
   $$
 
+  #+end_mathblock
+
   so that counting sort can be used with $k=2^r-1$. For example, we can view a
   32-bit word as having four 8-bit digits, so that:
+
+  #+begin_mathblock
 
   \begin{align*}
     &b=32 \\
     &r=8 \\
     &d=4 \\
-    &2^r-1 = 255\\
+    &2^r-1 = 255
   \end{align*}
+
+  #+end_mathblock
 
   Each pass of counting sort takes $\Theta(n+k) =\Theta(n+2^r)$ time and there
   are $d$ passes, for a total of $\Theta\left(\frac{b}{r}(n+2^r)\right)$.
@@ -161,77 +193,93 @@
 
 **** When $b<\lfloor \lg n \rfloor$
 
-     In this case:
+  In this case:
 
-     $$
-     r\leq b\rightarrow (n+2^r)=\Theta(n)
-     $$
+  #+begin_mathblock
 
-     Thus, choosing $r=b$ yields a running time of $\frac{b}{b}(n+2^b)=\Theta(n)$,
-     which is asymptotically optimal.
+  $$
+  r\leq b\rightarrow (n+2^r)=\Theta(n)
+  $$
+
+  #+end_mathblock
+
+  Thus, choosing $r=b$ yields a running time of $\frac{b}{b}(n+2^b)=\Theta(n)$,
+  which is asymptotically optimal.
 
 **** When $b\geq\lfloor \lg n \rfloor$
 
-     In this case choosing:
+  In this case choosing:
 
-     $$
-     r=\lfloor \lg n \rfloor
-     $$
+  #+begin_mathblock
 
-     gives the best running time to within a constant factor. Choosing
-     $r=\lfloor \lg n \rfloor$ yields a running time of:
+  $$
+  r=\lfloor \lg n \rfloor
+  $$
 
-     $$
-     \Theta(bn/\lg n)
-     $$
+  #+end_mathblock
 
-     As $r$ increases above $\lfloor \lg n \rfloor$, the $2^r$ term in the
-     numerator increases faster than the $r$ term in the denominator, and so
-     increasing $r$ above $\lfloor \lg n \rfloor$ yields a running time of
-     $\Omega(bn/\lg n)$. If instead $r$ were to decrease below $\lfloor \lg n
-     \rfloor$, then the $b/r$ term
-     increases and the $n+2^r$ term remains at
-     $\Theta(n)$.
+  gives the best running time to within a constant factor. Choosing
+  $r=\lfloor \lg n \rfloor$ yields a running time of:
+
+  #+begin_mathblock
+
+  $$
+  \Theta(bn/\lg n)
+  $$
+
+  #+end_mathblock
+
+  As $r$ increases above $\lfloor \lg n \rfloor$, the $2^r$ term in the
+  numerator increases faster than the $r$ term in the denominator, and so
+  increasing $r$ above $\lfloor \lg n \rfloor$ yields a running time of
+  $\Omega(bn/\lg n)$. If instead $r$ were to decrease below $\lfloor \lg n
+  \rfloor$, then the $b/r$ term
+  increases and the $n+2^r$ term remains at
+  $\Theta(n)$.
 
 ** When to choose radix sort over a comparison sort?
 
-   If $b=O(\lg n)$, as is often the case, and $r\approx \lg n$, then radix
-   sort's running time is $\Theta(n)$, which appears to be better than
-   quicksort's expected running time of $\Theta(n\lg n)$. The constant factors
-   hidden in the $\Theta$ notation differ, however. Although radix sort may make
-   fewer passes than quicksort over the $n$ keys, each pass of radix sort may
-   take significantly longer. Which sorting algorithm to prefer depends on the
-   characteristics of the implementations, of the underlying machine (/e.g.,
-   quicksort often uses hardware caches more effectively than radix sort/), and
-   of the input data. Moreover, the version of radix sort that uses counting
-   sort as the intermediate stable sort does not sort in place, which many of
-   the $\Theta(n\lg n)$ time comparison sorts do. Thus, when primary memory
-   storage is at a premium, an in-place algorithm such as quicksort could be the
-   better choice.
+  If $b=O(\lg n)$, as is often the case, and $r\approx \lg n$, then radix
+  sort's running time is $\Theta(n)$, which appears to be better than
+  quicksort's expected running time of $\Theta(n\lg n)$. The constant factors
+  hidden in the $\Theta$ notation differ, however. Although radix sort may make
+  fewer passes than quicksort over the $n$ keys, each pass of radix sort may
+  take significantly longer. Which sorting algorithm to prefer depends on the
+  characteristics of the implementations, of the underlying machine (/e.g.,
+  quicksort often uses hardware caches more effectively than radix sort/), and
+  of the input data. Moreover, the version of radix sort that uses counting
+  sort as the intermediate stable sort does not sort in place, which many of
+  the $\Theta(n\lg n)$ time comparison sorts do. Thus, when primary memory
+  storage is at a premium, an in-place algorithm such as quicksort could be the
+  better choice.
 
 *** A practical example
 
-    Consider sorting $n=10^6$ IPv4 addresses, each of which is a $b=32$ bit
-    number. The optimal choice of $r$ can be evaluated across several candidates:
+  Consider sorting $n=10^6$ IPv4 addresses, each of which is a $b=32$ bit
+  number. The optimal choice of $r$ can be evaluated across several candidates:
 
-    + $r=1$: $d=32$ passes, $k=1$, total cost $\approx 32\cdot 10^6$
-    + $r=8$: $d=4$ passes, $k=255$, total cost $\approx 4\cdot 10^6$
-    + $r=16$: $d=2$ passes, $k=65535$, total cost $\approx 2.13\cdot 10^6$
-    + $r=32$: $d=1$ pass, $k\approx 4.3\cdot 10^9$, total cost $\approx 4.3\cdot 10^9$
+  * $r=1$: $d=32$ passes, $k=1$, total cost $\approx 32\cdot 10^6$
+  * $r=8$: $d=4$ passes, $k=255$, total cost $\approx 4\cdot 10^6$
+  * $r=16$: $d=2$ passes, $k=65535$, total cost $\approx 2.13\cdot 10^6$
+  * $r=32$: $d=1$ pass, $k\approx 4.3\cdot 10^9$, total cost $\approx 4.3\cdot 10^9$
 
-    The last case is catastrophic: counting sort must allocate an array $C$ of
-    $4$ billion cells. The tension between $b/r$ and $2^r$ is clear: increasing
-    $r$ reduces the number of passes but increases the size of the counting
-    array. Since $\lfloor \lg 10^6 \rfloor = 19$, and $b=32\geq 19$, the optimal
-    choice is $r=\lfloor \lg n \rfloor=19$, yielding:
+  The last case is catastrophic: counting sort must allocate an array $C$ of
+  $4$ billion cells. The tension between $b/r$ and $2^r$ is clear: increasing
+  $r$ reduces the number of passes but increases the size of the counting
+  array. Since $\lfloor \lg 10^6 \rfloor = 19$, and $b=32\geq 19$, the optimal
+  choice is $r=\lfloor \lg n \rfloor=19$, yielding:
 
-    $$
-    d=\left\lceil\frac{32}{19}\right\rceil=2\text{ passes},\quad
-    2^{19}=524288=\Theta(n)
-    $$
+  #+begin_mathblock
 
-    with a total cost of approximately $2.56\cdot 10^6$. In practice however,
-    sorting IPv4 addresses with quicksort is often faster due to three concrete
-    factors: better cache locality (quicksort works in-place with localized memory
-    access), smaller hidden constants, and the absence of an auxiliary array $B$
-    of size $n$ required by the counting sort subroutine.
+  $$
+  d=\left\lceil\frac{32}{19}\right\rceil=2\text{ passes},\quad
+  2^{19}=524288=\Theta(n)
+  $$
+
+  #+end_mathblock
+
+  with a total cost of approximately $2.56\cdot 10^6$. In practice however,
+  sorting IPv4 addresses with quicksort is often faster due to three concrete
+  factors: better cache locality (quicksort works in-place with localized memory
+  access), smaller hidden constants, and the absence of an auxiliary array $B$
+  of size $n$ required by the counting sort subroutine.

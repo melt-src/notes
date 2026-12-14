@@ -3,6 +3,7 @@
 :CREATED: [2026-10-30 Fri 18:22]
 :END:
 #+title: lics
+#+latex_header: \exporttitle{Longest Increasing Common Subsequence}
 #+author: melt
 #+filetags: :uni:
 
@@ -18,13 +19,13 @@
 
   Date X e Y tali che:
 
-  #+begin_latex
+  #+begin_mathblock
 
-    $$X=\langle x_1, \ldots, x_m \rangle,Y=\langle y_1,\ldots, y_n \rangle$$
+  $$X=\langle x_1, \ldots, x_m \rangle,Y=\langle y_1,\ldots, y_n \rangle$$
 
-  #+end_latex
+  #+end_mathblock
 
-  , sia $Z^{(m,n)}$ una LICS tra X e Y:
+  sia $Z^{(m,n)}$ una LICS tra X e Y:
 
   * Si può descrivere $Z^{(m,n)}$ per l'istanza $X_m$, $Y_n$ ricorsivamente come
     la combinazione delle soluzioni $Z^{(i,j)}$ per istanze di minori dimensioni
@@ -41,8 +42,8 @@
   vincolato, detto *Longest Constrained Increasing Common Subsequence* (/i.e. una
   più lunga sottosequenza comune crescente, vincolata/). Date le due sequenze
   $X_m$ e $Y_n$, siano $Z^{(m,n)}_c$ una $LICS_c$ tra queste ultime e
-  $c_{m,n}$. Si può descrivere $Z^{(m,n)}_c$ come una LICS tra $X_m$ e $Y_n$
-  che:
+  $c_{m,n}$ la sua lunghezza. Si può descrivere $Z^{(m,n)}_c$ come una LICS tra
+  $X_m$ e $Y_n$ che:
 
   a) termina con $x_m$ se $x_m=y_n$,
   b) è la sequenza vuota $\langle\rangle$ se $x_m\neq y_n$,
@@ -62,12 +63,12 @@
 
   L'unico caso in cui il calcolo di una $LICS_c$ non richiede di ricorrere ad
   alcun sottoproblema si verifica quando $x_i\neq y_j$. In tal caso si ha:
-  $Z_c^{(i,j)}=\langle\rangle$ e $c_i,j=0$.
+  $Z_c^{(i,j)}=\langle\rangle$ e $c_{i,j}=0$.
 
 *** Passo ricorsivo
 
   Il passo ricorsivo si verifica quando $x_i=y_j$. In tal caso si avrà
-  $Z_c^{(i,j)}=Z_c^{(\bar{i},\bar{j})}\mid x_i$ con $Z_c^{(\bar{i},\bar{j})}\mid x_i$ tale che:
+  $Z_c^{(i,j)}=Z_c^{(\bar{i},\bar{j})}\mid x_i$ con $Z_c^{(\bar{i},\bar{j})}$ tale che:
 
   * termini con $x_{\bar{i}}$,
   * si abbia $x_{\bar{i}}<x_i$,
@@ -76,7 +77,7 @@
 
   Per cui, $Z_c^{(\bar{i},\bar{j})}$ è tale che:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   c_{\bar{i},\bar{j}}=|
@@ -84,11 +85,11 @@
   x_h < x_i\}
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   per cui $Z_c^{(i,j)}$ è tale che:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   c_{i,j}=|
@@ -96,21 +97,21 @@
   x_h < x_i\}+1
   $$
 
-  #+end_latex
+  #+end_mathblock
 
 ** Algoritmo bottom-up
 
-  #+begin_latex
+  #+begin_mathblock
 
   \begin{codebox}
   \Procname{$\proc{LICS-Length}(X, Y)$}
-  \li $m \gets$ length($X$)
-  \li $n \gets$ length($Y$)
+  \li $m \gets \proc{length}(X)$
+  \li $n \gets \proc{length}(Y)$
   \li let $c[1\dots m, 1\dots n]$ be a new matrix
   \li let $b[1\dots m, 1\dots n]$ be a new matrix
-  \li max-sol $\gets 0$
-  \li ind1-max-sol $\gets 0$
-  \li ind2-max-sol $\gets 0$
+  \li $\id{max-sol} \gets 0$
+  \li $\id{ind1-max-sol} \gets 0$
+  \li $\id{ind2-max-sol} \gets 0$
   \li
   \li \For $i \gets 1$ \To $m$ \Do
   \li     \For $j \gets 1$ \To $n$ \Do
@@ -118,35 +119,35 @@
   \li             $c[i,j] \gets 0$
   \li             $b[i,j] \gets (0,0)$
   \li         \Else
-  \li             tmp $\gets 0$
-  \li             ind1-max-tmp $\gets 0$
-  \li             ind2-max-tmp $\gets 0$
+  \li             $\id{tmp} \gets 0$
+  \li             $\id{ind1-max-tmp} \gets 0$
+  \li             $\id{ind2-max-tmp} \gets 0$
   \li
   \li             \For $h \gets 1$ \To $i - 1$ \Do
   \li                 \For $k \gets 1$ \To $j - 1$ \Do
-  \li                     \If $x_h < x_i \land c[h,k] >$ tmp \Then
-  \li                         tmp $\gets c[h,k]$
-  \li                         ind1-max-tmp $\gets h$
-  \li                         ind2-max-tmp $\gets k$
+  \li                     \If $x_h < x_i \land c[h,k] > \id{tmp}$ \Then
+  \li                         $\id{tmp} \gets c[h,k]$
+  \li                         $\id{ind1-max-tmp} \gets h$
+  \li                         $\id{ind2-max-tmp} \gets k$
                           \End
                       \End
                   \End
   \li
-  \li             $c[i,j] \gets$ tmp + 1
-  \li             $b[i,j] \gets$ (ind1-max-tmp, ind2-max-tmp)
+  \li             $c[i,j] \gets \id{tmp} + 1$
+  \li             $b[i,j] \gets (\id{ind1-max-tmp}, \id{ind2-max-tmp})$
   \li
-  \li             \If $c[i,j] >$ max-sol \Then
-  \li                 max-sol $\gets c[i,j]$
-  \li                 ind1-max-sol $\gets i$
-  \li                 ind2-max-sol $\gets j$
+  \li             \If $c[i,j] > \id{max-sol}$ \Then
+  \li                 $\id{max-sol} \gets c[i,j]$
+  \li                 $\id{ind1-max-sol} \gets i$
+  \li                 $\id{ind2-max-sol} \gets j$
                   \End
               \End
           \End
       \End
   \li
-  \li \Return c, b, max-sol, ind1-max-sol, ind2-max-sol
+  \li \Return $c, b, \id{max-sol}, \id{ind1-max-sol}, \id{ind2-max-sol}$
   \end{codebox}
 
-  #+end_latex
+  #+end_mathblock
 
 ** (Ri)costruire una LICS

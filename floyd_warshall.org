@@ -3,12 +3,13 @@
 :CREATED: [2026-10-30 Fri 18:23]
 :END:
 #+title: floyd-warshall
+#+latex_header: \exporttitle{L'algoritmo di Floyd-Warshall}
 #+author: melt
 #+filetags: :uni:
 
 * Algoritmo di Floyd-Warshall
 
-  L'algoritmo di Bellman-Ford può essere impiegato per risolvere il problema
+  L'algoritmo di Floyd-Warshall può essere impiegato per risolvere il problema
   [[id:c046fe27-c17f-494a-8aab-d71b328124d7][All-pairs Shortest Path]] grazie alla [[id:7b9c983c-3fce-403b-9694-66fc3fbb7956][programmazione dinamica]]. La
   rappresentazione in memoria del grafo prevista dall'algoritmo è una [[id:68e5c932-f34f-4578-9dbd-aa4c71a68c25][matrice]] di
   adiacenza.
@@ -35,8 +36,8 @@
   * trattando V come un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme indicizzato]], tale sottoinsieme può essere
     calcolato come insieme prefisso di V: $V_k$ con $k\in\{1,\ldots,n\}$.
 
-  Grazie a questo approccio è possibile definire il coefficiente $d_{ij}^{(k)}
-  la lunghezza di un cammino minimo da i a j con vertici intermedi presi da
+  Grazie a questo approccio è possibile definire il coefficiente $d_{ij}^{(k)}$
+  come la lunghezza di un cammino minimo da i a j con vertici intermedi presi da
   $V_k=\{v_1,\ldots,v_k\}$.
 
 ** Calcolare ricorsivamente un cammino minimo
@@ -49,11 +50,11 @@
   Il solo caso in cui il calcolo di $d_{ij}^{(k)}$ non richiede di ricorrere ad
   alcun sottoproblema si verifica quando $k=0$, in tal caso si ha:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$d^{(0)}_{ij}=w(\langle i,j\rangle)$$
 
-  #+end_latex
+  #+end_mathblock
 
 *** Passo ricorsivo
 
@@ -62,26 +63,26 @@
 
   a) se $v_k\notin\pi^{(k)}_{ij}$, allora:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   d^{(k)}_{ij}=d^{(k-1)}_{ij}
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   assumendo che il cammino $\pi^{(k)}_{ij}$ non passi per il vertice $v_k$, la
   sua lunghezza con vertici intermedi in $V_k$ è la stessa che per $V_{k-1}$.
 
   b) se $v_k\in\pi^{(k)}_{ij}$, allora:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   d^{(k)}_{ij}=d^{(k-1)}_{ik}+d^{(k-1)}_{kj}
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   assumendo invece che il cammino $\pi^{(k)}_{ij}$ passi per il vertice $v_k$,
   quest'ultimo può essere scomposto in due cammini minimi $\pi^{(k-1)}_{ik}$ e
@@ -90,43 +91,43 @@
   Non potendo stabilire a priori se $\pi^{(k)}_{ij}$ passi per il vertice $v_k$,
   occorre riformulare l'equazione di ricorrenza:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   d^{(k)}_{ij}=\min\{d^{(k-1)}_{ij},d^{(k-1)}_{ik}+d^{(k-1)}_{kj}\}
   $$
 
-  #+end_latex
+  #+end_mathblock
 
 ** (Ri)costruire la soluzione
 
 *** Caso base
 
-  #+begin_latex
+  #+begin_mathblock
 
   \[p^{(0)}_{ij}=\begin{cases}i&\text{se }\langle i,j\rangle\in E
   \\ \mathrm{NIL}&\text{se }\langle i,j\rangle\notin E \lor i=j\end{cases}\]
 
-  #+end_latex
+  #+end_mathblock
 
 *** Passo ricorsivo
 
   a) se $d^{(k)}_{ij}=d^{(k-1)}_{ij}$ allora:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   p^{(k)}_{ij}=p^{(k-1)}_{ij}
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   b) se $d^{(k)}_{ij}=d^{(k-1)}_{ik}+d^{(k-1)}_{kj}$ allora:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   p^{(k)}_{ij}=p^{(k-1)}_{kj}
   $$
 
-  #+end_latex
+  #+end_mathblock

@@ -16,18 +16,18 @@
   oggetti dal valore di vendita più alto possibile.
 
   Per risolvere questo problema, simile al problema di [[id:758d083b-f424-41ef-9d14-e93dfc9e3cb2][Hateville]], occorre
-  rappresentare gli oggetti di valore disponibili nell'appartamento, l'ingobro
+  rappresentare gli oggetti di valore disponibili nell'appartamento, l'ingombro
   e il valore di vendita di ciascuno. Occorre inoltre trovare una
   rappresentazione per la capacità dello zaino:
 
   * l'insieme degli oggetti disponibili nell'appartamento può essere
     rappresentato con un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme indicizzato]] $X_n=\{x_1,\ldots,x_n\}$,
   * ciascuno degli oggetti $x\in X_n$ ha associati un ingombro
-    $x.w\in\mathbb{N^+}$ e un valore di vendita $x.v\in\mathbb{N^+}$,
+    $x.w\in\mathbb{N}^+$ e un valore di vendita $x.v\in\mathbb{N}^+$,
   * la capacità dello zaino è rappresentata da un numero naturale strettamente
-    positivo $C\in\mathbb{N^+}$.
+    positivo $C\in\mathbb{N}^+$.
 
-  La funzione:
+  La funzione
 
   #+begin_mathblock
 
@@ -37,8 +37,7 @@
 
   #+end_mathblock
 
-  , ritorna l'ingombro complessivo di un insieme di oggetti
-  $A\subseteq X_n$:
+  ritorna l'ingombro complessivo di un insieme di oggetti $A\subseteq X_n$:
 
   #+begin_mathblock
 
@@ -47,7 +46,7 @@
 
   #+end_mathblock
 
-  , mentre la funzione:
+  mentre la funzione
 
   #+begin_mathblock
 
@@ -55,19 +54,19 @@
 
   #+end_mathblock
 
-  , ritorna il valore di vendita complessivo di un insieme di oggetti
+  ritorna il valore di vendita complessivo di un insieme di oggetti
   $A\subseteq X_n$:
 
   #+begin_mathblock
 
-  \[V(A)=\begin{cases}\sum{i=0}x_i\in A&\text{se }A\neq\emptyset
+  \[V(A)=\begin{cases}\sum_{x_i\in A}x_i.v&\text{se }A\neq\emptyset
   \\ 0&\text{altrimenti} \end{cases}\]
 
   #+end_mathblock
 
 ** Definire la struttura della soluzione
 
-  Dati $X_n=\{x_1,\ldots,x_n\}$ e $C\in\mathbb{N^+}$, sia $S\subseteq X_n$ tale che:
+  Dati $X_n=\{x_1,\ldots,x_n\}$ e $C\in\mathbb{N}^+$, sia $S\subseteq X_n$ tale che:
 
   #+begin_mathblock
 
@@ -83,7 +82,7 @@
 
   * La soluzione $S=S_{nC}$ al problema $\langle X_n, C \rangle$ può essere calcolata
     combinando le soluzioni $S_{ic}$ dei sottoproblemi $\langle X_i, c \rangle$
-    di minori dimensioni (/i.e. con $i\in\{0,\ldots\,n-1\}$ e $c\in\{0,\ldots,C\}$/),
+    di minori dimensioni (/i.e. con $i\in\{0,\ldots,n\}$ e $c\in\{0,\ldots,C\}$/),
   * Tali sottoproblemi si definiscono come *insiemi prefissi* di $X_n$ e
     valori minori o uguali a C.
 
@@ -146,9 +145,9 @@
 
   #+end_mathblock
 
-  assumendo invece che l'elemento $x_i$ faccia parte di $S_{ic$, calcolare
+  assumendo invece che l'elemento $x_i$ faccia parte di $S_{ic}$, calcolare
   quest'ultima sarà equivalente a calcolare l'insieme degli oggetti disponibili e
-  la capacità dello zaino dopo aver aggiunto $x_i$.
+  la capacità residua dello zaino prima di aggiungere $x_i$ (sottraendo $x_i.w$).
 
   Non potendo stabilire a priori se l'elemento $x_i$ faccia parte o meno della
   soluzione, occorre riformulare l'equazione di ricorrenza:
@@ -157,7 +156,7 @@
 
   \[S_{ic}=\begin{cases}S_{i-1,c}&\text{se }x_i.w>c\\S_{i-1,c-x_i.w}\cup \{x_i\}&\text{se
   }x_i.w\leq c\land p_{i-1,c-x_i.w}+x_i.v\geq p_{i-1,c} \\ S_{i-1,c}&\text{se
-  }x_i.w \leq c \land p_{i-1,c-x_i.w}+x_i.v < p_{i-1,c}\\\end{cases}\]
+  }x_i.w \leq c \land p_{i-1,c-x_i.w}+x_i.v < p_{i-1,c}\end{cases}\]
 
   #+end_mathblock
 

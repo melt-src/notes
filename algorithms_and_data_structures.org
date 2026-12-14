@@ -18,7 +18,7 @@
 
 * TODO Characterizing Running Times
 
-  [[id:0b1d2970-7f7c-4ebc-a686-81854a040981][Big-O, Omega and Theta]]
+  ! [[id:0b1d2970-7f7c-4ebc-a686-81854a040981][Big-O, Omega and Theta]]
 
 * TODO Divide-et-Impera
 
@@ -67,27 +67,27 @@
 ** All-pairs Shortest Path
 
   [[id:c046fe27-c17f-494a-8aab-d71b328124d7][The APSP Problem]]
-  [[id:b0fd6ae3-d46c-42ad-a52b-ad5363516bd4][Bellman-Ford]]
-  [[id:a81938ab-3e72-4052-955b-bfb27234872c][Floyd-Warshall]]
-  [[id:8f00d8b0-7a95-4814-8353-fdcaeb18477b][Transitive closure]]
+  ! [[id:a81938ab-3e72-4052-955b-bfb27234872c][Floyd-Warshall]]
+  ! [[id:8f00d8b0-7a95-4814-8353-fdcaeb18477b][Transitive closure]]
 
 ** Single-source Shortest Path
 
   ! [[id:1dbb0858-dd61-48b9-8021-9b7d7887ab61][The SSSP Problem]]
+  ! [[id:b0fd6ae3-d46c-42ad-a52b-ad5363516bd4][Bellman-Ford]]
   ! [[id:d9d8fcca-efb3-4519-9a8b-814f6f0c7552][Dijkstra's algorithm]]
   ! [[id:b3772434-393b-402c-9168-030ee0fb342e][Difference constraints]]
 
-* TODO Dynamic Programming
+* Dynamic Programming
 
   [[id:7b9c983c-3fce-403b-9694-66fc3fbb7956][What's dynamic programming?]]
   [[id:afa046c2-b2dc-4fef-9c55-e22c6a7ab6b6][Longest Common Subsequence]]
   [[id:04610c4c-784c-42db-9acd-f7434a5dd24c][Weighted Interval Scheduling]]
   [[id:8c12bce8-9ad1-4941-a829-b0f8a320a657][Longest Increasing Subsequence]]
   [[id:758d083b-f424-41ef-9d14-e93dfc9e3cb2][Hateville]]
-  [[id:c07caba1-8ad0-408b-a55d-62625fd494da][Palindromize]]
+  ! [[id:c07caba1-8ad0-408b-a55d-62625fd494da][Palindromize]]
   [[id:7083960f-63bb-4030-99e0-cd13ef5cd689][Longest Increasing Common Subsequence]]
   [[id:4a9b7868-df78-409f-867a-00b5644dcaac][Knapsack]]
-  ! [[id:4a219a5b-b6bf-4992-a061-8238e2b0501c][Subset sum]]
+  [[id:4a219a5b-b6bf-4992-a061-8238e2b0501c][Subset sum]]
 
 * Greedy algorithms
 

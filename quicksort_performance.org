@@ -3,6 +3,7 @@
 :CREATED: [2025-03-01 Mon 02:00]
 :END:
 #+title: quicksort-performance
+#+latex_header: \exporttitle{Quicksort performances}
 #+author: melt
 #+filetags: :uni:
 
@@ -11,7 +12,7 @@
   The running time of [[id:d602c01c-05a6-477b-8d7a-ff0480d1b0ec][quicksort]] depends on how *balanced* (/i.e. the two sides of a
   partition are about the same size/) each partitioning is, which in turn depends
   on *which elements* are *used as pivots*. If the two sides of a partition are
-  balanced then the algorithm runs asymptotically as fast as [[id:60ea7151-79b7-47e7-ab3d-a49139c4c7bf][mergesort]]. If the
+  balanced then the algorithm runs asymptotically as fast as [[id:7cafbe2e-0bd2-46e7-bad2-53684a55e64d][mergesort]]. If the
   partitioning is unbalanced, however, it can run asymptotically as slowly as
   [[id:a1cb875d-44cd-47c1-baf1-5fcf965e07e2][insertion sort]]. About the memory consuption concern: although quicksort sorts
   *in place*, the amount of *memory it uses* (/aside from the array being sorted/) is
@@ -28,28 +29,40 @@
   returns without doing anything, $T(0)=\Theta(1)$, and the recurrence for the
   running time is:
 
+  #+begin_mathblock
+
   $$
   T(n)=T(n-1)+T(0)+\Theta(n)=T(n-1)+\Theta(n)
   $$
 
+  #+end_mathblock
+
   By summing the costs incurred at each level of the recursion, we obtain an
   [[id:af17d470-01a1-42b6-9077-0d2ced3b0d76][arithmetic series]]. This is done by expanding the recurrence using
   [[id:27fc3d17-89af-44e9-a534-7ac11d320e9b][substitution]]:
+
+  #+begin_mathblock
 
   \begin{align*}
     T(n) &= T(n-1)+\Theta(n) \\
          &= T(n-2)+\Theta(n-1)+\Theta(n) \\
          &= T(n-3)+\Theta(n-2)+\Theta(n-1)+\Theta(n) \\
          &= \ldots \\
-         &= T(0)+\ldots+\Theta(n-1)+\Theta(n) \\
+         &= T(0)+\ldots+\Theta(n-1)+\Theta(n)
   \end{align*}
+
+  #+end_mathblock
 
   that is:
 
+  #+begin_mathblock
+
   $$
   \Theta\left(\sum_{k=1}^nk\right)=
-  \Theta\left(\sum_{k=1}^{n}\frac{n(n+1)}{2}\right)=\Theta(n^2)
+  \Theta\left(\frac{n(n+1)}{2}\right)=\Theta(n^2)
   $$
+
+  #+end_mathblock
 
   Thus, if the partitioning is *maximally unbalanced* at *every recursive level* of
   the algorithm, the running time is $\Theta(n^2)$. Such worst-case occurs when
@@ -60,22 +73,34 @@
   In the most even possible split, $\proc{Partition}$ produces two subinstances,
   each of size no more than $\frac{n}{2}$, since one is of size:
 
+  #+begin_mathblock
+
   $$
   \lfloor\frac{n-1}{2}\rfloor\leq\frac{n}{2}
   $$
 
+  #+end_mathblock
+
   and one of size:
+
+  #+begin_mathblock
 
   $$
   \lceil\frac{n-1}{2}\rceil-1\leq\frac{n}{2}
   $$
 
+  #+end_mathblock
+
   In this case, quicksort runs much faster. An upper bound on the running time
   can then be described by the recurrence:
+
+  #+begin_mathblock
 
   $$
   2T\left(\frac{n}{2}\right)+\Theta(n)
   $$
+
+  #+end_mathblock
 
   which by *case#2* of the [[id:542ada63-07f3-4d9c-82e0-fb47d9f51c1b][master theorem]] has solution $\Theta(n\lg n)$. Thus, if
   the partitioning is equally balanced at every level of recursion, an
@@ -91,18 +116,21 @@
   proportional split, which at first blush *seems quite unbalanced*. The following
   recurrence is then obtained:
 
+  #+begin_mathblock
+
   $$
   T(n)=T\left(\frac{9}{10}n\right)+T\left(\frac{n}{10}\right)+\Theta(n)
   $$
+
+  #+end_mathblock
 
   on the running time of quicksort. The recursion tree for this recurrence is
   shown below:
 
   #+caption: Recursion tree for quicksort with a 9-to-1 split partition.
-  #+name fig:9-to-1-recursion-tree
-  #+attr_org :align center
-
-  [[/home/fuck/zk/pics/clrs/9-to-1-recursion-tree.png]]
+  #+name: fig:9-to-1-recursion-tree
+  #+attr_org: :align center
+  [[~/zk/uni/pics/clrs/9-to-1-recursion-tree.png]]
 
   Every level of the tree has cost $n$, until the recursion *bottoms out* in a
   base case at depth $\log_{10}n=\Theta(\lg n)$, and then the levels have cost
@@ -131,9 +159,8 @@
   #+caption: (a) A "bad" (root level) and a "good" (level one) partitioning.
   #+caption: (b) A "good" partitioning.
   #+name: fig:bad-good-splits
-  #+attr_org :align center
-
-  [[/home/fuck/zk/pics/clrs/bad-goog-splits.png]]
+  #+attr_org: :align center
+  [[~/zk/uni/pics/clrs/bad-good-splits.png]]
 
   it is expected that some of the splits will be reasonably well balanced and
   that some will be fairly unbalanced. In the average case, $\proc{Partition}$
@@ -163,6 +190,8 @@
   to be *reasonably well balanced* on *average*. The randomized version of
   $\proc{Partition}$ would be:
 
+  #+begin_mathblock
+
   \begin{codebox}
   \Procname{$\proc{Randomized-Partition}(A, p, r)$}
   \li $i = \proc{Random}(p, r)$
@@ -170,7 +199,11 @@
   \li \Return $\proc{Partition}(A, p, r)$
   \end{codebox}
 
+  #+end_mathblock
+
   and the randomized version of $\proc{Quicksort}$ would be:
+
+  #+begin_mathblock
 
   \begin{codebox}
   \Procname{$\proc{Randomized-Quicksort}(A, p, r)$}
@@ -180,3 +213,5 @@
   \li         $\proc{Randomized-Quicksort}(A, q+1, r)$
         \End
   \end{codebox}
+
+  #+end_mathblock

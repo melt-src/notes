@@ -3,6 +3,7 @@
 :CREATED: [2025-03-01 Mon 02:00]
 :END:
 #+title: divide-et-impera
+#+latex_header: \exporttitle{The Divide-and-Conquer design paradigm}
 #+author: melt
 #+filetags: :uni:
 
@@ -44,21 +45,19 @@
   that satisfies it, and *ill defined* otherwise. The form of a recurrence is
   usually:
 
-  #+begin_latex
+  #+begin_mathblock
 
 
-  \begin{cases}
+  \[\begin{cases}
   \Theta(1) & \text{base case}\\
   aT(\frac{n}{b}) + D(n) + C(n) & \text{recursive case}
-  \end{cases}
+  \end{cases}\]
 
-  #+end_latex
+  #+end_mathblock
 
   where:
 
-  + $a \geq 1$: represents the number of subinstances computed in the *impera*
+  * $a \geq 1$: represents the number of subinstances computed in the *impera*
     phase. It can also be seen as the number of *recursive calls*.
-
-  + $\frac{n}{b}$: the size of each subinstance.
-
-  + $D(n) + C(n) = f(n)$: the additional of the *divide* and *combine* phases.
+  * $\frac{n}{b}$: the size of each subinstance.
+  * $D(n) + C(n) = f(n)$: the additional of the *divide* and *combine* phases.

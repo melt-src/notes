@@ -11,8 +11,8 @@
 
   *Hateville* (/i.e. il "quartiere dell'odio"/) è un problema didattico: si immagini
   un quartiere o vicinato in cui ciascuno dei residenti nutre un profondo
-  disprezzo per il proprio vicino. Un giorno, un associazione di beneficenza
-  decide di inviare un rappresentate a raccogliere delle donazioni. Presto il
+  disprezzo per il proprio vicino. Un giorno, un'associazione di beneficenza
+  decide di inviare un rappresentante a raccogliere delle donazioni. Presto il
   rappresentante si accorge che ciascun residente, una volta appreso che il
   proprio odiato vicino partecipa alla donazione, si tira indietro. Per portare
   a termine la sua missione umanitaria, il rappresentante deve trovare l'insieme
@@ -24,7 +24,7 @@
   della "donazione complessiva":
 
   * il vicinato si può rappresentare con un [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insieme indicizzato]]
-    $X_n=\{x_1,\ldots,x_n\}$ i quali elementi rappresentano i *residenti*,
+    $X_n=\{x_1,\ldots,x_n\}$ i cui elementi rappresentano i *residenti*,
   * ciascuno dei residenti ha associata una *donazione* $d_i$,
   * la "mutua compatibilità" tra i residenti di un insieme $A\subseteq X_n$ è
     rappresentata dalla funzione $\proc{Comp}:\mathcal{P}(X_n)\rightarrow\{\top,\bot\}$,
@@ -65,7 +65,7 @@
 
   * Si può descrivere la soluzione $S_n$ per l'istanza $X_n$ ricorsivamente come
     la combinazione di soluzioni $S_i$ per istanze di minore dimensione
-    $X_i$, con $i=\{0,\dots,n\}$,
+    $X_i$, con $i\in\{0,\dots,n\}$,
   * tali istanze $X_i$ si possono calcolare come *insiemi prefissi* di $X_n$.
 
   Approcciando in questo modo il problema, si generano esattamente (n + 1)
@@ -81,7 +81,7 @@
 
   I casi in cui il calcolo di una soluzione $S_i$ non richiede di ricorrere ad
   alcun sottoproblema si verificano quando l'istanza $X_i$ ha *nessuno* o *un solo*
-  elemento, rispettivamente si ha $S_0=\emptyset$, $c_0=0$ e $S_1=x_1$,
+  elemento, rispettivamente si ha $S_0=\emptyset$, $c_0=0$ e $S_1=\{x_1\}$,
   $c_1=d_1$.
 
 *** Passo ricorsivo
@@ -106,7 +106,7 @@
   #+begin_mathblock
 
   $$
-  S_i=S_{i-2}\cup \{i\}\text{ con }c_i=c_{i-2}+d_i
+  S_i=S_{i-2}\cup \{x_i\}\text{ con }c_i=c_{i-2}+d_i
   $$
 
   #+end_mathblock
@@ -121,8 +121,8 @@
 
   #+begin_mathblock
 
-\[S_i=\begin{cases}S_{i-1}&\text{se }c_{i-1}>c_{i-1}+d_i\\S_{i-2}\cup \{i\}&\text{se
-}c_{i-1}\leq c_{i-2}+d_i\\\end{cases}\]
+  \[S_i=\begin{cases}S_{i-1}&\text{se }c_{i-1}>c_{i-2}+d_i\\S_{i-2}\cup \{x_i\}&\text{se
+  }c_{i-1}\leq c_{i-2}+d_i\end{cases}\]
 
   #+end_mathblock
 
@@ -143,7 +143,7 @@
 
   Si procede calcolando il valore di ciascuno degli n + 1 coefficienti $c_i$ a
   partire dai *casi base* $c_0$ e $c_1$. Ottenuto il valore della più alta
-  donazione per l'istanza di dimensione n, sarà possibile ricostrure la
+  donazione per l'istanza di dimensione n, sarà possibile ricostruire la
   soluzione:
 
   #+begin_mathblock
@@ -160,7 +160,6 @@
   \li \Return $c$
   \end{codebox}
 
-
   #+end_mathblock
 
   l'algoritmo calcola la soluzione in tempo e spazio $\Theta(n)$.
@@ -168,7 +167,7 @@
 ** (Ri)costruire la soluzione
 
   Per calcolare anche la struttura della soluzione, è sufficiente "percorrere a
-  ritroso" il calcolo dei coeffienti grazie al vettore c:
+  ritroso" il calcolo dei coefficienti grazie al vettore c:
 
   #+begin_mathblock
 
@@ -184,6 +183,5 @@
   \li     \Return $\proc{Hateville-Build}(i-2, c) \cup \{x_i\}$
       \End
   \end{codebox}
-
 
   #+end_mathblock

@@ -3,6 +3,7 @@
 :CREATED: [2026-10-14 Wed 08:57]
 :END:
 #+title: palindromize
+#+latex_header: \exporttitle{Il problema Palindromize}
 #+author: melt
 #+filetags: :uni:
 
@@ -14,12 +15,12 @@
   palindroma. Si ricorda che una stringa è palindroma se è generata dalla
   [[id:6de97bec-9381-4d65-86c3-86d030d26fbd][grammatica]] $G_{\text{pal}}$:
 
-    #+begin_latex
+  #+begin_mathblock
 
-  \[G_{\text{pal}}=\begin{cases}\Sigma=\{\texttt{a},\ldots,\text{z}\}\cup\{\texttt{A},\ldots,\texttt{Z}\}\\\mathcal{V}=\{P,a\}\\\mathcal{P}=\begin{cases}P\rightarrow{\varepsilon\mid
+  \[G_{\text{pal}}=\begin{cases}\Sigma=\{\texttt{a},\ldots,\texttt{z}\}\cup\{\texttt{A},\ldots,\texttt{Z}\}\\\mathcal{V}=\{P,a\}\\\mathcal{P}=\begin{cases}P\rightarrow{\varepsilon\mid
   a}\\P\rightarrow{aPa}\\a\rightarrow\texttt{a}\mid\ldots\mid\texttt{z}\mid\texttt{A}\mid\ldots\mid\texttt{Z}\\\end{cases}\\\mathcal{S}=P\\\end{cases}\]
 
-    #+end_latex
+  #+end_mathblock
 
   ad esempio, la stringa =CASA= con n = 4 può essere resa palindroma con tutte le
   seguenti concatenazioni:
@@ -52,7 +53,7 @@
 
 ** Rendere ricorsivamente una stringa palindroma
 
-  Per rendere rircorsivamente una stringa palindroma, è necessario definire un
+  Per rendere ricorsivamente una stringa palindroma, è necessario definire un
   caso base e un passo ricorsivo:
 
 *** Caso base
@@ -69,32 +70,32 @@
 
   a) se $a_i=a_j$, allora:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$
   T_{i,j}=S_{i+1,j-1}\text{, con }c_{i,j}=S_{i+1,j-1}
   $$
 
-  #+end_latex
+  #+end_mathblock
 
   perché rendere palindroma $a_iS'a_j$ è uguale a rendere palindroma S'.
 
   b) se $a_i\neq a_j$, allora:
 
-  #+begin_latex
+  #+begin_mathblock
 
   \[T_{(i,j)}=\begin{cases}S_{(i+1,j)}\mid a_i&\text{se } c_{i+1,j}+1\leq
   c_{i,j-1} +1 \\ a_j\mid S_{(i,j-1)}&\text{se } c_{i,j-1} + 1\leq c_{i-1,j} + 1\end{cases}\]
 
-  #+end_latex
+  #+end_mathblock
 
   e quindi:
 
-  #+begin_latex
+  #+begin_mathblock
 
   $$c_{i,j}=\min\{c_{i+1,j}, c_{i,j+1}\}+1$$
 
-  #+end_latex
+  #+end_mathblock
 
   Il calcolo ricorsivo richiederebbe di calcolare combinatoriamente ogni
   possibile soluzione, scegliendo quella con la lunghezza inferiore. Con un
@@ -103,37 +104,37 @@
 
 ** Rendere una stringa palindroma con un approccio bottom-up
 
-   #+begin_latex
+  #+begin_mathblock
 
-   \begin{codebox}
-   \Procname{\proc{Palindromize}(S,n)}
-   \li let c[0..n, 0..n] be a new matrix
-   \li
-   \li \For i \gets 0 \To n \Do
-   \li     \For j \gets 0 \To n \Do
-   \li        \If i > j \Then
-   \li            c[i,j] = 0
+  \begin{codebox}
+  \Procname{$\proc{Palindromize}(S, n)$}
+  \li let $c[0..n, 0..n]$ be a new matrix
+  \li
+  \li \For $i \gets 0$ \To $n$ \Do
+  \li     \For $j \gets 0$ \To $n$ \Do
+  \li         \If $i > j$ \Then
+  \li             $c[i,j] = 0$
               \End
-   \li        \If i = j \Then
-   \li            c[i,j] = 1
+  \li         \If $i = j$ \Then
+  \li             $c[i,j] = 1$
               \End
-           \End
-   \li \End
-   \li \For i \gets 2 \To n \Do
-   \li     \For j \gets n \To 2 \Do
-   \li         \If S[i] = S[j] \Then
-   \li             c[i,j] = c[i + 1, j - 1]
-   \li         \Else
-   \li             c[i,j] = \min\{c[i + 1, j], c[i, j - 1]\}+1
-               \End
-           \End
-   \li \End
-   \li \Return c
-   \end{codebox}
+          \End
+      \End
+  \li \For $i \gets 2$ \To $n$ \Do
+  \li     \For $j \gets n$ \To $2$ \Do
+  \li         \If $S[i] = S[j]$ \Then
+  \li             $c[i,j] = c[i + 1, j - 1]$
+  \li         \Else
+  \li             $c[i,j] = \min\{c[i + 1, j], c[i, j - 1]\}+1$
+              \End
+          \End
+      \End
+  \li \Return $c$
+  \end{codebox}
 
-   #+end_latex
+  #+end_mathblock
 
 ** (Ri)costruire la soluzione
 
   Per calcolare anche la struttura della soluzione, è sufficiente "percorrere a
-  ritroso" il calcolo dei coeffienti grazie alla matrice c:
+  ritroso" il calcolo dei coefficienti grazie alla matrice c:

@@ -3,6 +3,7 @@
 :CREATED: [2025-03-01 Mon 02:00]
 :END:
 #+title: linked-lists
+#+latex_header: \exporttitle{Linked list}
 #+author: melt
 #+filetags: :uni:
 
@@ -34,6 +35,8 @@
   /x/ has no successor and is therefore the last element or *tail* of the list. An
   attribute $L.\id{head}$ points to the first element of the list, if
   $L.\id{head}=\const{nil}$, the list is *empty*.
+
+  #+begin_mathblock
 
   \begin{tikzpicture}[
     node distance=0pt,
@@ -180,15 +183,13 @@
 
   \end{tikzpicture}
 
-
-
+  #+end_mathblock
 
 ** Circular, doubly linked lists
 
   In a *circular list*, the /prev/ pointer of the /head/ of the list points to the
   /tail/, and the /next/ pointer of the /tail/ of the list points to the /head/. You can
   think of a circular list as a *ring of elements*.
-
 
 ** Other types of linked lists
 

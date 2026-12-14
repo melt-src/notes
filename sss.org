@@ -160,7 +160,7 @@
   #+begin_mathblock
 
   \begin{codebox}
-  \Procname{$\proc{SUBSETSUM}(n, C)$}
+  \Procname{$\proc{Subset-Sum}(n, C)$}
   \li let $E[0 \twodots n, 0 \twodots C]$ be a new matrix
   \li \For $c \gets 0$ \To $C$ \Do
   \li     \If $c = 0$ \Then

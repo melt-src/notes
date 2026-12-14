@@ -3,6 +3,7 @@
 :CREATED: [2025-03-01 Mon 02:00]
 :END:
 #+title: counting-sort
+#+latex_header: \exporttitle{Counting sort}
 #+author: melt
 #+filetags: :uni:
 
@@ -11,15 +12,19 @@
   *Counting sort* assumes that each of the $n$ input elements is an integer in the
   range:
 
+  #+begin_mathblock
+
   $$
   [0,k]\text{ with }k\in\mathbb{N}
   $$
+
+  #+end_mathblock
 
   It runs in $\Theta(n+k)$ time, so that when $k=O(n)$, counting sort runs in
   $\Theta(n)$ time. Counting sort first determines, for each input element $x$,
   the number of elements *less than or equal* to $x$. It then ses this information
   to place $x$ *directly into its position8 in the output array (/e.g. if $17$/
-  /elements are less than or equal to $x$, then $x$ belongs in output position
+  /elements are less than or equal to $x$, then $x$ belongs in output position/
   /$17$/). This scheme is to be slightly modified to handle the situation in which
   several elements have *the same value*.
 
@@ -28,6 +33,8 @@
   The $\proc{Counting-Sort}$ procedure takes as input an array $A[1:n]$, the
   size $n$ of this array, and the limit $k$. It returns its sorted output in the
   array $B[1:n]$ and uses an array $C[0:k]$ for temporary working storage:
+
+  #+begin_mathblock
 
   \begin{codebox}
   \Procname{$\proc{Counting-Sort}(A, n, k)$}
@@ -48,6 +55,8 @@
   \li \Return $B$
   \end{codebox}
 
+  #+end_mathblock
+
   After the *for* loop of lines 2-3 initializes the array $C$ to all zeros, the
   *for* loop of lines 4-5 makes a pass over the array $A$ to inspect each input
   element. Each time it finds an input element whose value is $i$, it increments
@@ -60,8 +69,7 @@
   #+caption: The operation of counting sort on an input array of size 8.
   #+name: fig:counting-sort
   #+attr_org: :align center
-
-  [[~/zk/pics/clrs/counting-sort.png]]
+  [[~/zk/uni/pics/clrs/counting-sort.png]]
 
   Finally, the *for* loop of lines 11-13 makes another pass over $A$, but in
   reverse, to place each element $A[j]$ into its correct sorted position in the

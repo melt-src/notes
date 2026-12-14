@@ -2,7 +2,7 @@
 :ID: cec5881a-af1f-4c9d-9b1d-60c60cba33aa
 :CREATED: [2025-03-01 Mon 02:00]
 :END:
-#+title: analyzing-algorithms
+#+title: design-analize-algorithms
 #+latex_header: \exporttitle{Designing correct and efficient algorithms}
 #+author: melt
 #+filetags: :uni:

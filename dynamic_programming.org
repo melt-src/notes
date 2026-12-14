@@ -3,6 +3,7 @@
 :CREATED: [2026-10-10 Sat 21:20]
 :END:
 #+title: dynamic-programming
+#+latex_header: \exporttitle{La programmazione dinamica}
 #+author: melt
 #+filetags: :uni:
 
@@ -13,20 +14,20 @@
   soluzioni. La differenza principale tra i due approcci appena citati sta nella
   natura dei sottoproblemi: i sottoproblemi computati con il paradigma
   divide-et-impera sono "disgiunti", mentre quelli computati dalla
-  programmazione dinamica si "intersecamo" (/in effetti, condividono
+  programmazione dinamica si "intersecano" (/in effetti, condividono
   sotto-sottoproblemi/). Un algoritmo progettato usando la programmazione
   dinamica calcola le soluzioni dei sotto-sottoproblemi una sola volta,
   conservandoli in una tabella, evitando così di doverle calcolare nuovamente
   quando richieste per risolvere i sottoproblemi.
 
-  #+begin_comment
+  #+begin_quote
 
   Si noti che l'espressione "/programmazione/", in questo contesto, non si
-  riferisce all'atto /scrivere il codice di un programma per computer/, ma a
+  riferisce all'atto di /scrivere il codice di un programma per computer/, ma a
   quello di conservare le soluzioni ai sottoproblemi in una tabella, potendo
   così /programmare/ le prossime scelte.
 
-  #+end_comment
+  #+end_quote
 
 ** Quando usare la programmazione dinamica?
 
