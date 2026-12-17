@@ -3,7 +3,23 @@
 :CREATED: [2026-11-20 Fri 19:04]
 :END:
 #+title: disjoint-set
+#+latex_header: \exporttitle{Strutture dati per insiemi disgiunti}
 #+author: melt
 #+filetags: :uni:
 
-* Strutture dati per insiemi disgiunti
+* Cos'è un insieme disgiunto
+
+  Alcune applicazioni richiedono di raggruppare n elementi distinti in una
+  collezione di [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insiemi]] disgiunti, o l'
+
+* Insieme disgiunto come ADT
+
+* Rappresentare in memoria insiemi disgiunti
+
+** Liste concatenate
+
+*** Euristica dell'unione pesata
+
+** Foreste
+
+*** Euristica dell'unione per rango

@@ -1,0 +1,10 @@
+:PROPERTIES:
+:ID: ca9589b4-2535-4e49-a487-79a7ff457cfb
+:CREATED: [2026-12-16 Wed 19:53]
+:END:
+#+title: bfs
+#+latex_header: \exporttitle{Breadth-first Search in graphs}
+#+author: melt
+#+filetags: :uni:
+
+* Describing the problem

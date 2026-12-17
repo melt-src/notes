@@ -60,9 +60,14 @@
   [[id:de18b002-f9a5-4102-a6fb-0cad6baf56b0][Linked list]]
   ! [[id:8bc8e591-6db2-4bb1-aa12-88b64c86bb17][Rooted tree]]
   ! [[id:af15ec18-99b9-4024-ad96-6186a0faaf30][Binary search tree]]
+  ! [[id:362c7203-1fca-400a-800b-97a7fed3ef82][Graph]]
   ! [[id:f2a3592c-4b54-48a0-b5b6-7d49789c8536][Disjoint set]]
 
 * TODO Graph Algorithms
+
+  [[id:9be97820-6248-4a41-89e7-2ac6911312a3][Depth-first Search]]
+  [[id:ca9589b4-2535-4e49-a487-79a7ff457cfb][Breadth-first Search]]
+  [[id:4ca68598-a48b-4e52-9652-afb1e5d68f7a][Connected component]]
 
 ** All-pairs Shortest Path
 

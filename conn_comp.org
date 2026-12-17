@@ -1,0 +1,10 @@
+:PROPERTIES:
+:ID: 4ca68598-a48b-4e52-9652-afb1e5d68f7a
+:CREATED: [2026-12-16 Wed 19:57]
+:END:
+#+title: conn-comp
+#+latex_header: \exporttitle{Connected components in graphs}
+#+author: melt
+#+filetags: :uni:
+
+* Describing the problem

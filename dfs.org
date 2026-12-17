@@ -1,0 +1,10 @@
+:PROPERTIES:
+:ID: 9be97820-6248-4a41-89e7-2ac6911312a3
+:CREATED: [2026-12-16 Wed 19:52]
+:END:
+#+title: dfs
+#+latex_header: \exporttitle{Depth-first Search in graphs}
+#+author: melt
+#+filetags: :uni:
+
+* Describing the problem
