@@ -7,10 +7,38 @@
 #+author: melt
 #+filetags: :uni:
 
-* Cos'è un insieme disgiunto
+* Cos'è una collezione di insiemi disgiunto
+
+  Una collezione di [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insiemi]] disgiunti non è altro che un insieme i cui elementi
+  sono insiemi disgiunti, ovvero insiemi che non condividono alcun elemento. In
+  generale, sia $X=\{x_1,\ldots,x_n\}$ un insieme di n elementi, una collezione
+  di insiemi disgiunti per X è un insieme di insiemi $\{S^1,\ldots,S^k\}$, con
+  $k\leq n$, tali che:
+
+  #+begin_mathblock
+
+  $$\forall i \in I.(S^i\subseteq X)\text{, con }I=\{1,\ldots,k\}$$
+
+  #+end_mathblock
+
+  e:
+
+  #+begin_mathblock
+
+  $$\forall i,j \in I.(S^i\cap S^j = \emptyset)\text{, con
+  }I=\{1,\ldots,k\},i\neq j$$
+
+  #+end_mathblock
 
   Alcune applicazioni richiedono di raggruppare n elementi distinti in una
-  collezione di [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insiemi]] disgiunti, o l'
+  collezione di [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insiemi]] disgiunti, o l'esecuzione di *due* particolari operazioni:
+
+  * la *[[id:5264a41c-de65-455a-acd0-998995bb1ee8][ricerca]]* dell'unico insieme al quale appartiene un dato elemento,
+  * l'unione di due insiemi.
+
+  Altre applicazioni più complesse, come il calcolo delle [[id:71e46caa-a5f7-4727-8ef7-e923688f14c9][componenti connesse]] di
+  un [[id:362c7203-1fca-400a-800b-97a7fed3ef82][grafo]] non orientato, o il calcolo di un *albero di copertura minimo*, in un
+  grafo non orientato, connesso e pesato, utilizzano insiemi disgiunti.
 
 * Insieme disgiunto come ADT
 

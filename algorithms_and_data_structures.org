@@ -14,6 +14,7 @@
 * TODO Getting Started
 
   [[id:a1cb875d-44cd-47c1-baf1-5fcf965e07e2][Insertion sort]]
+  ! [[id:41100f9f-d782-4ad6-9c96-240662f077b8][Bubble sort]]
   ! [[id:cec5881a-af1f-4c9d-9b1d-60c60cba33aa][Analyzing and designing algorithms]]
 
 * TODO Characterizing Running Times
