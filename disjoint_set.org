@@ -12,7 +12,7 @@
   Una collezione di [[id:505ce295-1497-4459-a3ff-0fb6b0dcc7d0][insiemi]] disgiunti non è altro che un insieme i cui elementi
   sono insiemi disgiunti, ovvero insiemi che non condividono alcun elemento. In
   generale, sia $X=\{x_1,\ldots,x_n\}$ un insieme di n elementi, una collezione
-  di insiemi disgiunti per X è un insieme di insiemi $\{S^1,\ldots,S^k\}$, con
+  di insiemi disgiunti per X è un insieme di insiemi $\{S_1,\ldots,S_k\}$, con
   $k\leq n$, tali che:
 
   #+begin_mathblock
@@ -42,12 +42,295 @@
 
 * Insieme disgiunto come ADT
 
+  Il [[id:0ad047ae-54aa-41a2-af3c-5e73f72de92f][tipo di dato astratto]] per una collezione di insiemi disgiunti identifica
+  ciascuno degli insiemi $S_i$ che ne fanno parte tramite un suo elemento, detto
+  *rappresentante*. Il rappresentante $x_i^r$ di ciascun elemento $S_i$ della
+  collezione rimane tale finché l'insieme rappresentato $S_i$ rimane
+  invariato. L'ADT specifica le seguenti operazioni:
+
+** Make-Set
+
+  L'operazione
+
+  #+begin_mathblock
+
+  $$
+  \proc{Make-Set}:X\rightarrow \mathcal{P}(X)
+  $$
+
+  #+end_mathblock
+
+  , riceve in input un elemento di X e restituisce un insieme tale che:
+
+  #+begin_mathblock
+
+  $$
+  \proc{Make-Set}(x)=\{x\}
+  $$
+
+  #+end_mathblock
+
+  l'elemento x diventa così il rappresentante dell insieme restituito.
+
+** Union
+
+  Sia $A=\{\langle x,y \rangle \in X\times X : S_x \cap S_y = \emptyset\}$ l'operazione
+
+  #+begin_mathblock
+
+  $$
+  \proc{Union}:A\rightarrow \mathcal{P}(X)
+  $$
+
+  #+end_mathblock
+
+  , riceve in input una coppia di elementi provenienti da insiemi disgiunti e
+  restituisce un insieme tale che:
+
+  #+begin_mathblock
+
+  $$
+  \proc{Union}(\langle x,y \rangle)=S_x \cap S_y
+  $$
+
+  #+end_mathblock
+
+  dopo l'esecuzione $S_x$ e $S_y$ non esistono più, il rappresentante
+  dell'insieme calcolato è il rappresentante di $S_x$.
+
+** Find-Set
+
+  L'operazione
+
+  #+begin_mathblock
+
+  $$
+  \proc{Find-Set}:X\rightarrow X
+  $$
+
+  #+end_mathblock
+
+  , riceve in input un elemento di un insieme e restituisce un elemento dello
+  stesso insieme tale che:
+
+  #+begin_mathblock
+
+  $$
+  \proc{Find-Set}(x_i)=x^r_i
+  $$
+
+  #+end_mathblock
+
+  dove $x_i\in S_i$ e $x_i^r$ è il *rappresentante* dell'insieme $S_i$.
+
 * Rappresentare in memoria insiemi disgiunti
 
+  Esistono diversi approcci per mantenere in memoria una collezione di insiemi
+  disgiunti:
+
 ** Liste concatenate
+
+  La rappresentazione mediante [[id:de18b002-f9a5-4102-a6fb-0cad6baf56b0][liste concatenate]] prevede che ciascun insieme
+  facente parte della collezione sia memorizzato in una lista. Ciascuna lista è
+  costituita da un "*nodo set*", che mantiene un puntatore alla testa e un
+  puntatore alla coda della lista, e da nodi i cui campi sono un *puntatore al
+  nodo set*, un *puntatore al prossimo* nodo e una chiave.
+
+  #+begin_mathblock
+
+  \begin{center}\begin{tikzpicture}[
+    node distance=0pt,
+    cell/.style={
+      draw=meltstroke, thick, fill=orange!15, text=melttext,
+      minimum width=0.75cm, minimum height=0.45cm,
+      font=\small, inner sep=1pt
+    },
+    pbox/.style={
+      draw=meltstroke, thick, fill=orange!15,
+      minimum size=0.45cm, inner sep=0pt
+    },
+    slash/.style={cell, path picture={
+      \draw[melttext, thick, shorten >=4pt, shorten <=4pt]
+        (path picture bounding box.south west) --
+        (path picture bounding box.north east);
+    }},
+    ptr/.style={->, >=Stealth, semithick, draw=meltstroke}
+  ]
+
+  % Contenitore head / tail
+  \node[draw=meltstroke, thick, fill=orange!45,
+        minimum width=1.75cm, minimum height=1.5cm,
+        anchor=south west] (box) at (0, 0) {};
+
+  \node[font=\small\itshape, text=melttext] at (0.55, 1.1) {head};
+  \node[pbox] (headbox)                     at (1.30, 1.1) {};
+
+  \node[font=\small\itshape, text=melttext] at (0.55, 0.4) {tail};
+  \node[pbox] (tailbox)                     at (1.30, 0.4) {};
+
+  % Nodo 1 (f)
+  \node[cell]                   (n1c) at (2.8, 1.1) {};
+  \node[cell, above=0pt of n1c] (n1b) {$f$};
+  \node[cell, above=0pt of n1b] (n1a) {};
+
+  % Nodo 2 (g)
+  \node[cell, right=0.65cm of n1c] (n2c) {};
+  \node[cell, above=0pt of n2c]    (n2b) {$g$};
+  \node[cell, above=0pt of n2b]    (n2a) {};
+
+  % Nodo 3 (d)
+  \node[slash, right=0.65cm of n2c] (n3c) {};
+  \node[cell, above=0pt of n3c]     (n3b) {$d$};
+  \node[cell, above=0pt of n3b]     (n3a) {};
+
+  % Puntatori head, tail e next
+  \draw[ptr] (headbox.center) -- (n1c.west);
+  \draw[ptr, rounded corners=5pt] (tailbox.center) -| (n3c.south);
+  \draw[ptr] (n1c.center) -- (n2c.west);
+  \draw[ptr] (n2c.center) -- (n3c.west);
+
+  % Puntatori di ritorno al contenitore
+  \draw[ptr, rounded corners=5pt] (n1a.center) -- ++(0, 0.65) -| (0.95, 1.5);
+  \draw[ptr, rounded corners=5pt] (n2a.center) -- ++(0, 0.90) -| (0.70, 1.5);
+  \draw[ptr, rounded corners=5pt] (n3a.center) -- ++(0, 1.15) -| (0.45, 1.5);
+
+  \end{tikzpicture}\end{center}
+
+  #+end_mathblock
+
+  Il *rappresentante* di un insieme è il *primo nodo* della lista. Le operazioni
+  specificate dal tipo di dato astratto su questa struttura dati sono
+  implementate come segue:
+
+  #+begin_mathblock
+
+  \begin{codebox}
+  \Procname{$\proc{Make-Set}(x)$}
+  \li let $S$ be a new set
+  \li $S.\id{head} = x$
+  \li $S.\id{tail} = x$
+  \li $x.\id{set} = S$
+  \li $x.\id{next} = \const{nil}$
+  \li \Return $S$
+  \end{codebox}
+
+  #+end_mathblock
+
+  l'operazione $\proc{Make-Set}$ ha complessità temporale $O(1)$.
+
+  #+begin_mathblock
+
+  \begin{codebox}
+  \Procname{$\proc{Find-Set}(x)$}
+  \li \Return $x.\id{set}.\id{head}$
+  \end{codebox}
+
+  #+end_mathblock
+
+  l'operazione $\proc{Find-Set}$ ha complessità temporale $O(1)$.
+
+  #+begin_mathblock
+
+  \begin{codebox}
+  \Procname{$\proc{Union}(x, y)$}
+  \li $S_1 = x.\id{set}$
+  \li $S_2 = y.\id{set}$
+  \li $S_1.\id{tail}.\id{next} = S_2.\id{head}$
+  \li $S_1.\id{tail} = S_2.\id{tail}$
+  \li $z = S_2.\id{head}$
+  \li \While $z \neq \const{nil}$ \Do
+  \li     $z.\id{set} = S_1$
+  \li     $z = z.\id{next}$
+      \End
+  \li \Return $S_1$
+  \end{codebox}
+
+  #+end_mathblock
+
+  l'operazione $\proc{Union}$ ha complessità temporale $O(l)$, dove $l$ è la
+  lunghezza della seconda lista.
 
 *** Euristica dell'unione pesata
 
 ** Foreste
 
+  La rappresentazione mediante foreste prevede che ciascun insieme $S_i$ facente
+  parte della collezione sia rappresentato da un [[id:8bc8e591-6db2-4bb1-aa12-88b64c86bb17][albero radicato]], i cui nodi
+  contengono gli elementi di $S_i$ e la cui radice contiene il *rappresentante* di
+  $S_i$. Le operazioni specificate dal tipo di dato astratto su questa struttura
+  dati sono implementate come segue:
+
+  #+begin_mathblock
+
+  \begin{codebox}
+  \Procname{$\proc{Make-Set}(x)$}
+  \li $x.p = x$
+  \end{codebox}
+
+  #+end_mathblock
+
+  l'operazione $\proc{Make-Set}$ ha complessità computazionale $O(1)$.
+
+  #+begin_mathblock
+
+  \begin{codebox}
+  \Procname{$\proc{Find-Set}(x)$}
+  \li \If $x.p = x$ \Then
+  \li     \Return $x.p$
+  \li \Else
+  \li     \Return $\proc{Find-Set}(x.p)$
+      \End
+  \end{codebox}
+
+  #+end_mathblock
+
+  L'operazione $\proc{Find-Set}$ ha una complessità computazionale $O(|S_x|)$.
+
+  #+begin_mathblock
+
+  \begin{codebox}
+  \Procname{$\proc{Union}(x, y)$}
+  \li $z = \proc{Find-Set}(x)$
+  \li $w = \proc{Find-Set}(y)$
+  \li $z.p = w$
+  \end{codebox}
+
+  #+end_mathblock
+
+  L'operazione $\proc{Union}$ ha una complessità computazionale $O(|S_x| + |S_y|)$.
+
 *** Euristica dell'unione per rango
+
+  #+begin_mathblock
+
+  \begin{center}\begin{tikzpicture}[
+    subnode/.style={
+      circle, draw=orange!80, thick, fill=orange!20, text=melttext,
+      minimum size=0.48cm, inner sep=0pt, font=\small
+    },
+    subtree/.style={
+      draw=orange!85, thick, fill=orange!55
+    },
+    edge/.style={draw=meltstroke, semithick}
+  ]
+
+  % Sottoalberi (disegnati prima affinché la punta resti sotto ai nodi)
+  \foreach \x in {0, 1.35, 2.70, 4.05, 5.40} {
+    \draw[subtree] (\x, 0) -- ++(-0.50, -1.35) -- ++(1.00, 0) -- cycle;
+  }
+  \draw[subtree] (6.75, 1.75) -- ++(-0.50, -1.35) -- ++(1.00, 0) -- cycle;
+
+  % Nodi
+  \foreach \x/\lbl in {0/a, 1.35/b, 2.70/c, 4.05/d, 5.40/e} {
+    \node[subnode] (\lbl) at (\x, 0) {$\lbl$};
+  }
+  \node[subnode] (f) at (6.75, 1.75) {$f$};
+
+  % Archi compressi verso la radice f
+  \foreach \lbl in {a, b, c, d, e} {
+    \draw[edge] (\lbl) -- (f);
+  }
+
+  \end{tikzpicture}\end{center}
+
+  #+end_mathblock
