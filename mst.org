@@ -3,6 +3,7 @@
 :CREATED: [2026-11-20 Fri 19:06]
 :END:
 #+title: mst
+#+latex_header: \exporttitle{Albero di Copertura Minimo}
 #+author: melt
 #+filetags: :uni:
 

@@ -13,7 +13,7 @@
 
 * Finite Automata
 
-
+  [[id:13787416-c6c8-41ba-86fc-26e952e8ec4c][Reti di Automi]]
 
 * Regular Expressions and Languages
 

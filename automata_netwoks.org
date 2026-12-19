@@ -1,0 +1,10 @@
+:PROPERTIES:
+:ID: 13787416-c6c8-41ba-86fc-26e952e8ec4c
+:CREATED: [2026-12-19 Sat 17:56]
+:END:
+#+title: automata-netwoks
+#+latex_header: \exporttitle{Reti di Automi}
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è una rete di automi?

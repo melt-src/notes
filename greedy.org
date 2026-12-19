@@ -2,7 +2,7 @@
 :ID: 4e31ce0e-936c-422c-ae14-7069a127f08a
 :CREATED: [2026-11-20 Fri 19:05]
 :END:
-#+title: greedy-programming
+#+title: greedy-algorithms
 #+latex_header: \exporttitle{Algoritmi greedy}
 #+author: melt
 #+filetags: :uni:

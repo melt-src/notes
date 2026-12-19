@@ -1,0 +1,10 @@
+:PROPERTIES:
+:ID: fa24215b-7236-48f7-9a32-1b21c226cdea
+:CREATED: [2026-12-19 Sat 17:49]
+:END:
+#+title: matroid
+#+latex_header: \exporttitle{Problemi sui matroidi}
+#+author: melt
+#+filetags: :uni:
+
+* Cos'è un matroide?
